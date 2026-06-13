@@ -251,6 +251,9 @@
         }
       },
       "results": {
+        "random_baseline": {
+          "type": "baseline"
+        },
         "fakescope_small": {
           "type": "proposed",
           "ap": 99.94,
