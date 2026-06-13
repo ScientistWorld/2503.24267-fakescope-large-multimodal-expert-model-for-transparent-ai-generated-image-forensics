@@ -26,6 +26,7 @@
 - The provided local paper markdown/PDF path was missing; arXiv HTML/PDF/source were fetched manually.
 - The official GitHub repository is effectively empty/pending release, and FakeChain/FakeInstruct are not available in the workspace.
 - Smoke job `3688230f-0e4` returned exit code 1 because the external verifier requires scored experiments to appear in `reference.json`; the method/evaluator completed and this has been patched.
+- The later job-completion notification for `3688230f-0e4` is the same stale failure; current `reference.json` includes `scaled_fakeclass_detection`, and validation passes.
 - Local validation after the patch passes with `python validate.py --compare`.
 
 ## Deviations from Paper
