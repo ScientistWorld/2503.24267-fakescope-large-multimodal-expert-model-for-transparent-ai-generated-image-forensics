@@ -1,0 +1,15 @@
+/.codex/
+/.claude-tmp/
+/.empty_.claude-tmp/
+/.git-shims/
+/shared/
+/data/downloads/*
+!/data/downloads/.gitkeep
+/checkpoints/*
+!/checkpoints/.gitkeep
+/logs/*
+!/logs/.gitkeep
+/tmp/*
+!/tmp/.gitkeep
+*.pyc
+__pycache__/

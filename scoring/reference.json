@@ -1,0 +1,51 @@
+{
+  "experiments": {
+    "fakebench_qualitative_detection": {
+      "description": "Paper Table II: FakeBench-FakeClass qualitative authenticity accuracy.",
+      "weight": 0.35,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "random_guess": {"type": "baseline", "accuracy": 50.15},
+        "mplug_owl2_baseline": {"type": "baseline", "accuracy": 71.78},
+        "llava_v1_5_baseline": {"type": "baseline", "accuracy": 57.70},
+        "gpt4v_teacher": {"type": "baseline", "accuracy": 78.03},
+        "fakescope_m": {"type": "proposed", "accuracy": 99.68},
+        "fakescope_l": {"type": "proposed", "accuracy": 98.30}
+      }
+    },
+    "fakebench_quantitative_detection": {
+      "description": "Paper Tables VIII/IX: token soft-scoring AP on FakeBench.",
+      "weight": 0.45,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "none_baseline": {"type": "baseline", "ap": 68.37},
+        "only_absolute": {"type": "proposed", "ap": 94.06},
+        "only_contextual": {"type": "proposed", "ap": 84.13},
+        "fakescope_m_full_softmax": {"type": "proposed", "ap": 99.94},
+        "fakescope_m_argmax": {"type": "proposed", "ap": 95.66}
+      }
+    },
+    "fakebench_transparent_capability": {
+      "description": "Paper Tables III/IV/VII: transparent forensic capabilities from FakeInstruct.",
+      "weight": 0.20,
+      "primary_metric": "overall_transparency",
+      "metrics": {
+        "overall_transparency": {"higher_is_better": true, "coefficient": 1.0},
+        "attribute_accuracy": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "mplug_owl2_baseline": {"type": "baseline", "overall_transparency": 0.362, "attribute_accuracy": 65.97},
+        "llava_v1_5_baseline": {"type": "baseline", "overall_transparency": 0.391, "attribute_accuracy": 61.83},
+        "gpt4v_teacher": {"type": "baseline", "overall_transparency": 0.503, "attribute_accuracy": 66.60},
+        "fakescope_m": {"type": "proposed", "overall_transparency": 0.597, "attribute_accuracy": 78.50},
+        "fakescope_l": {"type": "proposed", "overall_transparency": 0.601, "attribute_accuracy": 77.74}
+      }
+    }
+  }
+}
