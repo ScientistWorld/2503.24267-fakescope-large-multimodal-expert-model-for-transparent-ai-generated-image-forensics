@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -17,5 +17,10 @@
 - `fakescope_small` AP 100.0 versus `fakescope_small_argmax` AP 99.4189 on the same saved predictions, showing that token probabilities retain more ranking information than hard decisions.
 - `python validate.py --compare` passes with eval/method separation checks.
 
+### [2026-06-13 19:35] - secondary_claims
+- Audited the existing workspace and fixed the reproducibility mismatch between script defaults and the scored experiment.
+- Job `6afd6700-3c8` reran `scripts/reproduce.sh` end-to-end with the documented defaults and passed `python validate.py --compare`.
+- Restored `secondary_claims`: the scaled core detection result and token soft-scoring ablation are both produced by the packaged method/eval pipeline.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`: the core detection claim and an additional token soft-scoring ablation are reproduced in a reusable scaled environment. Remaining paper coverage requires unreleased FakeInstruct/FakeChain resources or substantially larger multimodal training runs.
+- Completed at milestone `secondary_claims`: the core detection claim and an additional token soft-scoring ablation are reproduced in a reusable scaled environment. Remaining paper coverage requires unreleased FakeInstruct/FakeChain resources or substantially larger multimodal training runs.

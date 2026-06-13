@@ -8,10 +8,12 @@
 - The compact method trains and predicts end-to-end in the compute container.
 - Local package validation now passes with `python validate.py --compare` after adding the scaled reproduction experiment to `scoring/reference.json`.
 - A scaled token soft-scoring ablation is implemented: `method.argmax_ablation` converts FakeScope probabilities to hard argmax scores, and `eval/` reports it as `scaled_token_soft_scoring_ablation`.
+- The audited default workflow now reruns the scored scaled experiment via `scripts/reproduce.sh` and validates it with `python validate.py --compare`.
 
 ## Results
 
 - Smoke job `3688230f-0e4` trained for 2 epochs on 300 CIFAR source images and evaluated 240 balanced test images.
+- Audit rerun job `6afd6700-3c8` repeated the full packaged workflow after fixing script defaults and exited successfully.
 - Reproduced scaled result: `fakescope_small` AP 100.0, AUC 100.0, accuracy 99.5833.
 - Token soft-scoring ablation result: `fakescope_small` AP 100.0 versus `fakescope_small_argmax` AP 99.4189, reproducing the paper's finding that soft token probabilities preserve more ranking information than hard argmax decisions.
 - Baseline result: `random_baseline` AP 56.2564, AUC 59.7153, accuracy 57.5.
@@ -30,6 +32,7 @@
 - Local validation after the patch passes with `python validate.py --compare`.
 - Root `README.md` and `manifest.json` are character-device placeholders in this workspace and show as modified in git status; they were not edited as part of the reproduction.
 - Continuation audit found that `scripts/method.sh` and `scripts/baseline.sh` defaulted to a larger train/test split than the scored artifacts. The defaults were reset to `TRAIN_N=300`, `TEST_N=120`, and `EPOCHS=2` so `scripts/reproduce.sh` reruns the documented scored experiment by default.
+- Job `6afd6700-3c8` confirmed the default fix: the complete reproduction and validator now pass in the compute container.
 
 ## Deviations from Paper
 
