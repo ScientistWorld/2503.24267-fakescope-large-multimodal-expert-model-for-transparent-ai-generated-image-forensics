@@ -7,18 +7,30 @@
           "accuracy": 99.5833,
           "ap": 100.0,
           "auc": 100.0,
+          "balanced_accuracy": 99.5833,
+          "worst_category_balanced_accuracy": 95.4545,
+          "brier_score": 0.2547,
+          "calibration_error": 0.6007,
           "num_examples": 240
         },
         "fakescope_small_argmax": {
           "accuracy": 99.5833,
           "ap": 99.4189,
           "auc": 99.5833,
+          "balanced_accuracy": 99.5833,
+          "worst_category_balanced_accuracy": 95.4545,
+          "brier_score": 0.4167,
+          "calibration_error": 0.4167,
           "num_examples": 240
         },
         "random_baseline": {
           "accuracy": 57.5,
           "ap": 56.2564,
           "auc": 59.7153,
+          "balanced_accuracy": 57.5,
+          "worst_category_balanced_accuracy": 36.6667,
+          "brier_score": 28.404,
+          "calibration_error": 17.7262,
           "num_examples": 240
         }
       }
@@ -30,12 +42,20 @@
           "accuracy": 99.5833,
           "ap": 100.0,
           "auc": 100.0,
+          "balanced_accuracy": 99.5833,
+          "worst_category_balanced_accuracy": 95.4545,
+          "brier_score": 0.2547,
+          "calibration_error": 0.6007,
           "num_examples": 240
         },
         "fakescope_small_argmax": {
           "accuracy": 99.5833,
           "ap": 99.4189,
           "auc": 99.5833,
+          "balanced_accuracy": 99.5833,
+          "worst_category_balanced_accuracy": 95.4545,
+          "brier_score": 0.4167,
+          "calibration_error": 0.4167,
           "num_examples": 240
         }
       }

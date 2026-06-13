@@ -2,7 +2,7 @@
   "experiments": {
     "scaled_fakeclass_detection": {
       "description": "Scaled reproduction target mapped to the paper's FakeBench core detection claim. Reference values are paper FakeBench numbers; reproduction scores use the scaled CIFAR-derived substitute dataset.",
-      "weight": 0.03,
+      "weight": 0.04,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
@@ -206,7 +206,7 @@
     },
     "scaled_token_soft_scoring_ablation": {
       "description": "Scaled reproduction of paper Table IX(iv): token softmax scoring versus hard argmax token decisions. Paper reference values are FakeBench mAP for FakeScope mPLUG-Owl2.",
-      "weight": 0.02,
+      "weight": 0.01,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
