@@ -15,4 +15,4 @@
 - Reproduced the secondary soft-scoring effect: `fakescope_small` AP 100.0 versus `fakescope_small_argmax` AP 99.4189 on the scaled benchmark.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`: the core detection claim and the token soft-scoring ablation claim are reproduced in the packaged scaled environment.
+- Completed at milestone `secondary_claims`.
