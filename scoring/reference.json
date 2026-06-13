@@ -17,6 +17,16 @@
           "higher_is_better": true,
           "coefficient": 0.5
         },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Unweighted mean of real and fake recall, included to catch class-prior or threshold shortcuts."
+        },
+        "calibration_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Expected calibration error of the fake probability, included to penalize confidently wrong probability outputs."
+        },
         "num_examples": {
           "higher_is_better": true,
           "coefficient": 0.0
@@ -192,6 +202,16 @@
         "auc": {
           "higher_is_better": true,
           "coefficient": 0.2
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Unweighted mean of real and fake recall for the ablation slice, guarding against threshold-only improvements."
+        },
+        "calibration_error": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Expected calibration error for the ablation slice, measuring whether token soft scores remain well calibrated."
         },
         "num_examples": {
           "higher_is_better": true,
