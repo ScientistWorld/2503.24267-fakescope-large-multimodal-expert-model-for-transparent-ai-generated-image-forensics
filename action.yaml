@@ -1,5 +1,5 @@
 action: submit
-gpus: 1
+gpus: 0
 test: true
-milestone: none
-notes: "Smoke run: generate scaled forensic data, run random baseline, train compact FakeScope-style model with token soft-scoring, evaluate scores, and validate outputs."
+milestone: core_claim
+notes: "CPU validation run: re-evaluate saved FakeScope reproduction artifacts and verify the updated scoring/reference schema after the core-claim GPU smoke job."
