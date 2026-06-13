@@ -23,4 +23,4 @@
 - Restored `secondary_claims`: the scaled core detection result and token soft-scoring ablation are both produced by the packaged method/eval pipeline.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`: the core detection claim and an additional token soft-scoring ablation are reproduced in a reusable scaled environment. Remaining paper coverage requires unreleased FakeInstruct/FakeChain resources or substantially larger multimodal training runs.
+- Completed at milestone `secondary_claims`.
