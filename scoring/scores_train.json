@@ -1,0 +1,77 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "scaled_fakeclass_detection": {
+      "_slice": "train",
+      "description": "Train slice: even-indexed paired examples from the scaled FakeScope-style binary forensic detection set.",
+      "results": {
+        "fakescope_small": {
+          "accuracy": 100.0,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_category_balanced_accuracy": 100.0,
+          "brier_score": 0.0001,
+          "calibration_error": 0.0527,
+          "num_examples": 120
+        },
+        "fakescope_small_argmax": {
+          "accuracy": 100.0,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_category_balanced_accuracy": 100.0,
+          "brier_score": 0.0,
+          "calibration_error": 0.0,
+          "num_examples": 120
+        },
+        "random_baseline": {
+          "accuracy": 54.1667,
+          "ap": 55.2838,
+          "auc": 58.3611,
+          "balanced_accuracy": 54.1667,
+          "worst_category_balanced_accuracy": 25.0,
+          "brier_score": 28.5292,
+          "calibration_error": 18.9978,
+          "num_examples": 120
+        }
+      }
+    },
+    "scaled_token_soft_scoring_ablation": {
+      "_slice": "train",
+      "description": "Train slice: even-indexed paired examples scored with probability-quality metrics for the token soft-scoring claim.",
+      "results": {
+        "fakescope_small": {
+          "accuracy": 100.0,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_category_balanced_accuracy": 100.0,
+          "brier_score": 0.0001,
+          "calibration_error": 0.0527,
+          "num_examples": 120
+        },
+        "fakescope_small_argmax": {
+          "accuracy": 100.0,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_category_balanced_accuracy": 100.0,
+          "brier_score": 0.0,
+          "calibration_error": 0.0,
+          "num_examples": 120
+        },
+        "random_baseline": {
+          "accuracy": 54.1667,
+          "ap": 55.2838,
+          "auc": 58.3611,
+          "balanced_accuracy": 54.1667,
+          "worst_category_balanced_accuracy": 25.0,
+          "brier_score": 28.5292,
+          "calibration_error": 18.9978,
+          "num_examples": 120
+        }
+      }
+    }
+  }
+}
