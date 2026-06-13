@@ -1,6 +1,5 @@
-# Run the split evaluators on the existing prediction artifacts.
-# Once this file is written, stop; the system dispatches after the turn ends.
-action: submit
+# Final split evaluation reviewed after job e53b6ff9-05f.
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_{train,test}.sh against final checkpoint artifacts; populate scores_{train,test}.json."
+notes: "Even/odd paired-example split; 48 train metrics, 48 test metrics; fakescope_small train/test gaps: accuracy -0.83 pp, worst-category BA -8.33 pp, Brier +0.509, ECE +1.096; caveat: global AP/AUC remain saturated for fakescope_small, but subgroup and probability metrics are non-identical and usable for shortcut detection."
