@@ -7,6 +7,7 @@
 - A reduced FakeScope-style implementation is present in `method/`: frozen CLIP vision encoder, trainable projector/language transformer, visual instruction tuning, and token soft-scoring over `fake`/`real`.
 - Dataset generation, baseline prediction, and evaluator scripts are implemented.
 - The compact method trains and predicts end-to-end in the compute container.
+- Local package validation now passes with `python validate.py --compare` after adding the scaled reproduction experiment to `scoring/reference.json`.
 
 ## Results
 
@@ -17,8 +18,8 @@
 
 ## Remaining
 
-- Re-run validation after adding `scaled_fakeclass_detection` to `reference.json`.
-- Optionally scale train/test size and epochs after the packaging validation passes.
+- Run the submitted CPU validation job to verify the patched scoring schema in the scheduler environment.
+- Optionally scale train/test size and epochs after external packaging validation passes.
 
 ## Issues
 
