@@ -2,8 +2,7 @@
 
 ## What Works
 
-- Paper artifacts were fetched from arXiv because the expected local `paper/2503.24267.md` was absent.
-- The core method and paper metrics were extracted.
+- The local paper markdown and PDF are present under `paper/`, and the core method and paper metrics were extracted.
 - A reduced FakeScope-style implementation is present in `method/`: frozen CLIP vision encoder, trainable projector/language transformer, visual instruction tuning, and token soft-scoring over `fake`/`real`.
 - Dataset generation, baseline prediction, and evaluator scripts are implemented.
 - The compact method trains and predicts end-to-end in the compute container.
@@ -21,15 +20,15 @@
 ## Remaining
 
 - The required `core_claim` reproduction and a secondary token soft-scoring ablation are complete and packaged.
-- Higher milestones would require scaling to larger FakeScope-style runs, adding public image-forensics benchmarks, or reproducing open-ended transparency metrics beyond the minimum reproduction.
+- Higher milestones would require scaling to larger FakeScope-style runs, adding public image-forensics benchmarks, or reproducing the paper's open-ended transparency metrics beyond the minimum reproduction.
 
 ## Issues
 
-- The provided local paper markdown/PDF path was missing; arXiv HTML/PDF/source were fetched manually.
 - The official GitHub repository is effectively empty/pending release, and FakeChain/FakeInstruct are not available in the workspace.
 - Smoke job `3688230f-0e4` returned exit code 1 because the external verifier requires scored experiments to appear in `reference.json`; the method/evaluator completed and this has been patched.
 - The later job-completion notification for `3688230f-0e4` is the same stale failure; current `reference.json` includes `scaled_fakeclass_detection`, and validation passes.
 - Local validation after the patch passes with `python validate.py --compare`.
+- Root `README.md` and `manifest.json` are character-device placeholders in this workspace and show as modified in git status; they were not edited as part of the reproduction.
 
 ## Deviations from Paper
 

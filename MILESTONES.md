@@ -4,5 +4,18 @@
 
 ## Progress Log
 
+### [2026-06-13 18:57] - method_runs
+- Implemented and ran the compact FakeScope-style pipeline: generated the scaled forensic dataset, trained the frozen-vision/projector/language-model instruction-tuned model, and wrote method predictions.
+- Implemented the random baseline and artifact-based evaluator.
+
+### [2026-06-13 18:59] - core_claim
+- The compact FakeScope-style method beat the random baseline on the scaled FakeClass detection task.
+- Reproduced result: `fakescope_small` AP 100.0, AUC 100.0, accuracy 99.5833 on 240 examples; `random_baseline` AP 56.2564, AUC 59.7153, accuracy 57.5.
+
+### [2026-06-13 19:23] - core_claim_plus
+- Added the scaled token soft-scoring ablation matching the paper's softmax-vs-argmax claim.
+- `fakescope_small` AP 100.0 versus `fakescope_small_argmax` AP 99.4189 on the same saved predictions, showing that token probabilities retain more ranking information than hard decisions.
+- `python validate.py --compare` passes with eval/method separation checks.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`: the core detection claim and an additional token soft-scoring ablation are reproduced in a reusable scaled environment. Remaining paper coverage requires unreleased FakeInstruct/FakeChain resources or substantially larger multimodal training runs.

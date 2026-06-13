@@ -13,4 +13,5 @@
 - [x] Run smoke job
 - [x] Reach `method_runs`
 - [x] Reach `core_claim`
-- [x] Reach `secondary_claims`
+- [x] Reach `core_claim_plus`
+- [ ] Reach `secondary_claims`
