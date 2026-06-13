@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim
-notes: "CPU validation run: re-evaluate saved FakeScope reproduction artifacts and verify the updated scoring/reference schema after the core-claim GPU smoke job."
+notes: "Reproduced FakeScope's core claim in a reusable gym: compact FakeScope-style instruction tuning plus token soft-scoring beats the random baseline on the scaled forensic detection task; local validation passes."

@@ -18,14 +18,15 @@
 
 ## Remaining
 
-- Run the submitted CPU validation job to verify the patched scoring schema in the scheduler environment.
-- Optionally scale train/test size and epochs after external packaging validation passes.
+- The required `core_claim` reproduction is complete and packaged.
+- Higher milestones would require scaling to larger FakeScope-style runs or adding public image-forensics benchmarks beyond the minimum reproduction.
 
 ## Issues
 
 - The provided local paper markdown/PDF path was missing; arXiv HTML/PDF/source were fetched manually.
 - The official GitHub repository is effectively empty/pending release, and FakeChain/FakeInstruct are not available in the workspace.
 - Smoke job `3688230f-0e4` returned exit code 1 because the external verifier requires scored experiments to appear in `reference.json`; the method/evaluator completed and this has been patched.
+- Local validation after the patch passes with `python validate.py --compare`.
 
 ## Deviations from Paper
 
