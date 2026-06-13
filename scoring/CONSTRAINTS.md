@@ -6,11 +6,12 @@ Hold fixed for fair comparison:
 - Use the same train/test split sizes for a given experiment.
 - Evaluate with `scripts/evaluate.sh`; do not compute scores inside method code.
 - Do not hardcode labels, paper numbers, or evaluation outputs.
-- Do not replace the task with a generic binary classifier that omits the paper's multimodal instruction-following and token-scoring structure when claiming FakeScope-style progress.
+- Do not use image filenames, paired ordering, or known data-generation parameters as shortcuts for labels.
+- Keep the output contract fixed: one row per evaluated image with a fake probability, hard label, and optional response text.
 
 Allowed improvements:
 
-- Better instruction templates.
-- Better model capacity within the same architecture family.
-- Longer training or stronger optimization.
-- Additional ablations that preserve the output contract.
+- Stronger visual features or reasoning signals.
+- Better probability calibration.
+- More robust decision thresholds.
+- Additional baselines or ablations that preserve the output contract.

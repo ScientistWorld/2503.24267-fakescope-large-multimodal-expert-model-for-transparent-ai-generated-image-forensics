@@ -8,16 +8,13 @@ paired real/synthetic examples with balanced labels. Methods write prediction
 files under `scoring/predictions/`, and `scripts/evaluate.sh` computes AP, ROC
 AUC, and accuracy from those artifacts.
 
-Included methods:
+The experiment rewards methods that rank fake images above real images while
+also producing sensible thresholded decisions and calibrated probabilities.
+Each submitted method is represented by one prediction file; the evaluator
+discovers all such files automatically.
 
-- `random_baseline`: sanity-check baseline with random fake probabilities.
-- `fakescope_small`: reproduced method output with probabilistic fake scores.
-- `fakescope_small_argmax`: hard-decision ablation output produced by discarding
-  probability magnitude from the reproduced method's predictions.
+## scaled_probability_quality_ablation
 
-## scaled_token_soft_scoring_ablation
-
-Secondary probability-quality ablation. This experiment tests whether a method's
-continuous fake scores preserve more ranking information than the corresponding
-hard `fake`/`real` decisions. It compares `fakescope_small` against
-`fakescope_small_argmax` on the same saved prediction interface.
+Secondary probability-quality experiment. It uses the same prediction file
+interface and emphasizes whether submitted `prob_fake` values contain useful
+ranking and calibration information beyond the hard `fake`/`real` decision.

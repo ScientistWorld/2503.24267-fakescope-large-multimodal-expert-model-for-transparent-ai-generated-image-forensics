@@ -7,7 +7,7 @@
 - Dataset generation, baseline prediction, and evaluator scripts are implemented.
 - The compact method trains and predicts end-to-end in the compute container.
 - Local package validation now passes with `python validate.py --compare` after adding the scaled reproduction experiment to `scoring/reference.json`.
-- A scaled token soft-scoring ablation is implemented: `method.argmax_ablation` converts FakeScope probabilities to hard argmax scores, and `eval/` reports it as `scaled_token_soft_scoring_ablation`.
+- A scaled token soft-scoring ablation is implemented: `method.argmax_ablation` converts FakeScope probabilities to hard argmax scores, and `eval/` reports it as `scaled_probability_quality_ablation`.
 - The audited default workflow now reruns the scored scaled experiment via `scripts/reproduce.sh` and validates it with `python validate.py --compare`.
 
 ## Results

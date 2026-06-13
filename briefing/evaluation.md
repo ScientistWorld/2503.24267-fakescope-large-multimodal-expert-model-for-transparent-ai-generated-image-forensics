@@ -11,4 +11,4 @@ Evaluation reads prediction artifacts from `scoring/predictions/*.jsonl`. Each r
 
 `scripts/evaluate.sh` calls only `eval/` code and writes `scoring/scores.json`. It does not regenerate data, train a model, or call code in `method/`.
 
-The paper reports qualitative accuracy, AP, AUC, and transparency metrics on FakeBench, AntiFakePrompt, AIGCDetectBenchmark, WildRF, and SynthWildX. This reproduction uses a scaled substitute dataset because FakeChain/FakeInstruct and the full evaluation datasets are not released in the workspace, while preserving the binary forensic evaluation protocol and probability scoring interface.
+This workspace uses a scaled substitute dataset because the full benchmark data are not included. The evaluation protocol remains a binary forensic detection task with probability outputs, thresholded labels, and optional natural-language responses.

@@ -4,4 +4,4 @@ Primary target: maximize AP on `scaled_fakeclass_detection` while preserving the
 
 A valid submission writes one JSONL file per method under `scoring/predictions/`. Each row must include `label`, `prob_fake`, and `prediction`.
 
-Paper reference targets are recorded in `scoring/reference.json` for FakeBench qualitative detection, FakeBench quantitative token soft-scoring, and transparent forensic capability. The scaled reproduction is not expected to match those absolute numbers, but improvements should be interpreted against the same research goal: better AI-generated image forensics from multimodal instruction tuning and token-probability scoring.
+Secondary targets reward robust thresholded labels, class-balanced behavior, category-level consistency, and probability calibration. Improvements should stay within AI-generated image forensics and should preserve the reusable prediction interface so the same evaluator can score any method.

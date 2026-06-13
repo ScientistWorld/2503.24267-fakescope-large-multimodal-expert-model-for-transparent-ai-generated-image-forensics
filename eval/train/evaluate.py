@@ -12,7 +12,7 @@ SLICE = "train"
 SPLIT_MODULUS = 2
 SPLIT_REMAINDER = 0
 PRIMARY_EXPERIMENT = "scaled_fakeclass_detection"
-AUX_EXPERIMENT = "scaled_token_soft_scoring_ablation"
+AUX_EXPERIMENT = "scaled_probability_quality_ablation"
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -175,13 +175,13 @@ def main() -> None:
 
     experiments = {
         PRIMARY_EXPERIMENT: build_experiment(
-            "Train slice: even-indexed paired examples from the scaled FakeScope-style binary forensic detection set.",
+            "Train slice: even-indexed paired examples from the scaled binary forensic detection set.",
             methods,
         )
     }
 
     experiments[AUX_EXPERIMENT] = build_experiment(
-        "Train slice: even-indexed paired examples scored with probability-quality metrics for the token soft-scoring claim.",
+        "Train slice: even-indexed paired examples scored with probability-quality metrics.",
         methods,
     )
 

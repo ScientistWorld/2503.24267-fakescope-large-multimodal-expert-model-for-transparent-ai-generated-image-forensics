@@ -140,16 +140,14 @@ def main() -> None:
         raise SystemExit(f"No prediction files found in {args.pred_dir}")
     experiments = {
         "scaled_fakeclass_detection": {
-            "description": "Scaled FakeScope-style binary forensic detection on CIFAR-derived real/synthetic artifact images.",
+            "description": "Scaled binary forensic detection on CIFAR-derived real/synthetic artifact images.",
             "results": methods,
         }
     }
-    soft_ablation = {name: methods[name] for name in ["fakescope_small", "fakescope_small_argmax"] if name in methods}
-    if soft_ablation:
-        experiments["scaled_token_soft_scoring_ablation"] = {
-            "description": "Scaled ablation comparing FakeScope token softmax probabilities with hard argmax token decisions.",
-            "results": soft_ablation,
-        }
+    experiments["scaled_probability_quality_ablation"] = {
+        "description": "Scaled probability-quality scoring over each submitted fake-probability artifact.",
+        "results": methods,
+    }
     scores = {"experiments": experiments}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(scores, indent=2) + "\n")

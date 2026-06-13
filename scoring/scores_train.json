@@ -3,7 +3,7 @@
   "experiments": {
     "scaled_fakeclass_detection": {
       "_slice": "train",
-      "description": "Train slice: even-indexed paired examples from the scaled FakeScope-style binary forensic detection set.",
+      "description": "Train slice: even-indexed paired examples from the scaled binary forensic detection set.",
       "results": {
         "fakescope_small": {
           "accuracy": 100.0,
@@ -37,9 +37,9 @@
         }
       }
     },
-    "scaled_token_soft_scoring_ablation": {
+    "scaled_probability_quality_ablation": {
       "_slice": "train",
-      "description": "Train slice: even-indexed paired examples scored with probability-quality metrics for the token soft-scoring claim.",
+      "description": "Train slice: even-indexed paired examples scored with probability-quality metrics.",
       "results": {
         "fakescope_small": {
           "accuracy": 100.0,

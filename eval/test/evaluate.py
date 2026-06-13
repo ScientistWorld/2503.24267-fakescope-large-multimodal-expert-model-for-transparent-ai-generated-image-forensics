@@ -12,7 +12,7 @@ SLICE = "test"
 SPLIT_MODULUS = 2
 SPLIT_REMAINDER = 1
 PRIMARY_EXPERIMENT = "scaled_fakeclass_detection"
-AUX_EXPERIMENT = "scaled_token_soft_scoring_ablation"
+AUX_EXPERIMENT = "scaled_probability_quality_ablation"
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -155,8 +155,8 @@ def expected_calibration_error(y_true: list[int], y_score: list[float], bins: in
 
 def build_experiment(exp_name: str, methods: dict[str, dict[str, float]]) -> dict:
     descriptions = {
-        PRIMARY_EXPERIMENT: "Held-out test slice: odd-indexed paired examples from the scaled FakeScope-style binary forensic detection set.",
-        AUX_EXPERIMENT: "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics for the token soft-scoring claim.",
+        PRIMARY_EXPERIMENT: "Held-out test slice: odd-indexed paired examples from the scaled binary forensic detection set.",
+        AUX_EXPERIMENT: "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics.",
     }
     return {
         "_slice": SLICE,

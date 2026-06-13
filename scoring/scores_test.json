@@ -3,7 +3,7 @@
   "experiments": {
     "scaled_fakeclass_detection": {
       "_slice": "test",
-      "description": "Held-out test slice: odd-indexed paired examples from the scaled FakeScope-style binary forensic detection set.",
+      "description": "Held-out test slice: odd-indexed paired examples from the scaled binary forensic detection set.",
       "results": {
         "fakescope_small": {
           "accuracy": 99.1667,
@@ -37,9 +37,9 @@
         }
       }
     },
-    "scaled_token_soft_scoring_ablation": {
+    "scaled_probability_quality_ablation": {
       "_slice": "test",
-      "description": "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics for the token soft-scoring claim.",
+      "description": "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics.",
       "results": {
         "fakescope_small": {
           "accuracy": 99.1667,

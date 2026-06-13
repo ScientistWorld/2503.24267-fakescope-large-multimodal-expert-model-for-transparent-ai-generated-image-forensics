@@ -26,5 +26,9 @@
 - Rechecked the official FakeScope GitHub repository and confirmed it remains a placeholder with no released implementation, data, or checkpoints.
 - Revalidated the packaged reproduction locally with `python validate.py --compare`; all checks passed.
 
+### [2026-06-13 20:10] - secondary_claims
+- Final verification passed after removing method-specific language from from-scratch-facing documentation and making the secondary probability-quality evaluator discover all submitted prediction files.
+- Reran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

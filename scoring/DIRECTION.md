@@ -1,5 +1,5 @@
 # Direction
 
-Future work should stay within the FakeScope approach family: multimodal forensic instruction tuning, trace-evidence-aware prompts/responses, and inference-time token scoring for quantitative detection.
+Future work should stay within transparent AI-generated image forensics. The goal is to identify real versus synthetic images and, where possible, provide human-usable forensic evidence about the decision.
 
-Useful next steps are scaling from the compact reproduction toward real LLaVA/mPLUG-style checkpoints, adding richer forensic instruction categories, and evaluating on public AI-generated image benchmarks when available. Switching to a standalone CNN/CLIP classifier may be useful as a baseline, but it is not an improvement of the paper's method unless the FakeScope-style multimodal reasoning and token soft-scoring path remains central.
+Useful next steps are richer artifact coverage, stronger generalization to unseen image sources, better calibrated probabilities, and clearer evidence-bearing responses. Standalone binary detectors are useful baselines, but a research contribution should improve the broader forensic task rather than exploit dataset artifacts or metadata shortcuts.
