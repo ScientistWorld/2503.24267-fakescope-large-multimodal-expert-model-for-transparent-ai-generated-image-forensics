@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Run the split evaluators on the existing prediction artifacts.
+# Once this file is written, stop; the system dispatches after the turn ends.
+action: submit
 gpus: 0
 test: false
-milestone: none
-notes: "Design pass complete: improved split evaluator method discovery, removed test dependency on train scores, added subgroup/probability metrics, wrote DESIGN_NOTES.md, and committed fc534c8."
+notes: "Run evaluate_{train,test}.sh against final checkpoint artifacts; populate scores_{train,test}.json."
