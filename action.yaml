@@ -1,0 +1,5 @@
+action: submit
+gpus: 1
+test: true
+milestone: none
+notes: "Smoke run: generate scaled forensic data, run random baseline, train compact FakeScope-style model with token soft-scoring, evaluate scores, and validate outputs."

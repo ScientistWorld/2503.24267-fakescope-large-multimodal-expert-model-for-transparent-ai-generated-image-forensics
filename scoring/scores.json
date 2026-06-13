@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "scaled_fakeclass_detection": {
+      "description": "Scaled FakeScope-style binary forensic detection on CIFAR-derived real/synthetic artifact images.",
+      "results": {
+        "fakescope_small": {
+          "accuracy": 99.5833,
+          "ap": 100.0,
+          "auc": 100.0,
+          "num_examples": 240
+        },
+        "random_baseline": {
+          "accuracy": 57.5,
+          "ap": 56.2564,
+          "auc": 59.7153,
+          "num_examples": 240
+        }
+      }
+    }
+  }
+}
