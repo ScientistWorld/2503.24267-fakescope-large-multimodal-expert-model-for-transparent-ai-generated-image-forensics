@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Completed scaled FakeScope reproduction: compact LLaVA-style method, baseline, artifact-based evaluator, token soft-scoring ablation, docs, and validation with python validate.py --compare."
+notes: "Audit found and fixed reproduce.sh default mismatch. Run full scaled FakeScope reproduction with documented TRAIN_N=300, TEST_N=120, EPOCHS=2 defaults, then validate scores."
