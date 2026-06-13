@@ -16,3 +16,6 @@ python -m method.fakescope_small predict \
   --data-dir data/fakescope_synth \
   --checkpoint-dir checkpoints/fakescope_small \
   --output scoring/predictions/fakescope_small.jsonl
+python -m method.argmax_ablation \
+  --input scoring/predictions/fakescope_small.jsonl \
+  --output scoring/predictions/fakescope_small_argmax.jsonl

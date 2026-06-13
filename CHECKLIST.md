@@ -8,7 +8,9 @@
 - [x] Implement paper method
 - [x] Implement baseline
 - [x] Implement evaluator and reference scores
+- [x] Fill scoring experiment documentation
 - [x] Package container/setup scripts
 - [x] Run smoke job
 - [x] Reach `method_runs`
 - [x] Reach `core_claim`
+- [x] Reach `secondary_claims`

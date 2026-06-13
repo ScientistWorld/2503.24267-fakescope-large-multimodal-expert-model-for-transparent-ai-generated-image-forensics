@@ -2,21 +2,66 @@
   "experiments": {
     "scaled_fakeclass_detection": {
       "description": "Scaled reproduction target mapped to the paper's FakeBench core detection claim. Reference values are paper FakeBench numbers; reproduction scores use the scaled CIFAR-derived substitute dataset.",
-      "weight": 0.05,
+      "weight": 0.03,
       "primary_metric": "ap",
       "metrics": {
-        "ap": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "auc": {"higher_is_better": true, "coefficient": 0.5},
-        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "auc": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "num_examples": {
+          "higher_is_better": true,
+          "coefficient": 0.0
+        }
       },
       "results": {
-        "random_baseline": {"type": "baseline", "ap": 68.37, "accuracy": 50.15, "auc": 50.0, "num_examples": 240},
-        "fakescope_small": {"type": "proposed", "ap": 99.94, "accuracy": 99.68, "auc": 99.94, "num_examples": 240},
-        "none_baseline": {"type": "baseline", "ap": 68.37},
-        "random_guess": {"type": "baseline", "accuracy": 50.15},
-        "fakescope_m_full_softmax": {"type": "proposed", "ap": 99.94, "accuracy": 99.68},
-        "fakescope_l_full_softmax": {"type": "proposed", "ap": 99.39, "accuracy": 98.30}
+        "random_baseline": {
+          "type": "baseline",
+          "ap": 68.37,
+          "accuracy": 50.15,
+          "auc": 50.0,
+          "num_examples": 240
+        },
+        "fakescope_small": {
+          "type": "proposed",
+          "ap": 99.94,
+          "accuracy": 99.68,
+          "auc": 99.94,
+          "num_examples": 240
+        },
+        "none_baseline": {
+          "type": "baseline",
+          "ap": 68.37
+        },
+        "random_guess": {
+          "type": "baseline",
+          "accuracy": 50.15
+        },
+        "fakescope_m_full_softmax": {
+          "type": "proposed",
+          "ap": 99.94,
+          "accuracy": 99.68
+        },
+        "fakescope_l_full_softmax": {
+          "type": "proposed",
+          "ap": 99.39,
+          "accuracy": 98.3
+        },
+        "fakescope_small_argmax": {
+          "type": "proposed",
+          "ap": 95.66,
+          "accuracy": 98.47,
+          "auc": 95.66,
+          "num_examples": 240
+        }
       }
     },
     "fakebench_qualitative_detection": {
@@ -24,15 +69,36 @@
       "weight": 0.33,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
       },
       "results": {
-        "random_guess": {"type": "baseline", "accuracy": 50.15},
-        "mplug_owl2_baseline": {"type": "baseline", "accuracy": 71.78},
-        "llava_v1_5_baseline": {"type": "baseline", "accuracy": 57.70},
-        "gpt4v_teacher": {"type": "baseline", "accuracy": 78.03},
-        "fakescope_m": {"type": "proposed", "accuracy": 99.68},
-        "fakescope_l": {"type": "proposed", "accuracy": 98.30}
+        "random_guess": {
+          "type": "baseline",
+          "accuracy": 50.15
+        },
+        "mplug_owl2_baseline": {
+          "type": "baseline",
+          "accuracy": 71.78
+        },
+        "llava_v1_5_baseline": {
+          "type": "baseline",
+          "accuracy": 57.7
+        },
+        "gpt4v_teacher": {
+          "type": "baseline",
+          "accuracy": 78.03
+        },
+        "fakescope_m": {
+          "type": "proposed",
+          "accuracy": 99.68
+        },
+        "fakescope_l": {
+          "type": "proposed",
+          "accuracy": 98.3
+        }
       }
     },
     "fakebench_quantitative_detection": {
@@ -40,14 +106,32 @@
       "weight": 0.43,
       "primary_metric": "ap",
       "metrics": {
-        "ap": {"higher_is_better": true, "coefficient": 1.0}
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
       },
       "results": {
-        "none_baseline": {"type": "baseline", "ap": 68.37},
-        "only_absolute": {"type": "proposed", "ap": 94.06},
-        "only_contextual": {"type": "proposed", "ap": 84.13},
-        "fakescope_m_full_softmax": {"type": "proposed", "ap": 99.94},
-        "fakescope_m_argmax": {"type": "proposed", "ap": 95.66}
+        "none_baseline": {
+          "type": "baseline",
+          "ap": 68.37
+        },
+        "only_absolute": {
+          "type": "proposed",
+          "ap": 94.06
+        },
+        "only_contextual": {
+          "type": "proposed",
+          "ap": 84.13
+        },
+        "fakescope_m_full_softmax": {
+          "type": "proposed",
+          "ap": 99.94
+        },
+        "fakescope_m_argmax": {
+          "type": "proposed",
+          "ap": 95.66
+        }
       }
     },
     "fakebench_transparent_capability": {
@@ -55,15 +139,80 @@
       "weight": 0.19,
       "primary_metric": "overall_transparency",
       "metrics": {
-        "overall_transparency": {"higher_is_better": true, "coefficient": 1.0},
-        "attribute_accuracy": {"higher_is_better": true, "coefficient": 0.5}
+        "overall_transparency": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "attribute_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        }
       },
       "results": {
-        "mplug_owl2_baseline": {"type": "baseline", "overall_transparency": 0.362, "attribute_accuracy": 65.97},
-        "llava_v1_5_baseline": {"type": "baseline", "overall_transparency": 0.391, "attribute_accuracy": 61.83},
-        "gpt4v_teacher": {"type": "baseline", "overall_transparency": 0.503, "attribute_accuracy": 66.60},
-        "fakescope_m": {"type": "proposed", "overall_transparency": 0.597, "attribute_accuracy": 78.50},
-        "fakescope_l": {"type": "proposed", "overall_transparency": 0.601, "attribute_accuracy": 77.74}
+        "mplug_owl2_baseline": {
+          "type": "baseline",
+          "overall_transparency": 0.362,
+          "attribute_accuracy": 65.97
+        },
+        "llava_v1_5_baseline": {
+          "type": "baseline",
+          "overall_transparency": 0.391,
+          "attribute_accuracy": 61.83
+        },
+        "gpt4v_teacher": {
+          "type": "baseline",
+          "overall_transparency": 0.503,
+          "attribute_accuracy": 66.6
+        },
+        "fakescope_m": {
+          "type": "proposed",
+          "overall_transparency": 0.597,
+          "attribute_accuracy": 78.5
+        },
+        "fakescope_l": {
+          "type": "proposed",
+          "overall_transparency": 0.601,
+          "attribute_accuracy": 77.74
+        }
+      }
+    },
+    "scaled_token_soft_scoring_ablation": {
+      "description": "Scaled reproduction of paper Table IX(iv): token softmax scoring versus hard argmax token decisions. Paper reference values are FakeBench mAP for FakeScope mPLUG-Owl2.",
+      "weight": 0.02,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "auc": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "num_examples": {
+          "higher_is_better": true,
+          "coefficient": 0.0
+        }
+      },
+      "results": {
+        "fakescope_small": {
+          "type": "proposed",
+          "ap": 99.94,
+          "accuracy": 99.68,
+          "auc": 99.94,
+          "num_examples": 240
+        },
+        "fakescope_small_argmax": {
+          "type": "proposed",
+          "ap": 95.66,
+          "accuracy": 98.47,
+          "auc": 95.66,
+          "num_examples": 240
+        }
       }
     }
   }

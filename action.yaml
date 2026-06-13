@@ -4,5 +4,5 @@
 action: done
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Core claim reproduced and packaged: scaled FakeScope-style instruction-tuned multimodal model with token soft-scoring outperforms random baseline; validation passes."
+milestone: secondary_claims
+notes: "Core claim plus scaled token soft-scoring ablation reproduced and packaged; validation passes."

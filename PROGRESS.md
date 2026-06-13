@@ -8,18 +8,20 @@
 - Dataset generation, baseline prediction, and evaluator scripts are implemented.
 - The compact method trains and predicts end-to-end in the compute container.
 - Local package validation now passes with `python validate.py --compare` after adding the scaled reproduction experiment to `scoring/reference.json`.
+- A scaled token soft-scoring ablation is implemented: `method.argmax_ablation` converts FakeScope probabilities to hard argmax scores, and `eval/` reports it as `scaled_token_soft_scoring_ablation`.
 
 ## Results
 
 - Smoke job `3688230f-0e4` trained for 2 epochs on 300 CIFAR source images and evaluated 240 balanced test images.
 - Reproduced scaled result: `fakescope_small` AP 100.0, AUC 100.0, accuracy 99.5833.
+- Token soft-scoring ablation result: `fakescope_small` AP 100.0 versus `fakescope_small_argmax` AP 99.4189, reproducing the paper's finding that soft token probabilities preserve more ranking information than hard argmax decisions.
 - Baseline result: `random_baseline` AP 56.2564, AUC 59.7153, accuracy 57.5.
 - Paper references are recorded in `scoring/reference.json`; the scaled experiment is mapped to paper FakeBench core detection references.
 
 ## Remaining
 
-- The required `core_claim` reproduction is complete and packaged.
-- Higher milestones would require scaling to larger FakeScope-style runs or adding public image-forensics benchmarks beyond the minimum reproduction.
+- The required `core_claim` reproduction and a secondary token soft-scoring ablation are complete and packaged.
+- Higher milestones would require scaling to larger FakeScope-style runs, adding public image-forensics benchmarks, or reproducing open-ended transparency metrics beyond the minimum reproduction.
 
 ## Issues
 
