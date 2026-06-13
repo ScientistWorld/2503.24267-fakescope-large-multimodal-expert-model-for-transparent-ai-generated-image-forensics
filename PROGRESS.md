@@ -29,6 +29,7 @@
 - The later job-completion notification for `3688230f-0e4` is the same stale failure; current `reference.json` includes `scaled_fakeclass_detection`, and validation passes.
 - Local validation after the patch passes with `python validate.py --compare`.
 - Root `README.md` and `manifest.json` are character-device placeholders in this workspace and show as modified in git status; they were not edited as part of the reproduction.
+- Continuation audit found that `scripts/method.sh` and `scripts/baseline.sh` defaulted to a larger train/test split than the scored artifacts. The defaults were reset to `TRAIN_N=300`, `TEST_N=120`, and `EPOCHS=2` so `scripts/reproduce.sh` reruns the documented scored experiment by default.
 
 ## Deviations from Paper
 

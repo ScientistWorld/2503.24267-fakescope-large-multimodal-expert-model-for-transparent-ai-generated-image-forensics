@@ -3,5 +3,5 @@ set -euo pipefail
 
 cd /home/user
 
-scripts/evaluate.sh
+scripts/reproduce.sh
 python validate.py --compare
