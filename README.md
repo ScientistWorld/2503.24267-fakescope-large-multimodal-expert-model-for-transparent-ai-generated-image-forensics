@@ -163,6 +163,34 @@ The paper reports qualitative accuracy, AP, AUC, and transparency metrics on Fak
 
 </details>
 
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 2 total (1 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 18:57] - method_runs
+- Implemented and ran the compact FakeScope-style pipeline: generated the scaled forensic dataset, trained the frozen-vision/projector/language-model instruction-tuned model, and wrote method predictions.
+- Implemented the random baseline and artifact-based evaluator.
+
+### [2026-06-13 18:59] - core_claim
+- The compact FakeScope-style method beat the random baseline on the scaled FakeClass detection task.
+- Reproduced result: `fakescope_small` AP 100.0, AUC 100.0, accuracy 99.5833 on 240 examples; `random_baseline` AP 56.2564, AUC 59.7153, accuracy 57.5.
+
+### [2026-06-13 19:23] - core_claim_plus
+- Added the scaled token soft-scoring ablation matching the paper's softmax-vs-argmax claim.
+- `fakescope_small` AP 100.0 versus `fakescope_small_argmax` AP 99.4189 on the same saved predictions, showing that token probabilities retain more ranking information than hard decisions.
+- `python validate.py --compare` passes with eval/method separation checks.
+
+### [2026-06-13 19:35] - secondary_claims
+- Audited the existing workspace and fixed the reproducibility mismatch between script defaults and the scored experiment.
+- Job `6afd6700-3c8` reran `scripts/reproduce.sh` end-to-end with the documented defaults and passed `python validate.py --compare`.
+- Restored `secondary_claims`: the scaled core detection result and token soft-scoring ablation are both produced by the packaged method/eval pipeline.
+
+</details>
+
 
 ---
 
