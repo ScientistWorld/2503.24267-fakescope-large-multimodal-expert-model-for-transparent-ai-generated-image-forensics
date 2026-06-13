@@ -27,6 +27,7 @@
 ## Issues
 
 - The official GitHub repository is effectively empty/pending release, and FakeChain/FakeInstruct are not available in the workspace.
+- Rechecked the official repository at `https://github.com/Yixuan423/FakeScope` on 2026-06-13 20:05 UTC. It contains only `LICENSE` and a pending-update `README.md`, so there is still no released code, dataset, checkpoint, or inference script to integrate.
 - Smoke job `3688230f-0e4` returned exit code 1 because the external verifier requires scored experiments to appear in `reference.json`; the method/evaluator completed and this has been patched.
 - The later job-completion notification for `3688230f-0e4` is the same stale failure; current `reference.json` includes `scaled_fakeclass_detection`, and validation passes.
 - Local validation after the patch passes with `python validate.py --compare`.

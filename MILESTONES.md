@@ -22,5 +22,9 @@
 - Job `6afd6700-3c8` reran `scripts/reproduce.sh` end-to-end with the documented defaults and passed `python validate.py --compare`.
 - Restored `secondary_claims`: the scaled core detection result and token soft-scoring ablation are both produced by the packaged method/eval pipeline.
 
+### [2026-06-13 20:05] - secondary_claims
+- Rechecked the official FakeScope GitHub repository and confirmed it remains a placeholder with no released implementation, data, or checkpoints.
+- Revalidated the packaged reproduction locally with `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

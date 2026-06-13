@@ -1,3 +1,3 @@
 action: done
 milestone: secondary_claims
-notes: "Final verification passed at secondary_claims. Fixed method-agnostic experiment docs, aligned top-level evaluator metrics with reference coefficients, adjusted scored weights to 80/20 core/ablation, and validated successfully."
+notes: "Secondary-claims reproduction remains validated. Rechecked official FakeScope repo on 2026-06-13 and it is still unreleased beyond a placeholder README; local python validate.py --compare passes."
