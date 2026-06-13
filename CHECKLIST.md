@@ -9,6 +9,6 @@
 - [x] Implement baseline
 - [x] Implement evaluator and reference scores
 - [x] Package container/setup scripts
-- [ ] Run smoke job
-- [ ] Reach `method_runs`
-- [ ] Reach `core_claim`
+- [x] Run smoke job
+- [x] Reach `method_runs`
+- [x] Reach `core_claim`

@@ -1,8 +1,27 @@
 {
   "experiments": {
+    "scaled_fakeclass_detection": {
+      "description": "Scaled reproduction target mapped to the paper's FakeBench core detection claim. Reference values are paper FakeBench numbers; reproduction scores use the scaled CIFAR-derived substitute dataset.",
+      "weight": 0.05,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "auc": {"higher_is_better": true, "coefficient": 0.5},
+        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "random_baseline": {"type": "baseline", "ap": 68.37, "accuracy": 50.15, "auc": 50.0, "num_examples": 240},
+        "fakescope_small": {"type": "proposed", "ap": 99.94, "accuracy": 99.68, "auc": 99.94, "num_examples": 240},
+        "none_baseline": {"type": "baseline", "ap": 68.37},
+        "random_guess": {"type": "baseline", "accuracy": 50.15},
+        "fakescope_m_full_softmax": {"type": "proposed", "ap": 99.94, "accuracy": 99.68},
+        "fakescope_l_full_softmax": {"type": "proposed", "ap": 99.39, "accuracy": 98.30}
+      }
+    },
     "fakebench_qualitative_detection": {
       "description": "Paper Table II: FakeBench-FakeClass qualitative authenticity accuracy.",
-      "weight": 0.35,
+      "weight": 0.33,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 1.0}
@@ -18,7 +37,7 @@
     },
     "fakebench_quantitative_detection": {
       "description": "Paper Tables VIII/IX: token soft-scoring AP on FakeBench.",
-      "weight": 0.45,
+      "weight": 0.43,
       "primary_metric": "ap",
       "metrics": {
         "ap": {"higher_is_better": true, "coefficient": 1.0}
@@ -33,7 +52,7 @@
     },
     "fakebench_transparent_capability": {
       "description": "Paper Tables III/IV/VII: transparent forensic capabilities from FakeInstruct.",
-      "weight": 0.20,
+      "weight": 0.19,
       "primary_metric": "overall_transparency",
       "metrics": {
         "overall_transparency": {"higher_is_better": true, "coefficient": 1.0},

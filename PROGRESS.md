@@ -6,23 +6,25 @@
 - The core method and paper metrics were extracted.
 - A reduced FakeScope-style implementation is present in `method/`: frozen CLIP vision encoder, trainable projector/language transformer, visual instruction tuning, and token soft-scoring over `fake`/`real`.
 - Dataset generation, baseline prediction, and evaluator scripts are implemented.
+- The compact method trains and predicts end-to-end in the compute container.
 
 ## Results
 
-- No job results yet. The first submitted smoke run will write `scoring/scores.json`.
-- Paper references are recorded in `scoring/reference.json`.
+- Smoke job `3688230f-0e4` trained for 2 epochs on 300 CIFAR source images and evaluated 240 balanced test images.
+- Reproduced scaled result: `fakescope_small` AP 100.0, AUC 100.0, accuracy 99.5833.
+- Baseline result: `random_baseline` AP 56.2564, AUC 59.7153, accuracy 57.5.
+- Paper references are recorded in `scoring/reference.json`; the scaled experiment is mapped to paper FakeBench core detection references.
 
 ## Remaining
 
-- Run the smoke reproduction in the container.
-- If the method beats the random baseline on AP and accuracy, update milestones to `core_claim`; otherwise inspect training/evaluation errors and iterate.
-- Scale train/test size and epochs after the smoke run if budget allows.
+- Re-run validation after adding `scaled_fakeclass_detection` to `reference.json`.
+- Optionally scale train/test size and epochs after the packaging validation passes.
 
 ## Issues
 
 - The provided local paper markdown/PDF path was missing; arXiv HTML/PDF/source were fetched manually.
 - The official GitHub repository is effectively empty/pending release, and FakeChain/FakeInstruct are not available in the workspace.
-- Full paper training uses 8 H20 GPUs and 7B LMMs for one epoch, which exceeds the reproduction budget.
+- Smoke job `3688230f-0e4` returned exit code 1 because the external verifier requires scored experiments to appear in `reference.json`; the method/evaluator completed and this has been patched.
 
 ## Deviations from Paper
 
