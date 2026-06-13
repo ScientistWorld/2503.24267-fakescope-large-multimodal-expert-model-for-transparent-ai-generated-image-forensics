@@ -1,2 +1,3 @@
 action: done
-notes: "Updated download.sh to fetch CIFAR-10 from the direct public HTTPS source and verified required artifact URLs and paths."
+milestone: secondary_claims
+notes: "Packaged FakeScope scaled reproduction is complete. The method trains and evaluates end-to-end, reproduces the core detection claim on a scaled CIFAR-derived forensic task, and includes the token soft-scoring ablation. Local validation passes and prior compute jobs verified the packaged workflow."
