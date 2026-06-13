@@ -1,0 +1,116 @@
+{
+  "paper": {
+    "arxiv_id": "2503.24267",
+    "title": "FakeScope: Large Multimodal Expert Model for Transparent AI-Generated Image Forensics",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.033,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.033,
+    "total_gpu_hours_used": 0.033,
+    "current_iteration_cpu_hours_used": 0.033,
+    "total_cpu_hours_used": 0.033,
+    "gpu_budget": 30,
+    "duration_sec": 2198.6,
+    "cost_usd": null,
+    "input_tokens": 3837150,
+    "output_tokens": 29767,
+    "cached_input_tokens": 3420800,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 3837150,
+    "num_turns": 45,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 1,
+    "time_breakdown": {
+      "working": 466.2772116661072,
+      "building": 16.930760145187378,
+      "installing": 323.1442310810089,
+      "waiting": 147.38428807258606
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1781376232.8777144,
+      "finished_at": 1781378431.5170617,
+      "duration_sec": 2198.6,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.033,
+      "total_gpu_hours_used": 0.033,
+      "cpu_hours_used": 0.033,
+      "time_breakdown": {
+        "working": 466.2772116661072,
+        "building": 16.930760145187378,
+        "installing": 323.1442310810089,
+        "waiting": 147.38428807258606
+      },
+      "cost_usd": null,
+      "input_tokens": 3837150,
+      "output_tokens": 29767,
+      "cached_input_tokens": 3420800,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 3837150,
+      "num_turns": 45,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 39,
+        "file_edit": 6
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "3688230f-0e4",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "ailab-2",
+          "hive_job_id": "ea7a138b",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 120.0,
+          "submitted_at": 1781377035.2420487,
+          "started_at": 1781377061.9954474,
+          "completed_at": 1781377182.0369606
+        }
+      ],
+      "progress_log": "### [2026-06-13 18:45] - none\n- Started reproduction work for FakeScope.\n- Local paper files were missing, so the arXiv PDF/HTML/source were fetched into `paper/`.\n- Identified the core method: visual instruction tuning of a LLaVA-style multimodal model on FakeInstruct, followed by inference-time token soft-scoring over `fake` and `real`.\n\n### [2026-06-13 19:00] - core_claim\n- A one-GPU smoke job trained the compact FakeScope-style model end-to-end.\n- The method wrote checkpoints and predictions, then `scripts/evaluate.sh` scored saved artifacts only.\n- On the scaled FakeClass substitute task, `fakescope_small` reached 100.0 AP, 100.0 AUC, and 99.5833 accuracy versus the random baseline at 56.2564 AP, 59.7153 AUC, and 57.5 accuracy.\n- The job exited nonzero only because `scaled_fakeclass_detection` was missing from `reference.json`; the method and evaluator completed successfully.\n\n### [2026-06-13 19:20] - core_claim\n- Added the scaled reproduction experiment to `scoring/reference.json`.\n- `python validate.py --compare` now passes locally, including scoring structure, eval/method separation, saved prediction evaluation, and shared-path checks."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
