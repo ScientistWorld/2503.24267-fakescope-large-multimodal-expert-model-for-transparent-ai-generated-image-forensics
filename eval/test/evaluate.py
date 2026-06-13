@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -39,11 +40,14 @@ def score_predictions(path: Path) -> dict[str, float]:
     y_true = []
     y_score = []
     y_pred = []
+    categories = []
     for row in rows:
         label = row.get("label")
         if label not in {"fake", "real"}:
             raise SystemExit(f"{path}: invalid label {label!r}")
         score = float(row["prob_fake"])
+        if math.isnan(score) or math.isinf(score):
+            raise SystemExit(f"{path}: prob_fake must be finite: {score}")
         if not 0.0 <= score <= 1.0:
             raise SystemExit(f"{path}: prob_fake outside [0, 1]: {score}")
         prediction = row.get("prediction")
@@ -55,12 +59,15 @@ def score_predictions(path: Path) -> dict[str, float]:
         y_true.append(1 if label == "fake" else 0)
         y_score.append(score)
         y_pred.append(1 if prediction == "fake" else 0)
+        categories.append(str(row.get("category", "unknown")))
 
     return {
         "accuracy": round(accuracy(y_true, y_pred) * 100.0, 4),
         "ap": round(average_precision(y_true, y_score) * 100.0, 4),
         "auc": round(roc_auc(y_true, y_score) * 100.0, 4),
         "balanced_accuracy": round(balanced_accuracy(y_true, y_pred) * 100.0, 4),
+        "worst_category_balanced_accuracy": round(worst_category_balanced_accuracy(y_true, y_pred, categories) * 100.0, 4),
+        "brier_score": round(brier_score(y_true, y_score) * 100.0, 4),
         "calibration_error": round(expected_calibration_error(y_true, y_score) * 100.0, 4),
         "num_examples": int(len(rows)),
     }
@@ -77,6 +84,19 @@ def balanced_accuracy(y_true: list[int], y_pred: list[int]) -> float:
         if denom:
             recalls.append(sum(int(y == label and p == label) for y, p in zip(y_true, y_pred)) / denom)
     return sum(recalls) / max(1, len(recalls))
+
+
+def worst_category_balanced_accuracy(y_true: list[int], y_pred: list[int], categories: list[str]) -> float:
+    scores = []
+    for category in sorted(set(categories)):
+        idxs = [idx for idx, value in enumerate(categories) if value == category]
+        if idxs:
+            scores.append(balanced_accuracy([y_true[idx] for idx in idxs], [y_pred[idx] for idx in idxs]))
+    return min(scores) if scores else 0.0
+
+
+def brier_score(y_true: list[int], y_score: list[float]) -> float:
+    return sum((score - truth) ** 2 for truth, score in zip(y_true, y_score)) / max(1, len(y_true))
 
 
 def average_precision(y_true: list[int], y_score: list[float]) -> float:
@@ -133,32 +153,10 @@ def expected_calibration_error(y_true: list[int], y_score: list[float], bins: in
     return error
 
 
-def train_experiment_methods(train_scores_path: Path) -> dict[str, list[str]]:
-    if not train_scores_path.is_file():
-        raise SystemExit(f"Train scores not found: {train_scores_path}")
-    train_scores = json.loads(train_scores_path.read_text())
-    experiments = train_scores.get("experiments", train_scores)
-    out = {}
-    for exp_name, exp_data in experiments.items():
-        if exp_name.startswith("_") or not isinstance(exp_data, dict):
-            continue
-        results = exp_data.get("results", exp_data)
-        methods = [
-            method_name
-            for method_name, method_scores in results.items()
-            if not method_name.startswith("_") and isinstance(method_scores, dict)
-        ]
-        if methods:
-            out[exp_name] = methods
-    if not out:
-        raise SystemExit(f"No method entries found in {train_scores_path}")
-    return out
-
-
 def build_experiment(exp_name: str, methods: dict[str, dict[str, float]]) -> dict:
     descriptions = {
         PRIMARY_EXPERIMENT: "Held-out test slice: odd-indexed paired examples from the scaled FakeScope-style binary forensic detection set.",
-        AUX_EXPERIMENT: "Held-out test slice: odd-indexed paired examples for the token soft-scoring ablation.",
+        AUX_EXPERIMENT: "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics for the token soft-scoring claim.",
     }
     return {
         "_slice": SLICE,
@@ -170,20 +168,19 @@ def build_experiment(exp_name: str, methods: dict[str, dict[str, float]]) -> dic
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pred-dir", type=Path, default=Path("scoring/predictions"))
-    parser.add_argument("--train-scores", type=Path, default=Path("scoring/scores_train.json"))
     parser.add_argument("--output", type=Path, default=Path("scoring/scores_test.json"))
     args = parser.parse_args()
 
-    experiment_methods = train_experiment_methods(args.train_scores)
-    experiments = {}
-    for exp_name, method_names in experiment_methods.items():
-        method_scores = {}
-        for method_name in method_names:
-            pred_file = args.pred_dir / f"{method_name}.jsonl"
-            if not pred_file.is_file():
-                raise SystemExit(f"Missing prediction file for train-scored method {method_name}: {pred_file}")
-            method_scores[method_name] = score_predictions(pred_file)
-        experiments[exp_name] = build_experiment(exp_name, method_scores)
+    methods = {}
+    for pred_file in sorted(args.pred_dir.glob("*.jsonl")):
+        methods[pred_file.stem] = score_predictions(pred_file)
+    if not methods:
+        raise SystemExit(f"No prediction files found in {args.pred_dir}")
+
+    experiments = {
+        PRIMARY_EXPERIMENT: build_experiment(PRIMARY_EXPERIMENT, methods),
+        AUX_EXPERIMENT: build_experiment(AUX_EXPERIMENT, methods),
+    }
 
     scores = {"_slice": SLICE, "experiments": experiments}
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -16,14 +17,6 @@ AUX_EXPERIMENT = "scaled_token_soft_scoring_ablation"
 
 def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-
-
-def load_reference_methods(path: Path, experiment: str) -> set[str]:
-    if not path.is_file():
-        return set()
-    reference = json.loads(path.read_text())
-    results = reference.get("experiments", {}).get(experiment, {}).get("results", {})
-    return set(results)
 
 
 def split_key(row: dict) -> int:
@@ -47,11 +40,14 @@ def score_predictions(path: Path) -> dict[str, float]:
     y_true = []
     y_score = []
     y_pred = []
+    categories = []
     for row in rows:
         label = row.get("label")
         if label not in {"fake", "real"}:
             raise SystemExit(f"{path}: invalid label {label!r}")
         score = float(row["prob_fake"])
+        if math.isnan(score) or math.isinf(score):
+            raise SystemExit(f"{path}: prob_fake must be finite: {score}")
         if not 0.0 <= score <= 1.0:
             raise SystemExit(f"{path}: prob_fake outside [0, 1]: {score}")
         prediction = row.get("prediction")
@@ -63,12 +59,15 @@ def score_predictions(path: Path) -> dict[str, float]:
         y_true.append(1 if label == "fake" else 0)
         y_score.append(score)
         y_pred.append(1 if prediction == "fake" else 0)
+        categories.append(str(row.get("category", "unknown")))
 
     return {
         "accuracy": round(accuracy(y_true, y_pred) * 100.0, 4),
         "ap": round(average_precision(y_true, y_score) * 100.0, 4),
         "auc": round(roc_auc(y_true, y_score) * 100.0, 4),
         "balanced_accuracy": round(balanced_accuracy(y_true, y_pred) * 100.0, 4),
+        "worst_category_balanced_accuracy": round(worst_category_balanced_accuracy(y_true, y_pred, categories) * 100.0, 4),
+        "brier_score": round(brier_score(y_true, y_score) * 100.0, 4),
         "calibration_error": round(expected_calibration_error(y_true, y_score) * 100.0, 4),
         "num_examples": int(len(rows)),
     }
@@ -85,6 +84,19 @@ def balanced_accuracy(y_true: list[int], y_pred: list[int]) -> float:
         if denom:
             recalls.append(sum(int(y == label and p == label) for y, p in zip(y_true, y_pred)) / denom)
     return sum(recalls) / max(1, len(recalls))
+
+
+def worst_category_balanced_accuracy(y_true: list[int], y_pred: list[int], categories: list[str]) -> float:
+    scores = []
+    for category in sorted(set(categories)):
+        idxs = [idx for idx, value in enumerate(categories) if value == category]
+        if idxs:
+            scores.append(balanced_accuracy([y_true[idx] for idx in idxs], [y_pred[idx] for idx in idxs]))
+    return min(scores) if scores else 0.0
+
+
+def brier_score(y_true: list[int], y_score: list[float]) -> float:
+    return sum((score - truth) ** 2 for truth, score in zip(y_true, y_score)) / max(1, len(y_true))
 
 
 def average_precision(y_true: list[int], y_score: list[float]) -> float:
@@ -153,7 +165,6 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pred-dir", type=Path, default=Path("scoring/predictions"))
     parser.add_argument("--output", type=Path, default=Path("scoring/scores_train.json"))
-    parser.add_argument("--reference", type=Path, default=Path("scoring/reference.json"))
     args = parser.parse_args()
 
     methods = {}
@@ -169,17 +180,10 @@ def main() -> None:
         )
     }
 
-    aux_reference_methods = load_reference_methods(args.reference, AUX_EXPERIMENT)
-    aux_methods = {
-        name: score
-        for name, score in methods.items()
-        if name in aux_reference_methods
-    }
-    if aux_methods:
-        experiments[AUX_EXPERIMENT] = build_experiment(
-            "Train slice: even-indexed paired examples for the token soft-scoring ablation.",
-            aux_methods,
-        )
+    experiments[AUX_EXPERIMENT] = build_experiment(
+        "Train slice: even-indexed paired examples scored with probability-quality metrics for the token soft-scoring claim.",
+        methods,
+    )
 
     scores = {"_slice": SLICE, "experiments": experiments}
     args.output.parent.mkdir(parents=True, exist_ok=True)

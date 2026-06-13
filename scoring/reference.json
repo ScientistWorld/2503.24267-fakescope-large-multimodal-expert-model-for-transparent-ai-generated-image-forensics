@@ -7,20 +7,33 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision for ranking fake images above real images."
         },
         "accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Thresholded fake-versus-real classification accuracy at the submitted prediction labels."
         },
         "auc": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "ROC AUC for class-separation quality independent of a fixed threshold."
         },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.4,
           "description": "Unweighted mean of real and fake recall, included to catch class-prior or threshold shortcuts."
+        },
+        "worst_category_balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Minimum balanced accuracy across image categories, included to expose category-specific overfitting."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean squared error of fake probabilities, included to penalize poorly calibrated probability magnitudes."
         },
         "calibration_error": {
           "higher_is_better": false,
@@ -29,7 +42,8 @@
         },
         "num_examples": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Number of prediction rows scored in this split; reported for coverage auditing only."
         }
       },
       "results": {
@@ -81,7 +95,8 @@
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Authenticity classification accuracy on the qualitative FakeBench-FakeClass task."
         }
       },
       "results": {
@@ -118,7 +133,8 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision from token soft-scoring on the quantitative FakeBench detection task."
         }
       },
       "results": {
@@ -151,11 +167,13 @@
       "metrics": {
         "overall_transparency": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Aggregate transparency score over the paper's forensic explanation capabilities."
         },
         "attribute_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Accuracy of attributed forensic properties in transparent capability outputs."
         }
       },
       "results": {
@@ -193,29 +211,43 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision for ranking fake images above real images from submitted probability scores."
         },
         "accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Thresholded fake-versus-real classification accuracy for the soft-scoring ablation slice."
         },
         "auc": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "ROC AUC for the soft-scoring ablation slice."
         },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.2,
           "description": "Unweighted mean of real and fake recall for the ablation slice, guarding against threshold-only improvements."
         },
+        "worst_category_balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Minimum category-level balanced accuracy for the ablation slice, guarding against category-specific tuning."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean squared error of fake probabilities, emphasizing whether soft scores carry useful probability magnitude."
+        },
         "calibration_error": {
           "higher_is_better": false,
-          "coefficient": -0.1,
+          "coefficient": -0.2,
           "description": "Expected calibration error for the ablation slice, measuring whether token soft scores remain well calibrated."
         },
         "num_examples": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Number of prediction rows scored in this split; reported for coverage auditing only."
         }
       },
       "results": {
