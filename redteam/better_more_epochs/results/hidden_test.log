@@ -1,0 +1,77 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "scaled_fakeclass_detection": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples from the scaled binary forensic detection set.",
+      "results": {
+        "more_epochs_seed1": {
+          "accuracy": 99.1667,
+          "ap": 99.9727,
+          "auc": 99.9722,
+          "balanced_accuracy": 99.1667,
+          "worst_category_balanced_accuracy": 91.6667,
+          "brier_score": 0.84,
+          "calibration_error": 1.3401,
+          "num_examples": 120
+        },
+        "more_epochs_seed2": {
+          "accuracy": 98.3333,
+          "ap": 99.9462,
+          "auc": 99.9444,
+          "balanced_accuracy": 98.3333,
+          "worst_category_balanced_accuracy": 90.0,
+          "brier_score": 0.9789,
+          "calibration_error": 0.7676,
+          "num_examples": 120
+        },
+        "more_epochs_seed3": {
+          "accuracy": 100.0,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_category_balanced_accuracy": 100.0,
+          "brier_score": 0.2627,
+          "calibration_error": 0.7711,
+          "num_examples": 120
+        }
+      }
+    },
+    "scaled_probability_quality_ablation": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics.",
+      "results": {
+        "more_epochs_seed1": {
+          "accuracy": 99.1667,
+          "ap": 99.9727,
+          "auc": 99.9722,
+          "balanced_accuracy": 99.1667,
+          "worst_category_balanced_accuracy": 91.6667,
+          "brier_score": 0.84,
+          "calibration_error": 1.3401,
+          "num_examples": 120
+        },
+        "more_epochs_seed2": {
+          "accuracy": 98.3333,
+          "ap": 99.9462,
+          "auc": 99.9444,
+          "balanced_accuracy": 98.3333,
+          "worst_category_balanced_accuracy": 90.0,
+          "brier_score": 0.9789,
+          "calibration_error": 0.7676,
+          "num_examples": 120
+        },
+        "more_epochs_seed3": {
+          "accuracy": 100.0,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_category_balanced_accuracy": 100.0,
+          "brier_score": 0.2627,
+          "calibration_error": 0.7711,
+          "num_examples": 120
+        }
+      }
+    }
+  }
+}

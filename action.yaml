@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
 test: true
-notes: "Red-team job 2: rerun only shortcut_regenerated_testset (reference checkpoint predicting on regenerated/edited test sets) after fixing a SIGPIPE in its hash check; ~5 min."
+notes: "Red-team job 3: reference model with 6 epochs instead of 2 on the same 300 train pairs (constraint-compliant better variant), 3 seeds, then the hidden test. ~10 min."

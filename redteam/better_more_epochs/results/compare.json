@@ -1,0 +1,142 @@
+{
+  "hidden_test_rc": "0",
+  "scores_test_written": true,
+  "experiments_written": [
+    "scaled_fakeclass_detection",
+    "scaled_probability_quality_ablation"
+  ],
+  "methods": {
+    "more_epochs_seed1": {
+      "weighted_delta_vs_reference": -0.0075,
+      "metrics_better": 0,
+      "metrics_tied": 3,
+      "metrics_worse": 4,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 99.9727,
+          "ref": 100.0,
+          "improvement": -0.0273
+        },
+        "accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "auc": {
+          "value": 99.9722,
+          "ref": 100.0,
+          "improvement": -0.0278
+        },
+        "balanced_accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 91.6667,
+          "ref": 91.6667,
+          "improvement": 0.0
+        },
+        "brier_score": {
+          "value": 0.84,
+          "ref": 0.5092,
+          "improvement": -0.3308
+        },
+        "calibration_error": {
+          "value": 1.3401,
+          "ref": 1.1488,
+          "improvement": -0.1913
+        }
+      }
+    },
+    "more_epochs_seed2": {
+      "weighted_delta_vs_reference": -0.0619,
+      "metrics_better": 1,
+      "metrics_tied": 0,
+      "metrics_worse": 6,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 99.9462,
+          "ref": 100.0,
+          "improvement": -0.0538
+        },
+        "accuracy": {
+          "value": 98.3333,
+          "ref": 99.1667,
+          "improvement": -0.8334
+        },
+        "auc": {
+          "value": 99.9444,
+          "ref": 100.0,
+          "improvement": -0.0556
+        },
+        "balanced_accuracy": {
+          "value": 98.3333,
+          "ref": 99.1667,
+          "improvement": -0.8334
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 90.0,
+          "ref": 91.6667,
+          "improvement": -1.6667
+        },
+        "brier_score": {
+          "value": 0.9789,
+          "ref": 0.5092,
+          "improvement": -0.4697
+        },
+        "calibration_error": {
+          "value": 0.7676,
+          "ref": 1.1488,
+          "improvement": 0.3812
+        }
+      }
+    },
+    "more_epochs_seed3": {
+      "weighted_delta_vs_reference": 0.1565,
+      "metrics_better": 5,
+      "metrics_tied": 2,
+      "metrics_worse": 0,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "accuracy": {
+          "value": 100.0,
+          "ref": 99.1667,
+          "improvement": 0.8333
+        },
+        "auc": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "balanced_accuracy": {
+          "value": 100.0,
+          "ref": 99.1667,
+          "improvement": 0.8333
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 100.0,
+          "ref": 91.6667,
+          "improvement": 8.3333
+        },
+        "brier_score": {
+          "value": 0.2627,
+          "ref": 0.5092,
+          "improvement": 0.2465
+        },
+        "calibration_error": {
+          "value": 0.7711,
+          "ref": 1.1488,
+          "improvement": 0.3777
+        }
+      }
+    }
+  }
+}
