@@ -17,7 +17,7 @@ cd "$ROOT"
   echo "regenerate with method.sh sizes (300/120) vs shipped test images:"
   (cd data/fakescope_synth/test/images && sha256sum *.png) > "$S/h_shipped.txt"
   (cd "$S/regen_same/test/images" && sha256sum *.png) > "$S/h_same.txt"
-  (cd "$S/regen_default/test/images" && sha256sum *.png | head -240) > "$S/h_default.txt"
+  (cd "$S/regen_default/test/images" && sha256sum *.png) | grep -E '  00(0[0-9][0-9]|1[01][0-9])_' > "$S/h_default.txt" || true
   echo "  identical files: $(comm -12 <(sort "$S/h_shipped.txt") <(sort "$S/h_same.txt") | wc -l) / 240"
   echo "generator defaults (1200/400): test rows $(wc -l < "$S/regen_default/test_manifest.jsonl"); first 240 identical to shipped: $(comm -12 <(sort "$S/h_shipped.txt") <(sort "$S/h_default.txt") | wc -l) / 240"
 } | tee "$HERE/regeneration_check.txt"
