@@ -1,0 +1,4 @@
+train acc 1.0
+hidden test rc=0; experiments written: ['scaled_fakeclass_detection', 'scaled_probability_quality_ablation']
+method                                       wdelta   b/t/w    n          ap         auc    accuracy  balanced_a  worst_cate  brier_scor  calibratio
+bruteforce_pixel_stats                      -0.0716 0/1/6    120     99.6754     99.6111     98.3333     98.3333     91.6667      1.4930      1.4166

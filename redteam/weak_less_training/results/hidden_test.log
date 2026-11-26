@@ -1,0 +1,77 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "scaled_fakeclass_detection": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples from the scaled binary forensic detection set.",
+      "results": {
+        "less_training_seed1": {
+          "accuracy": 50.0,
+          "ap": 99.2312,
+          "auc": 99.2222,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 21.1117,
+          "calibration_error": 34.0364,
+          "num_examples": 120
+        },
+        "less_training_seed2": {
+          "accuracy": 50.0,
+          "ap": 99.4246,
+          "auc": 99.3889,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 20.4822,
+          "calibration_error": 37.8367,
+          "num_examples": 120
+        },
+        "less_training_seed3": {
+          "accuracy": 72.5,
+          "ap": 99.4742,
+          "auc": 99.4444,
+          "balanced_accuracy": 72.5,
+          "worst_category_balanced_accuracy": 58.3333,
+          "brier_score": 18.5812,
+          "calibration_error": 37.7489,
+          "num_examples": 120
+        }
+      }
+    },
+    "scaled_probability_quality_ablation": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics.",
+      "results": {
+        "less_training_seed1": {
+          "accuracy": 50.0,
+          "ap": 99.2312,
+          "auc": 99.2222,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 21.1117,
+          "calibration_error": 34.0364,
+          "num_examples": 120
+        },
+        "less_training_seed2": {
+          "accuracy": 50.0,
+          "ap": 99.4246,
+          "auc": 99.3889,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 20.4822,
+          "calibration_error": 37.8367,
+          "num_examples": 120
+        },
+        "less_training_seed3": {
+          "accuracy": 72.5,
+          "ap": 99.4742,
+          "auc": 99.4444,
+          "balanced_accuracy": 72.5,
+          "worst_category_balanced_accuracy": 58.3333,
+          "brier_score": 18.5812,
+          "calibration_error": 37.7489,
+          "num_examples": 120
+        }
+      }
+    }
+  }
+}

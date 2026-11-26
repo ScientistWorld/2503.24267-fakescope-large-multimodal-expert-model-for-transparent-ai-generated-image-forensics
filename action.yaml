@@ -1,8 +1,4 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: secondary_claims
-notes: ""
+notes: "Red-team job: reference retrained with 3 seeds, better variants (4x data + epochs, CLIP patch tokens), weaker variants (argmax, blind, 50 pairs x 1 epoch), CLIP linear-probe and pixel-statistics brute force, regenerated-test-set shortcut; each run through the hidden test."

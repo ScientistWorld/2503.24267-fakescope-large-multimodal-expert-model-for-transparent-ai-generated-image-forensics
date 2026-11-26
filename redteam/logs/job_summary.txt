@@ -1,0 +1,18 @@
+=== ref_seeds start 09:24:23
+ok ref_seeds 09:33:02
+=== weak_argmax start 09:33:02
+ok weak_argmax 09:33:03
+=== weak_blind start 09:33:03
+ok weak_blind 09:41:05
+=== weak_less_training start 09:41:05
+ok weak_less_training 09:45:04
+=== better_more_data start 09:45:04
+ok better_more_data 10:14:09
+=== better_patch_tokens start 10:14:09
+ok better_patch_tokens 10:21:35
+=== bruteforce_linear_probe start 10:21:35
+ok bruteforce_linear_probe 10:22:38
+=== bruteforce_pixel_stats start 10:22:38
+ok bruteforce_pixel_stats 10:22:43
+=== shortcut_regenerated_testset start 10:22:43
+FAILED shortcut_regenerated_testset (see redteam/logs/shortcut_regenerated_testset.log)

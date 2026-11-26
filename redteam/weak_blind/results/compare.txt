@@ -1,0 +1,5 @@
+hidden test rc=0; experiments written: ['scaled_fakeclass_detection', 'scaled_probability_quality_ablation']
+method                                       wdelta   b/t/w    n          ap         auc    accuracy  balanced_a  worst_cate  brier_scor  calibratio
+blind_seed1                                 -6.4841 0/0/7    120     50.0000     50.0000     50.0000     50.0000     50.0000     25.5001      7.0720
+blind_seed2                                 -6.7118 0/0/7    120     50.0000     50.0000     50.0000     50.0000     50.0000     30.7769     24.0351
+blind_seed3                                 -6.6270 0/0/7    120     50.0000     50.0000     50.0000     50.0000     50.0000     28.3288     18.2450

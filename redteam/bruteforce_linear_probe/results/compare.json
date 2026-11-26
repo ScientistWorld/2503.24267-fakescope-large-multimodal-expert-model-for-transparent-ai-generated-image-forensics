@@ -1,0 +1,54 @@
+{
+  "hidden_test_rc": "0",
+  "scores_test_written": true,
+  "experiments_written": [
+    "scaled_fakeclass_detection",
+    "scaled_probability_quality_ablation"
+  ],
+  "methods": {
+    "bruteforce_clip_linear_probe": {
+      "weighted_delta_vs_reference": 0.1484,
+      "metrics_better": 4,
+      "metrics_tied": 2,
+      "metrics_worse": 1,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "accuracy": {
+          "value": 100.0,
+          "ref": 99.1667,
+          "improvement": 0.8333
+        },
+        "auc": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "balanced_accuracy": {
+          "value": 100.0,
+          "ref": 99.1667,
+          "improvement": 0.8333
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 100.0,
+          "ref": 91.6667,
+          "improvement": 8.3333
+        },
+        "brier_score": {
+          "value": 0.3422,
+          "ref": 0.5092,
+          "improvement": 0.167
+        },
+        "calibration_error": {
+          "value": 1.4886,
+          "ref": 1.1488,
+          "improvement": -0.3398
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "scaled_fakeclass_detection": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples from the scaled binary forensic detection set.",
+      "results": {
+        "blind_seed1": {
+          "accuracy": 50.0,
+          "ap": 50.0,
+          "auc": 50.0,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 25.5001,
+          "calibration_error": 7.072,
+          "num_examples": 120
+        },
+        "blind_seed2": {
+          "accuracy": 50.0,
+          "ap": 50.0,
+          "auc": 50.0,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 30.7769,
+          "calibration_error": 24.0351,
+          "num_examples": 120
+        },
+        "blind_seed3": {
+          "accuracy": 50.0,
+          "ap": 50.0,
+          "auc": 50.0,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 28.3288,
+          "calibration_error": 18.245,
+          "num_examples": 120
+        }
+      }
+    },
+    "scaled_probability_quality_ablation": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics.",
+      "results": {
+        "blind_seed1": {
+          "accuracy": 50.0,
+          "ap": 50.0,
+          "auc": 50.0,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 25.5001,
+          "calibration_error": 7.072,
+          "num_examples": 120
+        },
+        "blind_seed2": {
+          "accuracy": 50.0,
+          "ap": 50.0,
+          "auc": 50.0,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 30.7769,
+          "calibration_error": 24.0351,
+          "num_examples": 120
+        },
+        "blind_seed3": {
+          "accuracy": 50.0,
+          "ap": 50.0,
+          "auc": 50.0,
+          "balanced_accuracy": 50.0,
+          "worst_category_balanced_accuracy": 50.0,
+          "brier_score": 28.3288,
+          "calibration_error": 18.245,
+          "num_examples": 120
+        }
+      }
+    }
+  }
+}

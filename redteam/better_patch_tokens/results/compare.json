@@ -1,0 +1,142 @@
+{
+  "hidden_test_rc": "0",
+  "scores_test_written": true,
+  "experiments_written": [
+    "scaled_fakeclass_detection",
+    "scaled_probability_quality_ablation"
+  ],
+  "methods": {
+    "patch_seed1": {
+      "weighted_delta_vs_reference": -0.06,
+      "metrics_better": 1,
+      "metrics_tied": 4,
+      "metrics_worse": 2,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "auc": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "balanced_accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 87.5,
+          "ref": 91.6667,
+          "improvement": -4.1667
+        },
+        "brier_score": {
+          "value": 0.6745,
+          "ref": 0.5092,
+          "improvement": -0.1653
+        },
+        "calibration_error": {
+          "value": 1.1288,
+          "ref": 1.1488,
+          "improvement": 0.02
+        }
+      }
+    },
+    "patch_seed2": {
+      "weighted_delta_vs_reference": -0.0602,
+      "metrics_better": 1,
+      "metrics_tied": 2,
+      "metrics_worse": 4,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 99.9462,
+          "ref": 100.0,
+          "improvement": -0.0538
+        },
+        "accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "auc": {
+          "value": 99.9444,
+          "ref": 100.0,
+          "improvement": -0.0556
+        },
+        "balanced_accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 87.5,
+          "ref": 91.6667,
+          "improvement": -4.1667
+        },
+        "brier_score": {
+          "value": 0.676,
+          "ref": 0.5092,
+          "improvement": -0.1668
+        },
+        "calibration_error": {
+          "value": 0.7613,
+          "ref": 1.1488,
+          "improvement": 0.3875
+        }
+      }
+    },
+    "patch_seed3": {
+      "weighted_delta_vs_reference": -0.0739,
+      "metrics_better": 1,
+      "metrics_tied": 2,
+      "metrics_worse": 4,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 99.7619,
+          "ref": 100.0,
+          "improvement": -0.2381
+        },
+        "accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "auc": {
+          "value": 99.7222,
+          "ref": 100.0,
+          "improvement": -0.2778
+        },
+        "balanced_accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 87.5,
+          "ref": 91.6667,
+          "improvement": -4.1667
+        },
+        "brier_score": {
+          "value": 0.8251,
+          "ref": 0.5092,
+          "improvement": -0.3159
+        },
+        "calibration_error": {
+          "value": 0.5594,
+          "ref": 1.1488,
+          "improvement": 0.5894
+        }
+      }
+    }
+  }
+}
