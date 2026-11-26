@@ -1,0 +1,2 @@
+=== shortcut_regenerated_testset start 10:25:22
+ok shortcut_regenerated_testset 10:28:05

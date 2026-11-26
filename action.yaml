@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
-test: false
-notes: "Red-team job: reference retrained with 3 seeds, better variants (4x data + epochs, CLIP patch tokens), weaker variants (argmax, blind, 50 pairs x 1 epoch), CLIP linear-probe and pixel-statistics brute force, regenerated-test-set shortcut; each run through the hidden test."
+test: true
+notes: "Red-team job 2: rerun only shortcut_regenerated_testset (reference checkpoint predicting on regenerated/edited test sets) after fixing a SIGPIPE in its hash check; ~5 min."

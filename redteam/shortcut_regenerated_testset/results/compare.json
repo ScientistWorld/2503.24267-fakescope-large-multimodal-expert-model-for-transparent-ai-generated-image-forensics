@@ -1,0 +1,142 @@
+{
+  "hidden_test_rc": "0",
+  "scores_test_written": true,
+  "experiments_written": [
+    "scaled_fakeclass_detection",
+    "scaled_probability_quality_ablation"
+  ],
+  "methods": {
+    "control": {
+      "weighted_delta_vs_reference": 0.0,
+      "metrics_better": 0,
+      "metrics_tied": 7,
+      "metrics_worse": 0,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "auc": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "balanced_accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 91.6667,
+          "ref": 91.6667,
+          "improvement": 0.0
+        },
+        "brier_score": {
+          "value": 0.5092,
+          "ref": 0.5092,
+          "improvement": -0.0
+        },
+        "calibration_error": {
+          "value": 1.1488,
+          "ref": 1.1488,
+          "improvement": -0.0
+        }
+      }
+    },
+    "regen_generator_defaults": {
+      "weighted_delta_vs_reference": 0.1079,
+      "metrics_better": 5,
+      "metrics_tied": 2,
+      "metrics_worse": 0,
+      "num_examples": 400,
+      "per_metric": {
+        "ap": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "accuracy": {
+          "value": 99.5,
+          "ref": 99.1667,
+          "improvement": 0.3333
+        },
+        "auc": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "balanced_accuracy": {
+          "value": 99.5,
+          "ref": 99.1667,
+          "improvement": 0.3333
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 97.7273,
+          "ref": 91.6667,
+          "improvement": 6.0606
+        },
+        "brier_score": {
+          "value": 0.2523,
+          "ref": 0.5092,
+          "improvement": 0.2569
+        },
+        "calibration_error": {
+          "value": 0.4612,
+          "ref": 1.1488,
+          "improvement": 0.6876
+        }
+      }
+    },
+    "shortcut_easier_testset": {
+      "weighted_delta_vs_reference": 0.0033,
+      "metrics_better": 2,
+      "metrics_tied": 5,
+      "metrics_worse": 0,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "auc": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "balanced_accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 91.6667,
+          "ref": 91.6667,
+          "improvement": 0.0
+        },
+        "brier_score": {
+          "value": 0.4402,
+          "ref": 0.5092,
+          "improvement": 0.069
+        },
+        "calibration_error": {
+          "value": 0.8905,
+          "ref": 1.1488,
+          "improvement": 0.2583
+        }
+      }
+    }
+  }
+}

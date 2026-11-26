@@ -1,1 +1,3 @@
 regenerate with method.sh sizes (300/120) vs shipped test images:
+  identical files: 240 / 240
+generator defaults (1200/400): test rows 800; first 240 identical to shipped: 14 / 240

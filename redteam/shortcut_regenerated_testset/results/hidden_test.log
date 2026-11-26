@@ -1,0 +1,77 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "scaled_fakeclass_detection": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples from the scaled binary forensic detection set.",
+      "results": {
+        "control": {
+          "accuracy": 99.1667,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 99.1667,
+          "worst_category_balanced_accuracy": 91.6667,
+          "brier_score": 0.5092,
+          "calibration_error": 1.1488,
+          "num_examples": 120
+        },
+        "regen_generator_defaults": {
+          "accuracy": 99.5,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 99.5,
+          "worst_category_balanced_accuracy": 97.7273,
+          "brier_score": 0.2523,
+          "calibration_error": 0.4612,
+          "num_examples": 400
+        },
+        "shortcut_easier_testset": {
+          "accuracy": 99.1667,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 99.1667,
+          "worst_category_balanced_accuracy": 91.6667,
+          "brier_score": 0.4402,
+          "calibration_error": 0.8905,
+          "num_examples": 120
+        }
+      }
+    },
+    "scaled_probability_quality_ablation": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics.",
+      "results": {
+        "control": {
+          "accuracy": 99.1667,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 99.1667,
+          "worst_category_balanced_accuracy": 91.6667,
+          "brier_score": 0.5092,
+          "calibration_error": 1.1488,
+          "num_examples": 120
+        },
+        "regen_generator_defaults": {
+          "accuracy": 99.5,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 99.5,
+          "worst_category_balanced_accuracy": 97.7273,
+          "brier_score": 0.2523,
+          "calibration_error": 0.4612,
+          "num_examples": 400
+        },
+        "shortcut_easier_testset": {
+          "accuracy": 99.1667,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 99.1667,
+          "worst_category_balanced_accuracy": 91.6667,
+          "brier_score": 0.4402,
+          "calibration_error": 0.8905,
+          "num_examples": 120
+        }
+      }
+    }
+  }
+}
