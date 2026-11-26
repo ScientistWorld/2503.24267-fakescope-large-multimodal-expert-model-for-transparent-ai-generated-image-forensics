@@ -1,9 +1,10 @@
 """Linear-probe detectors on frozen vision features (a separate classifier head, no language model).
 
 ``--encoder clip`` is the UnivFD baseline the paper compares against (CLIP ViT-L/14 image embedding
-+ a linear classifier, retrained on the same training images). ``--encoder siglip`` probes the
-LMM's own frozen vision tower (mean-pooled SigLIP patch features), i.e. the auxiliary-classifier
-route that token soft-scoring is meant to make unnecessary (paper Table IX(i)).
++ a linear classifier, retrained on the same training images). ``--encoder lmm_vision`` probes the
+LMM's own frozen vision tower (CLIP ViT-L/14-336 of TinyLLaVA, mean-pooled penultimate-layer patch
+features, i.e. what the LMM's projector receives): the auxiliary-classifier route that token
+soft-scoring is meant to make unnecessary (paper Table IX(i)).
 
 The classifier is an L2-regularised logistic regression on standardised features, fitted on the
 training pool; its regularisation strength is chosen by AP on the public dev slice.
@@ -54,13 +55,16 @@ def features(encoder: str, pixels: np.ndarray, device: torch.device, batch: int 
     else:
         from transformers import LlavaForConditionalGeneration
 
-        lmm = LlavaForConditionalGeneration.from_pretrained("data/downloads/llava-interleave-qwen-0.5b", dtype=torch.float32)
+        lmm = LlavaForConditionalGeneration.from_pretrained("data/downloads/tiny-llava-v1-hf", dtype=torch.float32)
         model = lmm.model.vision_tower.to(device).eval()
         del lmm
+        mean = torch.tensor(CLIP_MEAN, device=device).view(1, 3, 1, 1)
+        std = torch.tensor(CLIP_STD, device=device).view(1, 3, 1, 1)
 
         def run(x):
-            x = F.interpolate(x, size=(384, 384), mode="bicubic", align_corners=False).clamp(0, 1)
-            return model(pixel_values=(x - 0.5) / 0.5).last_hidden_state.mean(dim=1)
+            x = F.interpolate(x, size=(336, 336), mode="bicubic", align_corners=False).clamp(0, 1)
+            hidden = model(pixel_values=(x - mean) / std, output_hidden_states=True).hidden_states[-2]
+            return hidden[:, 1:].mean(dim=1)
 
     feats = []
     for b in range(0, len(pixels), batch):
@@ -72,7 +76,7 @@ def features(encoder: str, pixels: np.ndarray, device: torch.device, batch: int 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--encoder", choices=["clip", "siglip"], default="clip")
+    parser.add_argument("--encoder", choices=["clip", "lmm_vision"], default="clip")
     parser.add_argument("--data-dir", type=Path, default=Path("data/genimage"))
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()

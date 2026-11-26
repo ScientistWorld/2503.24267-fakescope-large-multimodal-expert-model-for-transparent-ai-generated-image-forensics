@@ -2,7 +2,7 @@
 # Fetches every pre-existing artifact from public Hugging Face repositories (pinned revisions)
 # and builds the image sets under data/genimage/.
 #   - Tiny-GenImage parquet shards (TheKernel01/Tiny-GenImage): train 6.6 GB, validation 1.75 GB
-#   - LLaVA-Interleave-Qwen-0.5B (llava-hf/llava-interleave-qwen-0.5b-hf): 1.7 GB
+#   - TinyLLaVA-1.4B (bczhou/tiny-llava-v1-hf; CLIP ViT-L/14-336 + MLP projector + TinyLlama-1.1B): 5.6 GB
 #   - CLIP ViT-L/14 (openai/clip-vit-large-patch14): 1.7 GB (linear-probe baseline)
 # Prepared images take ~0.4 GB. Needs python with numpy, pillow and pyarrow.
 set -euo pipefail
@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 
 HF=https://huggingface.co
 DATA_REV=89c4fe9efd0ebc7ce5c7641ef57d578ccd639c69
-LLAVA_REV=1090956dd1c79bc93ae98dcf395590369435ec91
+LLAVA_REV=70f28eb22f0265a8a41858f6aebc1928cedd53eb
 CLIP_REV=32bd64288804d66eefd0ccbe215aa642df71cc41
 
 fetch() {  # url dest
@@ -22,10 +22,10 @@ fetch() {  # url dest
 
 mkdir -p data/downloads
 
-LLAVA_DIR=data/downloads/llava-interleave-qwen-0.5b
-for f in config.json generation_config.json preprocessor_config.json processor_config.json chat_template.json \
-         special_tokens_map.json tokenizer.json tokenizer_config.json added_tokens.json vocab.json merges.txt model.safetensors; do
-  fetch "$HF/llava-hf/llava-interleave-qwen-0.5b-hf/resolve/$LLAVA_REV/$f" "$LLAVA_DIR/$f"
+LLAVA_DIR=data/downloads/tiny-llava-v1-hf
+for f in config.json generation_config.json preprocessor_config.json special_tokens_map.json tokenizer.json \
+         tokenizer_config.json model.safetensors.index.json model-00001-of-00002.safetensors model-00002-of-00002.safetensors; do
+  fetch "$HF/bczhou/tiny-llava-v1-hf/resolve/$LLAVA_REV/$f" "$LLAVA_DIR/$f"
 done
 
 CLIP_DIR=data/downloads/clip-vit-large-patch14
@@ -48,3 +48,13 @@ if [ ! -s data/genimage/train.jsonl ] || [ ! -s data/genimage/dev.jsonl ] || [ !
   python data/prepare_genimage.py --shards "$RAW" --out data/genimage
   python eval/test/prepare_test.py --raw-dir "$RAW" --out-dir data/genimage/test --index data/genimage/test.jsonl  # deletes $RAW
 fi
+
+# The dev evaluator keeps its own copy of the dev labels; check that it matches the rebuilt dev slice.
+python - <<'PY'
+import json
+dev = [json.loads(l) for l in open("data/genimage/dev.jsonl")]
+key = [json.loads(l) for l in open("eval/train/dev_labels.jsonl")]
+mine = [{k: r[k] for k in ("id", "label", "generator", "slice")} for r in dev]
+assert mine == key, "data/genimage/dev.jsonl does not match eval/train/dev_labels.jsonl: the source data changed"
+print("image sets ready:", len(dev), "dev images,", sum(1 for _ in open("data/genimage/test.jsonl")), "test images")
+PY

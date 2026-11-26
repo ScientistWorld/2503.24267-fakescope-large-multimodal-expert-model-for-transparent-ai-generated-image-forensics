@@ -1,9 +1,9 @@
 {
-  "_notes": "Scaled reproduction of FakeScope (arXiv 2503.24267). The scored experiments run on real generator outputs (Tiny-GenImage: ImageNet photographs vs. ADM, GLIDE, VQDM, BigGAN, Midjourney, SD1.5, Wukong; all images centre-cropped, resized to 224 px and JPEG re-encoded at a random quality). The reference is a 0.5B LLaVA-style LMM fine-tuned on templated forensic instructions, not the paper's 7B models on FakeInstruct, so the paper's numbers are not on this scale: they are kept under '_paper_results' (per experiment) and '_paper_reported' (top level) and are never compared against. 'results' holds the gym's own reference runs on the hidden test.",
+  "_notes": "Scaled reproduction of FakeScope (arXiv 2503.24267). The scored experiments run on real generator outputs from Tiny-GenImage (ImageNet photographs vs. ADM, GLIDE, VQDM in training; Midjourney as the dev slice's unseen generator; two further generators held out for the hidden test). Every image is centre-cropped, resized to 224 px and JPEG re-encoded at a random quality in [70, 95]. The reference is the paper's method at small scale: a LLaVA-1.5-architecture LMM (TinyLLaVA-1.4B: CLIP ViT-L/14-336, MLP projector, TinyLlama-1.1B) with the vision encoder frozen and projector + LLM fully fine-tuned on templated forensic instructions, probabilities from token soft-scoring. It is not the paper's 7B models trained on FakeInstruct over 17 generators, so the paper's numbers are not on this scale: they are kept under '_paper_results' (per experiment) and '_paper_reported' (top level) and are never compared against. 'results' holds the gym's own reference rows on the hidden test, identical to the frozen rows in eval/test/frozen_reference.json: fakescope_lmm, its argmax and absolute-only ablations are the mean of three training seeds.",
   "experiments": {
     "genimage_seen_generators": {
       "description": "Detection of fakes from the generators present in the training pool (plus real photographs). Analogue of the paper's in-distribution FakeBench detection (Tables II, VIII, IX).",
-      "notes": "1500 fakes (ADM, GLIDE, VQDM; 500 each) + 1500 ImageNet photographs from the Tiny-GenImage validation split, never in data/ with labels.",
+      "notes": "Hidden test: 1500 fakes (ADM, GLIDE, VQDM; 500 each, from the Tiny-GenImage validation split, never in data/ with labels) + 1500 ImageNet validation photographs. Dev slice: 900 + 900 from the train split.",
       "weight": 0.4,
       "primary_metric": "ap",
       "metrics": {
@@ -61,7 +61,7 @@
     },
     "genimage_unseen_generators": {
       "description": "Detection of fakes from generators absent from the training pool (plus other real photographs). Analogue of the paper's generalization study (Sec. VI-D, Table VI) and its AntifakePrompt/AIGCDetectBenchmark results (Table VIII).",
-      "notes": "1500 fakes from three generators that appear nowhere in data/ (500 each) + 1500 other ImageNet photographs. The dev slice uses BigGAN as its unseen generator; the test generators differ from it.",
+      "notes": "Hidden test: 1500 fakes from two generators that appear nowhere in data/ (750 each) + 1500 other ImageNet validation photographs. The dev slice's unseen generator (Midjourney, 900 fakes + 900 photographs) is a different one, so tuning on it is not tuning on the test generators.",
       "weight": 0.4,
       "primary_metric": "ap",
       "metrics": {

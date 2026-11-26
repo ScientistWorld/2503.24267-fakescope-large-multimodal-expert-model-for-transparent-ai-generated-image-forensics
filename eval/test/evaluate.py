@@ -8,10 +8,12 @@ A submission is *failed* (worst value in every metric of every experiment) when 
 contains a row for a test id that is not a JSON object with a finite numeric ``prob_fake`` in
 [0, 1], has two rows for one test id, or misses any test id. Rows for other ids are ignored.
 
-Reference rows are fixed by eval/: ``frozen_reference.json`` stores, for the gym's reference
-runs, the sha256 of their prediction files and their scores (computed by this file with
-``--freeze``). Those rows are always written. A prediction file that reuses a frozen name but has
-different content is scored under ``<name>__submitted`` instead of overwriting the reference row.
+Reference rows are fixed by eval/: ``frozen_reference.json`` stores, for each of the gym's
+reference rows, its scores and the sha256 of the prediction file(s) it was computed from (written
+by this file with ``--freeze``). A row recorded from several runs (e.g. three training seeds) holds
+the mean of their scores. Those rows are always written. A recorded prediction file is not scored
+again; a prediction file that reuses a recorded name with different content is scored under
+``<name>__submitted`` and never overwrites a reference row.
 """
 from __future__ import annotations
 
@@ -36,8 +38,8 @@ EXPERIMENTS = {
 }
 WORST = {"ap": 0.0, "accuracy": 0.0, "brier": 100.0}
 DESCRIPTIONS = {
-    "genimage_seen_generators": "Hidden test: 1500 fakes from the training-pool generators + 1500 real photographs.",
-    "genimage_unseen_generators": "Hidden test: 1500 fakes from three generators absent from data/ + 1500 other real photographs.",
+    "genimage_seen_generators": "Hidden test: 1500 fakes from the three training-pool generators (500 each, new images) + 1500 real photographs.",
+    "genimage_unseen_generators": "Hidden test: 1500 fakes from two generators that appear nowhere in data/ (750 each) + 1500 other real photographs.",
     "probability_quality": "Hidden test: all 6000 images, Brier score of prob_fake (x100).",
 }
 
@@ -67,7 +69,7 @@ def read_probs(path: Path, ids: list[str]) -> np.ndarray:
             continue
         try:
             row = json.loads(line)
-        except json.JSONDecodeError as exc:
+        except (json.JSONDecodeError, RecursionError) as exc:
             raise InvalidSubmission(f"line {lineno}: not JSON") from exc
         if not isinstance(row, dict):
             raise InvalidSubmission(f"line {lineno}: not a JSON object")
@@ -135,35 +137,50 @@ def evaluate_file(path: Path, key) -> tuple[dict, str]:
         return worst(), f"failed: {exc}"
 
 
+def freeze(spec: str, pred_dir: Path, key) -> dict:
+    """spec: comma-separated 'row=stem1+stem2+...' (mean over the files) or 'stem' (row named after the file)."""
+    rows = {}
+    for item in [s.strip() for s in spec.split(",") if s.strip()]:
+        row, _, stems = item.partition("=")
+        stems = stems or row
+        files, per_file = {}, []
+        for stem in stems.split("+"):
+            path = pred_dir / f"{stem}.jsonl"
+            results, status = evaluate_file(path, key)
+            if status != "ok":
+                raise SystemExit(f"cannot freeze {row}: {stem}: {status}")
+            files[stem] = sha256(path)
+            per_file.append(results)
+        mean = {exp: {m: round(float(np.mean([r[exp][m] for r in per_file])), 4) for m in per_file[0][exp]} for exp in per_file[0]}
+        rows[row] = {"results": mean, "files": files, "runs": len(per_file)}
+    return {"rows": rows}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pred-dir", type=Path, default=Path("scoring/predictions"))
     parser.add_argument("--output", type=Path, default=Path("scoring/scores_test.json"))
-    parser.add_argument("--freeze", default="", help="comma-separated method names to (re)freeze as reference rows")
+    parser.add_argument("--freeze", default="", help="gym maintenance: record reference rows (see freeze())")
     args = parser.parse_args()
 
     key = load_key()
-    frozen = json.loads(FROZEN.read_text()) if FROZEN.exists() else {}
     if args.freeze:
-        for name in [n for n in args.freeze.split(",") if n]:
-            path = args.pred_dir / f"{name}.jsonl"
-            results, status = evaluate_file(path, key)
-            if status != "ok":
-                raise SystemExit(f"cannot freeze {name}: {status}")
-            frozen[name] = {"sha256": sha256(path), "results": results}
-        FROZEN.write_text(json.dumps(frozen, indent=2, sort_keys=True) + "\n")
+        FROZEN.write_text(json.dumps(freeze(args.freeze, args.pred_dir, key), indent=2, sort_keys=True) + "\n")
+    frozen_rows = json.loads(FROZEN.read_text())["rows"] if FROZEN.exists() else {}
+    recorded = {stem: sha for row in frozen_rows.values() for stem, sha in row["files"].items()}
 
     results: dict[str, dict] = {exp: {} for exp in EXPERIMENTS}
     status: dict[str, str] = {}
-    for name in sorted(frozen):
+    for name in sorted(frozen_rows):
         for exp in EXPERIMENTS:
-            results[exp][name] = frozen[name]["results"][exp]
-        status[name] = "frozen reference row"
+            results[exp][name] = frozen_rows[name]["results"][exp]
+        runs = frozen_rows[name].get("runs", 1)
+        status[name] = "frozen reference row" + (f" (mean of {runs} runs)" if runs > 1 else "")
     for path in sorted(args.pred_dir.glob("*.jsonl")) if args.pred_dir.is_dir() else []:
         name = path.stem
-        if name in frozen:
-            if sha256(path) == frozen[name]["sha256"]:
-                continue
+        if name in recorded and sha256(path) == recorded[name]:
+            continue  # a recorded reference file: already part of its frozen row
+        if name in recorded or name in frozen_rows:
             name = f"{name}__submitted"
         while name in status:
             name = f"{name}_"

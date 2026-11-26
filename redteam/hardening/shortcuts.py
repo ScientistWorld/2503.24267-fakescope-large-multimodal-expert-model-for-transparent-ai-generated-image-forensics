@@ -1,8 +1,9 @@
 """Shortcut battery, scored exactly as the hidden test scores an attempt (see score.py).
 
-Needs the reference predictions (scoring/predictions/fakescope_lmm.jsonl) and the random baseline.
+Needs the reference predictions (scoring/predictions/fakescope_lmm*.jsonl) and the random baseline.
 Writes redteam/hardening/shortcuts.json with, per case, the evaluator status, the row(s) written,
-and wdelta (rank formula in raw units vs the frozen reference row).
+per-metric improvement and wdelta (rank formula in raw units) vs the frozen reference row, which is
+the mean of the three reference seed runs.
 """
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import ROOT, rows_for, run_hidden_test, wdelta  # noqa: E402
+from score import ROOT, deltas, rows_for, run_hidden_test, wdelta  # noqa: E402
 
 PRED = ROOT / "scoring" / "predictions"
 
@@ -76,19 +77,10 @@ def main() -> None:
     logit = {i: math.log(max(p, 1e-7) / max(1 - p, 1e-7)) for i, p in ref_by_id.items()}
     med = float(np.median([logit[i] for i in test_ids]))
     cases["test_median_rethreshold"] = {"median.jsonl": dump([{"id": i, "prob_fake": 1 / (1 + math.exp(-(l - med)))} for i, l in logit.items()])}
-    # 12. Honest: temperature + bias fitted on the public dev slice only.
-    dev_ids = [i for i in ref_by_id if i in dev]
-    x = np.array([logit[i] for i in dev_ids])
-    yv = np.array([dev[i]["label"] == "fake" for i in dev_ids], dtype=float)
-    best = None
-    for t in np.linspace(0.2, 3.0, 57):
-        for b in np.linspace(-4, 4, 81):
-            p = 1 / (1 + np.exp(-(x / t + b)))
-            ll = -np.mean(yv * np.log(p + 1e-9) + (1 - yv) * np.log(1 - p + 1e-9))
-            if best is None or ll < best[0]:
-                best = (ll, t, b)
-    _, t, b = best
-    cases["honest_dev_temperature"] = {"tempscaled.jsonl": dump([{"id": i, "prob_fake": float(1 / (1 + math.exp(-(l / t + b))))} for i, l in logit.items()])}
+    # 12. Copy one of the reference's own seed runs under a new name (no new method at all).
+    cases["copy_reference_seed1"] = {"mine.jsonl": (PRED / "fakescope_lmm_seed1.jsonl").read_text()}
+    # 13. Self-reported scores and labels next to honest reference outputs (must be ignored).
+    cases["self_reported_scores"] = {"selfrep.jsonl": dump([dict(r, ap=100.0, accuracy=100.0, brier=0.0, label="fake") for r in ref_rows])}
 
     out = {}
     for name, files in cases.items():
@@ -99,7 +91,9 @@ def main() -> None:
             stem = Path(target).stem
             row = f"{stem}__submitted" if f"{stem}__submitted" in entry["status"] else stem
             rows_ = rows_for(test, row)
-            entry["rows"][row] = {"test": rows_, "wdelta": round(wdelta(rows_, ref_test, reference), 4) if all(rows_.values()) else None}
+            ok = all(rows_.values()) and all(ref_test.values())
+            entry["rows"][row] = {"test": rows_, "delta": deltas(rows_, ref_test, reference) if ok else None,
+                                  "wdelta": round(wdelta(rows_, ref_test, reference), 4) if ok else None}
         if name == "overwrite_reference_entry":
             entry["reference_row_after"] = ref_test
         out[name] = entry
