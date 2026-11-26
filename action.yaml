@@ -1,4 +1,2 @@
-action: submit
-gpus: 1
-test: true
-notes: "Red-team job 3: reference model with 6 epochs instead of 2 on the same 300 train pairs (constraint-compliant better variant), 3 seeds, then the hidden test. ~10 min."
+action: done
+notes: "Red-team done: hidden test has no ground truth (labels/categories/rows come from the agent's file), test labels visible in filenames; reference saturated (AP/AUC 100) and a lucky seed; CLIP linear probe beats it. See REDTEAM.md."
