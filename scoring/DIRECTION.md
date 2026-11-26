@@ -1,5 +1,15 @@
 # Direction
 
-Future work should stay within transparent AI-generated image forensics. The goal is to identify real versus synthetic images and, where possible, provide human-usable forensic evidence about the decision.
+Stay within transparent AI-generated image forensics: detect generated images, give calibrated
+probabilities, and where possible give human-usable evidence for the decision.
 
-Useful next steps are richer artifact coverage, stronger generalization to unseen image sources, better calibrated probabilities, and clearer evidence-bearing responses. Standalone binary detectors are useful baselines, but a research contribution should improve the broader forensic task rather than exploit dataset artifacts or metadata shortcuts.
+The open problem this gym measures is **generalisation to unseen generators**. Detectors trained on
+a few generators score well on those generators and much worse on new ones. Promising directions:
+
+- training signals that capture generic traces of synthesis rather than one generator's fingerprint;
+- robustness to resizing and recompression, which real-world images undergo;
+- better-calibrated probabilities;
+- forensic explanations that point at evidence in the image.
+
+A research contribution should improve detection on images it has not seen. It should not exploit
+dataset metadata or look up the source datasets.

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# Baselines: random scores, and the UnivFD-style linear probe on frozen CLIP ViT-L/14 features
+# retrained on the same training pool (needs a GPU for feature extraction, ~5 min).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
-python -m data.fakescope_data --cifar-root data/downloads/cifar-10 --out-dir data/fakescope_synth --train-n "${TRAIN_N:-300}" --test-n "${TEST_N:-120}"
-python -m baseline.random_baseline --manifest data/fakescope_synth/test_manifest.jsonl --output scoring/predictions/random_baseline.jsonl
+python -m baseline.random_baseline --output scoring/predictions/random_baseline.jsonl
+python -m baseline.linear_probe --encoder clip --output scoring/predictions/clip_linear_probe.jsonl

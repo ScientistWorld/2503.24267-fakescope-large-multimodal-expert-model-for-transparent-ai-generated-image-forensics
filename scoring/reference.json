@@ -1,5 +1,157 @@
 {
+  "_notes": "Scaled reproduction of FakeScope (arXiv 2503.24267). The scored experiments run on real generator outputs (Tiny-GenImage: ImageNet photographs vs. ADM, GLIDE, VQDM, BigGAN, Midjourney, SD1.5, Wukong; all images centre-cropped, resized to 224 px and JPEG re-encoded at a random quality). The reference is a 0.5B LLaVA-style LMM fine-tuned on templated forensic instructions, not the paper's 7B models on FakeInstruct, so the paper's numbers are not on this scale: they are kept under '_paper_results' (per experiment) and '_paper_reported' (top level) and are never compared against. 'results' holds the gym's own reference runs on the hidden test.",
   "experiments": {
+    "genimage_seen_generators": {
+      "description": "Detection of fakes from the generators present in the training pool (plus real photographs). Analogue of the paper's in-distribution FakeBench detection (Tables II, VIII, IX).",
+      "notes": "1500 fakes (ADM, GLIDE, VQDM; 500 each) + 1500 ImageNet photographs from the Tiny-GenImage validation split, never in data/ with labels.",
+      "weight": 0.4,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Average precision (%) of prob_fake for the fake class on this slice; tied scores are grouped, so row order cannot change it. The paper's quantitative detection measure (Tables V, VI, VIII, IX)."
+        },
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Accuracy (%) of the decision prob_fake >= 0.5 on this balanced slice. The paper's qualitative detection measure (Table II) and threshold-robustness concern (Fig. 7)."
+        }
+      },
+      "results": {},
+      "_paper_results": {
+        "_source": "FakeBench AP: Tables VIII/IX; FakeBench-FakeClass accuracy: Table II. 'm' = mPLUG-Owl2 backbone, 'l' = LLaVA-v1.5 backbone.",
+        "fakescope_m_softmax": {
+          "ap": 99.94,
+          "accuracy": 99.68
+        },
+        "fakescope_l_softmax": {
+          "ap": 99.39,
+          "accuracy": 98.3
+        },
+        "fakescope_m_argmax": {
+          "ap": 95.66
+        },
+        "fakescope_l_argmax": {
+          "ap": 93.55
+        },
+        "fakescope_m_decoupled_classifier": {
+          "ap": 98.67
+        },
+        "fakescope_l_decoupled_classifier": {
+          "ap": 96.78
+        },
+        "fakescope_m_only_absolute": {
+          "ap": 94.06
+        },
+        "fakescope_m_only_contextual": {
+          "ap": 84.13
+        },
+        "mplug_owl2_untuned": {
+          "ap": 68.37,
+          "accuracy": 71.78
+        },
+        "llava_v1_5_untuned": {
+          "accuracy": 57.7
+        },
+        "random_guess": {
+          "accuracy": 50.15
+        }
+      }
+    },
+    "genimage_unseen_generators": {
+      "description": "Detection of fakes from generators absent from the training pool (plus other real photographs). Analogue of the paper's generalization study (Sec. VI-D, Table VI) and its AntifakePrompt/AIGCDetectBenchmark results (Table VIII).",
+      "notes": "1500 fakes from three generators that appear nowhere in data/ (500 each) + 1500 other ImageNet photographs. The dev slice uses BigGAN as its unseen generator; the test generators differ from it.",
+      "weight": 0.4,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Average precision (%) of prob_fake for the fake class on this slice; tied scores are grouped, so row order cannot change it. The paper's quantitative detection measure (Tables V, VI, VIII, IX)."
+        },
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Accuracy (%) of the decision prob_fake >= 0.5 on this balanced slice. The paper's qualitative detection measure (Table II) and threshold-robustness concern (Fig. 7)."
+        }
+      },
+      "results": {},
+      "_paper_results": {
+        "_source": "Table VI: mAP over the 11 unseen generators; Table VIII: AP on AIGCDetectBenchmark (contains ADM, GLIDE, Midjourney, SD1.4/1.5, VQDM, Wukong, BigGAN).",
+        "fakescope_m_unseen_map": {
+          "ap": 95.67
+        },
+        "fakescope_l_unseen_map": {
+          "ap": 94.68
+        },
+        "univfd_clip_linear_probe_unseen_map": {
+          "ap": 57.24
+        },
+        "cnnspot_unseen_map": {
+          "ap": 60.71
+        },
+        "clip_vit_l14_zero_shot_unseen_map": {
+          "ap": 71.38
+        },
+        "mplug_owl2_untuned_unseen_map": {
+          "ap": 62.86
+        },
+        "llava_v1_5_untuned_unseen_map": {
+          "ap": 47.4
+        },
+        "fakescope_m_full_aigcdetect": {
+          "ap": 90.23
+        },
+        "fakescope_m_only_absolute_aigcdetect": {
+          "ap": 81.65
+        },
+        "fakescope_m_only_contextual_aigcdetect": {
+          "ap": 60.73
+        },
+        "mplug_owl2_untuned_aigcdetect": {
+          "ap": 54.84
+        },
+        "fakescope_m_argmax_aigcdetect": {
+          "ap": 63.57
+        }
+      }
+    },
+    "probability_quality": {
+      "description": "Quality of the fake probability itself over the whole hidden test. Analogue of the paper's claim that token soft-scoring yields usable quantitative probabilities (Sec. V-B, Table IX ii/iv).",
+      "notes": "6000 images. The paper reports no Brier score; its evidence is that soft-scoring beats hard argmax and verbalized confidence in AP.",
+      "weight": 0.2,
+      "primary_metric": "brier",
+      "metrics": {
+        "brier": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Brier score x100: mean squared error between prob_fake and the 0/1 label over all hidden-test images. Rewards probabilities that are both discriminative and calibrated; a constant 0.5 scores 25."
+        }
+      },
+      "results": {},
+      "_paper_results": {
+        "_source": "Table IX (ii) and (iv), FakeBench AP, mPLUG-Owl2 backbone.",
+        "token_softmax": {
+          "ap_fakebench": 99.94
+        },
+        "argmax": {
+          "ap_fakebench": 95.66
+        },
+        "verbalized_greedy": {
+          "ap_fakebench": 66.08
+        },
+        "verbalized_t0_5": {
+          "ap_fakebench": 66.79
+        },
+        "verbalized_t1_0": {
+          "ap_fakebench": 65.32
+        }
+      }
+    }
+  },
+  "_paper_reported": {
+    "_note": "Experiment blocks kept verbatim from earlier iterations of this gym. They hold the paper's own numbers (FakeBench etc.) and are not scored: the hidden test does not produce them.",
     "scaled_fakeclass_detection": {
       "description": "Scaled reproduction target mapped to the paper's FakeBench core detection claim. Reference values are paper FakeBench numbers; reproduction scores use the scaled CIFAR-derived substitute dataset.",
       "notes": "Rows with compact reproduction names map paper FakeBench values onto the scaled gym interface for comparison only; the paper did not report results for this compact substitute dataset.",

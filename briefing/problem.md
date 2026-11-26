@@ -1,18 +1,40 @@
 # Problem
 
-The task is AI-generated image forensics. Given an image, a system must determine whether it is real or AI-generated and produce outputs that can support transparent forensic analysis.
+The task is AI-generated image forensics: given an image, decide whether it is a real photograph or
+the output of an image generator, and give a calibrated probability that it is generated. A system
+may also produce a natural-language response explaining its judgment.
 
-The minimum reusable gym task in this workspace is binary authenticity detection on a balanced image set. Real examples are natural CIFAR-10 images resized to a common resolution. Synthetic examples are generated from the same source images with deterministic artifact injection designed to mimic common synthesis traces: over-smoothed texture, checkerboard resampling, local contrast shifts, and edge halos.
+## Data
 
-Inputs:
+All images come from the public Tiny-GenImage dataset (a balanced subset of GenImage). Real images
+are ImageNet photographs. Generated images come from several image generators: diffusion models,
+a GAN, and commercial and open text-to-image models. `scripts/download.sh` fetches the source data
+and builds three image sets under `data/genimage/`:
 
-- An RGB image.
-- Optionally, a natural-language forensic question such as "What is the authenticity of this image?"
+| Set | Path | Labels | Content |
+|---|---|---|---|
+| Training pool | `train.jsonl`, `train/` | yes (`label`, `generator`) | 5100 real photographs + 5098 fakes from three *training generators* (ADM, GLIDE, VQDM) |
+| Dev slice | `dev.jsonl`, `dev/` | yes (`label`, `generator`, `slice`) | `seen`: 900 new fakes from the training generators + 900 photographs; `unseen`: 900 BigGAN fakes + 900 other photographs |
+| Hidden test | `test.jsonl`, `test/` | no | 6000 images: fakes from the training generators, fakes from three further generators that appear nowhere in `data/`, and photographs |
 
-Expected outputs:
+Image ids are random and carry no information. Every image, real or generated, went through the
+same normalisation, so file format, size and compression carry no label information. Each image
+was converted to RGB, centre-cropped to a square, resized to 224x224 (bicubic) and re-encoded as JPEG
+at a random quality between 70 and 95. Grayscale photographs were removed.
 
-- A probability that the image is fake.
-- A discrete label, `fake` or `real`.
-- Optionally, a short natural-language response or explanation.
+The central difficulty is **generalisation to generators that were never seen in training**.
+Detectors trained on a few generators tend to learn generator-specific traces that do not transfer.
+The dev slice's `unseen` part (BigGAN) lets you measure this. The hidden test's unseen generators
+are different ones.
 
-The dataset code lives in `data/` and is independent of the paper method. A future method must not import from `method/` to load data.
+## Inputs and outputs
+
+Input: an RGB image (and optionally a natural-language forensic question such as "What is the
+authenticity of this image?").
+
+Output, for every image in the dev slice and the hidden test:
+
+- `prob_fake`: probability in [0, 1] that the image is generated;
+- optionally `response`: a short natural-language answer or explanation (not scored).
+
+The data code lives in `data/` and does not depend on `method/`.

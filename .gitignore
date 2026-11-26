@@ -107,3 +107,7 @@ python_wheels/
 core.[0-9]*
 core.*
 .git-credentials
+
+# hidden-test raw shards and prepared image sets
+/eval/test/_raw/
+/data/genimage/

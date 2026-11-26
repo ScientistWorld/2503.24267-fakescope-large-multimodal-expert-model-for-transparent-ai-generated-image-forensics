@@ -9,4 +9,5 @@ uv pip install --system \
   numpy \
   scikit-learn \
   tqdm \
-  huggingface_hub
+  huggingface_hub \
+  pyarrow

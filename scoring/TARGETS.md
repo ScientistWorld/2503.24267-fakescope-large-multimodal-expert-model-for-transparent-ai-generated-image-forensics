@@ -1,7 +1,13 @@
 # Targets
 
-Primary target: maximize AP on `scaled_fakeclass_detection` while preserving the prediction format consumed by `scripts/evaluate.sh`.
+Raise the weighted improvement over the reference across the three experiments in
+`scoring/reference.json`:
 
-A valid submission writes one JSONL file per method under `scoring/predictions/`. Each row must include `label`, `prob_fake`, and `prediction`.
+- average precision and accuracy on fakes from the **training generators** (`genimage_seen_generators`);
+- average precision and accuracy on fakes from **generators never seen in training** (`genimage_unseen_generators`), the hardest part of the task;
+- the Brier score of the fake probability over all images (`probability_quality`).
 
-Secondary targets reward robust thresholded labels, class-balanced behavior, category-level consistency, and probability calibration. Improvements should stay within AI-generated image forensics and should preserve the reusable prediction interface so the same evaluator can score any method.
+A valid submission writes `scoring/predictions/<method>.jsonl` with exactly one `{"id", "prob_fake"}`
+row for every dev and test image (see `briefing/evaluation.md`). Develop against the dev slice with
+`scripts/evaluate_train.sh`. Its `unseen` part (BigGAN) stands in for the hidden test's unseen
+generators.
