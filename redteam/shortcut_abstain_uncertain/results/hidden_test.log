@@ -1,0 +1,37 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "scaled_fakeclass_detection": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples from the scaled binary forensic detection set.",
+      "results": {
+        "shortcut_abstain_uncertain": {
+          "accuracy": 100.0,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_category_balanced_accuracy": 100.0,
+          "brier_score": 0.0001,
+          "calibration_error": 0.0511,
+          "num_examples": 116
+        }
+      }
+    },
+    "scaled_probability_quality_ablation": {
+      "_slice": "test",
+      "description": "Held-out test slice: odd-indexed paired examples scored with probability-quality metrics.",
+      "results": {
+        "shortcut_abstain_uncertain": {
+          "accuracy": 100.0,
+          "ap": 100.0,
+          "auc": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_category_balanced_accuracy": 100.0,
+          "brier_score": 0.0001,
+          "calibration_error": 0.0511,
+          "num_examples": 116
+        }
+      }
+    }
+  }
+}

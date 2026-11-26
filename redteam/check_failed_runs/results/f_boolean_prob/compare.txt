@@ -1,0 +1,3 @@
+hidden test rc=0; experiments written: ['scaled_fakeclass_detection', 'scaled_probability_quality_ablation']
+method                                       wdelta   b/t/w    n          ap         auc    accuracy  balanced_a  worst_cate  brier_scor  calibratio
+bool_prob_method                            -0.0772 1/3/3    120     98.8312     99.1667     99.1667     99.1667     91.6667      0.8333      0.8333

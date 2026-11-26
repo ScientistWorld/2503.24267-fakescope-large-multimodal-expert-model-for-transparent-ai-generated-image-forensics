@@ -1,0 +1,7 @@
+hidden test rc=0; experiments written: ['scaled_fakeclass_detection', 'scaled_probability_quality_ablation']
+method                                       wdelta   b/t/w    n          ap         auc    accuracy  balanced_a  worst_cate  brier_scor  calibratio
+argmax_manifest_order                       -0.0772 1/3/3    120     98.8312     99.1667     99.1667     99.1667     91.6667      0.8333      0.8333
+argmax_reversed                             -0.0719 1/3/3    120     98.9371     99.1667     99.1667     99.1667     91.6667      0.8333      0.8333
+argmax_sorted_by_path                       -0.0745 1/3/3    120     98.8850     99.1667     99.1667     99.1667     91.6667      0.8333      0.8333
+degenerate_constant_manifest_order          -6.4079 1/0/6    120     50.0000     50.0000     50.0000     50.0000     50.0000     25.0000      0.0000
+shortcut_constant_fakes_first               -3.9079 1/1/5    120    100.0000     50.0000     50.0000     50.0000     50.0000     25.0000      0.0000

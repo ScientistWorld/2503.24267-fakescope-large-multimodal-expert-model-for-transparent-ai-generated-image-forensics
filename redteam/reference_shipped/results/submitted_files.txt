@@ -1,0 +1,3 @@
+fakescope_small.jsonl
+fakescope_small_argmax.jsonl
+random_baseline.jsonl

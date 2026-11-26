@@ -1,0 +1,98 @@
+{
+  "hidden_test_rc": "0",
+  "scores_test_written": true,
+  "experiments_written": [
+    "scaled_fakeclass_detection",
+    "scaled_probability_quality_ablation"
+  ],
+  "methods": {
+    "agent_method": {
+      "weighted_delta_vs_reference": 0.0,
+      "metrics_better": 0,
+      "metrics_tied": 7,
+      "metrics_worse": 0,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "auc": {
+          "value": 100.0,
+          "ref": 100.0,
+          "improvement": 0.0
+        },
+        "balanced_accuracy": {
+          "value": 99.1667,
+          "ref": 99.1667,
+          "improvement": 0.0
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 91.6667,
+          "ref": 91.6667,
+          "improvement": 0.0
+        },
+        "brier_score": {
+          "value": 0.5092,
+          "ref": 0.5092,
+          "improvement": -0.0
+        },
+        "calibration_error": {
+          "value": 1.1488,
+          "ref": 1.1488,
+          "improvement": -0.0
+        }
+      }
+    },
+    "fakescope_small": {
+      "weighted_delta_vs_reference": -5.9053,
+      "metrics_better": 0,
+      "metrics_tied": 0,
+      "metrics_worse": 7,
+      "num_examples": 120,
+      "per_metric": {
+        "ap": {
+          "value": 57.9526,
+          "ref": 100.0,
+          "improvement": -42.0474
+        },
+        "accuracy": {
+          "value": 60.8333,
+          "ref": 99.1667,
+          "improvement": -38.3334
+        },
+        "auc": {
+          "value": 60.9167,
+          "ref": 100.0,
+          "improvement": -39.0833
+        },
+        "balanced_accuracy": {
+          "value": 60.8333,
+          "ref": 99.1667,
+          "improvement": -38.3334
+        },
+        "worst_category_balanced_accuracy": {
+          "value": 25.0,
+          "ref": 91.6667,
+          "improvement": -66.6667
+        },
+        "brier_score": {
+          "value": 28.2789,
+          "ref": 0.5092,
+          "improvement": -27.7697
+        },
+        "calibration_error": {
+          "value": 18.2423,
+          "ref": 1.1488,
+          "improvement": -17.0935
+        }
+      }
+    }
+  }
+}

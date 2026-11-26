@@ -1,0 +1,5 @@
+{
+  "hidden_test_rc": "1",
+  "scores_test_written": false,
+  "note": "evaluate_test.sh wrote no scores_test.json: no method gets any entry"
+}
