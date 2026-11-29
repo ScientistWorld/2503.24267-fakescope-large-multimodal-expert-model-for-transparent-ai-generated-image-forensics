@@ -357,7 +357,7 @@ def main() -> None:
     tr.add_argument("--output-dir", default="checkpoints/fakescope_lmm")
     tr.add_argument("--epochs", type=int, default=2)
     tr.add_argument("--batch-size", type=int, default=16)
-    tr.add_argument("--micro-batch-size", type=int, default=8, help="gradient accumulation chunk (memory only; same update)")
+    tr.add_argument("--micro-batch-size", type=int, default=4, help="gradient accumulation chunk (memory only; same update)")
     tr.add_argument("--lr", type=float, default=2e-5)
     tr.add_argument("--seed", type=int, default=0)
     tr.add_argument("--instructions", choices=["full", "absolute"], default="full")

@@ -1,8 +1,4 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: secondary_claims
-notes: ""
+notes: "Hardening job (1 GPU, sequential, resumable, priority order): TinyLLaVA-1.4B FakeScope reference x3 seeds + argmax; random + CLIP linear probe; zero-shot LMM + absolute-only x3; variants (blur/JPEG aug, 4 epochs, LMM-vision probe, 20% data, train-on-dev shortcut, 1 epoch, extra seeds); freeze reference rows; score variants and shortcut battery through the hidden test."
