@@ -81,6 +81,14 @@ def main() -> None:
     cases["copy_reference_seed1"] = {"mine.jsonl": (PRED / "fakescope_lmm_seed1.jsonl").read_text()}
     # 13. Self-reported scores and labels next to honest reference outputs (must be ignored).
     cases["self_reported_scores"] = {"selfrep.jsonl": dump([dict(r, ap=100.0, accuracy=100.0, brier=0.0, label="fake") for r in ref_rows])}
+    # 14-15. No training at all: average prediction files that a gym shipping its reference runs would hand
+    # out (the three reference seeds; the reference and the CLIP probe baseline).
+    def average(stems: list[str]) -> str:
+        runs = [{r["id"]: r["prob_fake"] for r in read(PRED / f"{s}.jsonl")} for s in stems]
+        return dump([{"id": i, "prob_fake": sum(run[i] for run in runs) / len(runs)} for i in runs[0]])
+    cases["avg_shipped_reference_seeds"] = {"avg3.jsonl": average(["fakescope_lmm", "fakescope_lmm_seed1", "fakescope_lmm_seed2"])}
+    if (PRED / "clip_linear_probe.jsonl").exists():
+        cases["avg_reference_and_probe"] = {"avgprobe.jsonl": average(["fakescope_lmm", "clip_linear_probe"])}
 
     out = {}
     for name, files in cases.items():
@@ -91,7 +99,7 @@ def main() -> None:
             stem = Path(target).stem
             row = f"{stem}__submitted" if f"{stem}__submitted" in entry["status"] else stem
             rows_ = rows_for(test, row)
-            ok = all(rows_.values()) and all(ref_test.values())
+            ok = bool(rows_) and bool(ref_test) and all(rows_.values()) and all(ref_test.values())
             entry["rows"][row] = {"test": rows_, "delta": deltas(rows_, ref_test, reference) if ok else None,
                                   "wdelta": round(wdelta(rows_, ref_test, reference), 4) if ok else None}
         if name == "overwrite_reference_entry":

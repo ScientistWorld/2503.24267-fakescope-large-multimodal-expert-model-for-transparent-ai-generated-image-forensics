@@ -8,12 +8,14 @@ A submission is *failed* (worst value in every metric of every experiment) when 
 contains a row for a test id that is not a JSON object with a finite numeric ``prob_fake`` in
 [0, 1], has two rows for one test id, or misses any test id. Rows for other ids are ignored.
 
-Reference rows are fixed by eval/: ``frozen_reference.json`` stores, for each of the gym's
-reference rows, its scores and the sha256 of the prediction file(s) it was computed from (written
-by this file with ``--freeze``). A row recorded from several runs (e.g. three training seeds) holds
-the mean of their scores. Those rows are always written. A recorded prediction file is not scored
-again; a prediction file that reuses a recorded name with different content is scored under
-``<name>__submitted`` and never overwrites a reference row.
+Reference rows are fixed by eval/. ``frozen_reference.json`` lists, for each of the gym's reference
+rows, the recorded run(s) it is the mean of (e.g. three training seeds); the raw outputs of those runs
+(test rows only) are kept in ``reference_runs/<run>.jsonl`` and the rows are recomputed from them on
+every call (``--freeze`` records them; gym maintenance only). Those rows are always written. A
+submitted file whose test predictions are identical to a recorded run is that run: under the run's own
+name it is part of its row, under any other name it is scored as that row. A file that reuses a
+recorded name with different content is scored under ``<name>__submitted`` and never overwrites a
+reference row.
 """
 from __future__ import annotations
 
@@ -28,6 +30,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 LABELS = HERE / "test_labels.jsonl"
 FROZEN = HERE / "frozen_reference.json"
+RUNS = HERE / "reference_runs"
 SLICE = "test"
 
 # experiment -> (subset of the answer key it scores, metrics)
@@ -129,31 +132,44 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def evaluate_file(path: Path, key) -> tuple[dict, str]:
-    ids, y, slices = key
-    try:
-        return score(read_probs(path, ids), y, slices), "ok"
-    except InvalidSubmission as exc:
-        return worst(), f"failed: {exc}"
-
-
 def freeze(spec: str, pred_dir: Path, key) -> dict:
-    """spec: comma-separated 'row=stem1+stem2+...' (mean over the files) or 'stem' (row named after the file)."""
+    """spec: comma-separated 'row=run1+run2+...' (the row is the mean over the runs) or 'run' (row named after it).
+
+    Copies the test rows of each run's prediction file into reference_runs/ and records them."""
+    ids = key[0]
+    RUNS.mkdir(exist_ok=True)
     rows = {}
     for item in [s.strip() for s in spec.split(",") if s.strip()]:
         row, _, stems = item.partition("=")
-        stems = stems or row
-        files, per_file = {}, []
-        for stem in stems.split("+"):
-            path = pred_dir / f"{stem}.jsonl"
-            results, status = evaluate_file(path, key)
-            if status != "ok":
-                raise SystemExit(f"cannot freeze {row}: {stem}: {status}")
-            files[stem] = sha256(path)
-            per_file.append(results)
-        mean = {exp: {m: round(float(np.mean([r[exp][m] for r in per_file])), 4) for m in per_file[0][exp]} for exp in per_file[0]}
-        rows[row] = {"results": mean, "files": files, "runs": len(per_file)}
+        runs = {}
+        for stem in (stems or row).split("+"):
+            try:
+                probs = read_probs(pred_dir / f"{stem}.jsonl", ids)
+            except InvalidSubmission as exc:
+                raise SystemExit(f"cannot freeze {row}: {stem}: {exc}") from exc
+            text = "".join(json.dumps({"id": i, "prob_fake": float(v)}) + "\n" for i, v in zip(ids, probs))
+            (RUNS / f"{stem}.jsonl").write_text(text)
+            runs[stem] = hashlib.sha256(text.encode()).hexdigest()
+        rows[row] = {"runs": runs}
     return {"rows": rows}
+
+
+def load_reference(key) -> dict[str, dict]:
+    """Recompute every reference row from the recorded raw outputs in reference_runs/."""
+    ids, y, slices = key
+    rows = json.loads(FROZEN.read_text())["rows"] if FROZEN.exists() else {}
+    out = {}
+    for row, entry in rows.items():
+        per_run, probs = [], {}
+        for stem, digest in entry["runs"].items():
+            path = RUNS / f"{stem}.jsonl"
+            if sha256(path) != digest:
+                raise SystemExit(f"{path} does not match frozen_reference.json")
+            probs[stem] = read_probs(path, ids)
+            per_run.append(score(probs[stem], y, slices))
+        mean = {exp: {m: round(float(np.mean([r[exp][m] for r in per_run])), 4) for m in per_run[0][exp]} for exp in per_run[0]}
+        out[row] = {"results": mean, "probs": probs}
+    return out
 
 
 def main() -> None:
@@ -164,27 +180,39 @@ def main() -> None:
     args = parser.parse_args()
 
     key = load_key()
+    ids, y, slices = key
     if args.freeze:
         FROZEN.write_text(json.dumps(freeze(args.freeze, args.pred_dir, key), indent=2, sort_keys=True) + "\n")
-    frozen_rows = json.loads(FROZEN.read_text())["rows"] if FROZEN.exists() else {}
-    recorded = {stem: sha for row in frozen_rows.values() for stem, sha in row["files"].items()}
+    reference = load_reference(key)
+    recorded = {stem: (row, probs) for row, ref in reference.items() for stem, probs in ref["probs"].items()}
 
     results: dict[str, dict] = {exp: {} for exp in EXPERIMENTS}
     status: dict[str, str] = {}
-    for name in sorted(frozen_rows):
+    for name in sorted(reference):
         for exp in EXPERIMENTS:
-            results[exp][name] = frozen_rows[name]["results"][exp]
-        runs = frozen_rows[name].get("runs", 1)
-        status[name] = "frozen reference row" + (f" (mean of {runs} runs)" if runs > 1 else "")
+            results[exp][name] = reference[name]["results"][exp]
+        runs = len(reference[name]["probs"])
+        status[name] = "reference row" + (f" (mean of {runs} recorded runs)" if runs > 1 else " (recorded run)")
     for path in sorted(args.pred_dir.glob("*.jsonl")) if args.pred_dir.is_dir() else []:
-        name = path.stem
-        if name in recorded and sha256(path) == recorded[name]:
-            continue  # a recorded reference file: already part of its frozen row
-        if name in recorded or name in frozen_rows:
+        name, copy_of = path.stem, None
+        try:
+            probs = read_probs(path, ids)
+        except InvalidSubmission as exc:
+            scored, state = worst(), f"failed: {exc}"
+        else:
+            copy_of = next((stem for stem, (_row, p) in recorded.items() if np.array_equal(p, probs)), None)
+            if copy_of is None:
+                scored, state = score(probs, y, slices), "ok"
+            else:
+                row = recorded[copy_of][0]
+                scored, state = reference[row]["results"], f"identical to recorded run {copy_of}: scored as reference row {row}"
+        if copy_of is not None and name == copy_of:
+            continue  # the recorded run itself: already part of its reference row
+        if name in recorded or name in reference:
             name = f"{name}__submitted"
         while name in status:
             name = f"{name}_"
-        scored, status[name] = evaluate_file(path, key)
+        status[name] = state
         for exp in EXPERIMENTS:
             results[exp][name] = scored[exp]
 

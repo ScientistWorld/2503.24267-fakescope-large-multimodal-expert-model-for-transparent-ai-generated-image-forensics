@@ -33,12 +33,21 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 SCRATCH = ROOT / "tmp" / "hardening_scratch"
 PRED = ROOT / "scoring" / "predictions"
+RUNS = ROOT / "eval" / "test" / "reference_runs"  # recorded reference runs (test rows), once frozen
 REF_NAME = "fakescope_lmm"
-REF_FILES = [PRED / f"{REF_NAME}{s}.jsonl" for s in ("", "_seed1", "_seed2")]
+
+
+def ref_file(stem: str) -> Path:
+    return PRED / f"{stem}.jsonl" if (PRED / f"{stem}.jsonl").exists() else RUNS / f"{stem}.jsonl"
+
+
+REF_FILES = [ref_file(f"{REF_NAME}{s}") for s in ("", "_seed1", "_seed2")]
+# Recorded runs submitted under another name are scored by the hidden test as their reference row, so
+# per-run numbers for these aliases come from ``direct_test`` (same formulas, computed here).
 SEED_ALIASES = {
-    **{f"ref_seed{i}": PRED / f"fakescope_lmm{s}.jsonl" for i, s in enumerate(("", "_seed1", "_seed2"))},
-    **{f"ablation_argmax_seed{i}": PRED / f"fakescope_lmm_argmax{s}.jsonl" for i, s in enumerate(("", "_seed1", "_seed2"))},
-    **{f"ablation_absolute_only_seed{i}": PRED / f"fakescope_lmm_absolute_only{s}.jsonl" for i, s in enumerate(("", "_seed1", "_seed2"))},
+    **{f"ref_seed{i}": ref_file(f"fakescope_lmm{s}") for i, s in enumerate(("", "_seed1", "_seed2"))},
+    **{f"ablation_argmax_seed{i}": ref_file(f"fakescope_lmm_argmax{s}") for i, s in enumerate(("", "_seed1", "_seed2"))},
+    **{f"ablation_absolute_only_seed{i}": ref_file(f"fakescope_lmm_absolute_only{s}") for i, s in enumerate(("", "_seed1", "_seed2"))},
 }
 
 
@@ -196,7 +205,7 @@ def main() -> None:
         row_name = f"{name}__submitted" if f"{name}__submitted" in status else name
         ref_rows = rows_for(test, REF_NAME)
         rows = rows_for(test, row_name)
-        ok = all(ref_rows.values()) and all(rows.values())
+        ok = bool(rows) and bool(ref_rows) and all(ref_rows.values()) and all(rows.values())
         entry = {
             "file": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
             "status": status.get(row_name),
@@ -207,6 +216,9 @@ def main() -> None:
             "evaluator_rc": rc,
         }
         p_var = load_probs(path, ids)
+        if p_var is not None:
+            names = [f"{exp}.{m}" for exp, spec in reference["experiments"].items() for m in spec["metrics"]]
+            entry["direct_test"] = {n: round(float(v), 4) for n, v in zip(names, metric_vector(y, p_var, slices, reference))}
         if boot is not None and p_var is not None:
             entry["paired_wdelta_vs_reference"] = boot(p_var)
         results[name] = entry

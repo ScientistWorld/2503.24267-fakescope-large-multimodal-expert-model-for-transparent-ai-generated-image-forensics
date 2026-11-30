@@ -33,8 +33,10 @@ A crash that leaves a partial file therefore costs the full penalty. Rows for ot
 Neither script trains or runs a model. Both run with no arguments.
 
 The reference rows (`fakescope_lmm`, its ablations and the baselines) are fixed by `eval/`: they are
-always written from a recorded run. If a prediction file reuses one of those names with different
-content, it is scored as `<name>__submitted`.
+always written, recomputed from recorded runs that `eval/` keeps. `fakescope_lmm` is the mean of three
+training seeds. Their prediction files are not shipped; `scripts/method.sh` and `scripts/baseline.sh`
+regenerate them. A prediction file identical to a recorded run is scored as that run's reference row,
+and a file that reuses a reference name with different content is scored as `<name>__submitted`.
 
 ## Experiments and metrics
 

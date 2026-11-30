@@ -9,5 +9,5 @@ Raise the weighted improvement over the reference across the three experiments i
 
 A valid submission writes `scoring/predictions/<method>.jsonl` with exactly one `{"id", "prob_fake"}`
 row for every dev and test image (see `briefing/evaluation.md`). Develop against the dev slice with
-`scripts/evaluate_train.sh`. Its `unseen` part (BigGAN) stands in for the hidden test's unseen
+`scripts/evaluate_train.sh`. Its `unseen` part (Midjourney) stands in for the hidden test's unseen
 generators.

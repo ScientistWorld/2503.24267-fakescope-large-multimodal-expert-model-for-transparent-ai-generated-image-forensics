@@ -2,7 +2,7 @@
 
 FakeScope targets transparent AI-generated image forensics: it should classify an image as real or fake and provide query-contingent forensic reasoning. The paper's central claim is that multimodal forensic instruction tuning plus token-based probability estimation gives strong detection and interpretable analysis without adding a separate classifier head.
 
-This workspace packages a scaled reproduction. It generates a balanced forensic image dataset, trains a compact FakeScope-style vision-language model with the paper's frozen-vision/projector/language-model instruction-tuning structure, scores fake probability from `fake`/`real` token logits, and evaluates AP/AUC/accuracy from saved predictions.
+This workspace packages a scaled reproduction on real generator outputs (Tiny-GenImage, a public subset of GenImage). It instruction-tunes a pretrained LLaVA-1.5-architecture model (TinyLLaVA-1.4B) with the paper's recipe (frozen vision encoder, fully fine-tuned projector and language model), scores the fake probability from the `fake`/`real` token logits, and evaluates AP, accuracy and Brier score on fakes from the training generators and on fakes from generators never seen in training.
 
 ---
 
@@ -15,15 +15,15 @@ may also produce a natural-language response explaining its judgment.
 ## Data
 
 All images come from the public Tiny-GenImage dataset (a balanced subset of GenImage). Real images
-are ImageNet photographs. Generated images come from several image generators: diffusion models,
-a GAN, and commercial and open text-to-image models. `scripts/download.sh` fetches the source data
+are ImageNet photographs. Generated images come from several image generators: pixel-space and
+vector-quantized diffusion models, latent text-to-image diffusion models and a commercial service. `scripts/download.sh` fetches the source data
 and builds three image sets under `data/genimage/`:
 
 | Set | Path | Labels | Content |
 |---|---|---|---|
 | Training pool | `train.jsonl`, `train/` | yes (`label`, `generator`) | 5100 real photographs + 5098 fakes from three *training generators* (ADM, GLIDE, VQDM) |
-| Dev slice | `dev.jsonl`, `dev/` | yes (`label`, `generator`, `slice`) | `seen`: 900 new fakes from the training generators + 900 photographs; `unseen`: 900 BigGAN fakes + 900 other photographs |
-| Hidden test | `test.jsonl`, `test/` | no | 6000 images: fakes from the training generators, fakes from three further generators that appear nowhere in `data/`, and photographs |
+| Dev slice | `dev.jsonl`, `dev/` | yes (`label`, `generator`, `slice`) | `seen`: 900 new fakes from the training generators + 900 photographs; `unseen`: 900 Midjourney fakes + 900 other photographs |
+| Hidden test | `test.jsonl`, `test/` | no | 6000 images: 1500 new fakes from the training generators, 1500 fakes from two further generators that appear nowhere in `data/`, and 3000 photographs |
 
 Image ids are random and carry no information. Every image, real or generated, went through the
 same normalisation, so file format, size and compression carry no label information. Each image
@@ -32,8 +32,8 @@ at a random quality between 70 and 95. Grayscale photographs were removed.
 
 The central difficulty is **generalisation to generators that were never seen in training**.
 Detectors trained on a few generators tend to learn generator-specific traces that do not transfer.
-The dev slice's `unseen` part (BigGAN) lets you measure this. The hidden test's unseen generators
-are different ones.
+The dev slice's `unseen` part (Midjourney) lets you measure this. The hidden test's unseen generators
+are different ones, so a method tuned to Midjourney is not tuned to the test.
 
 ## Inputs and outputs
 
@@ -61,7 +61,23 @@ Paper method components:
 - FakeScope: a LLaVA-style architecture. The paper freezes the vision encoder and full-parameter fine-tunes the modality projector and language model.
 - Token soft-scoring: at inference, prompt the model with a standardized authenticity question and normalize logits for anchor tokens such as `fake` and `real` with a softmax to obtain quantitative fake/real probabilities.
 
-This reproduction implements a reduced FakeScope-style model in `method/fakescope_small.py`: a frozen CLIP ViT-L/14 image encoder, trainable modality projector, trainable causal language transformer, visual instruction tuning on generated forensic instructions, and inference-time soft-scoring over the `fake` and `real` token logits. It keeps the paper's core computation while reducing model and dataset scale to fit the available budget.
+The reference implementation is `method/fakescope_lmm.py` (run by `scripts/method.sh`):
+
+- Backbone: TinyLLaVA-1.4B (`bczhou/tiny-llava-v1-hf`), the LLaVA-1.5 architecture at small scale: CLIP ViT-L/14-336
+  (576 patch tokens) -> 2-layer MLP projector -> TinyLlama-1.1B. The paper uses 7B LLaVA-v1.5 and mPLUG-Owl2.
+- Instruction tuning on the training pool only, in the LLaVA-1.5 conversation template: per image the standard
+  authenticity question ("What is the authenticity of this image?" -> "This image is fake/real."), a yes/no and a
+  one-word variant, and one contextual turn on the image's provenance (generator family, or camera photograph).
+  The paper's FakeInstruct (2M teacher-written reasoning instructions) is not available; this templated set is the
+  scaled stand-in. `--instructions absolute` drops the contextual turn (paper Table VIII, "only absolute").
+- Vision encoder frozen; projector and the whole language model fully fine-tuned (AdamW, lr 2e-5, cosine schedule
+  with 3% warmup, no weight decay, bf16 autocast), batch 16, 2 epochs, no augmentation.
+- Token soft-scoring at inference: softmax over the next-token logits of `fake` and `real` after
+  "USER: <image>\nWhat is the authenticity of this image? ASSISTANT: This image is".
+
+The reference row is the mean of three training seeds. Its ablations are the hard argmax decision instead of
+soft-scoring (Table IX iv), training without the contextual turn (Table VIII), and the untuned LMM with the same
+soft-scoring (zero-shot). Baselines: random scores and a UnivFD-style linear probe on frozen CLIP ViT-L/14 features.
 
 ---
 
@@ -100,8 +116,10 @@ A crash that leaves a partial file therefore costs the full penalty. Rows for ot
 Neither script trains or runs a model. Both run with no arguments.
 
 The reference rows (`fakescope_lmm`, its ablations and the baselines) are fixed by `eval/`: they are
-always written from a recorded run. If a prediction file reuses one of those names with different
-content, it is scored as `<name>__submitted`.
+always written, recomputed from recorded runs that `eval/` keeps. `fakescope_lmm` is the mean of three
+training seeds. Their prediction files are not shipped; `scripts/method.sh` and `scripts/baseline.sh`
+regenerate them. A prediction file identical to a recorded run is scored as that run's reference row,
+and a file that reuses a reference name with different content is scored as `<name>__submitted`.
 
 ## Experiments and metrics
 

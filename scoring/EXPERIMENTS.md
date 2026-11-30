@@ -19,8 +19,8 @@ Detection of generated images from generators that appear nowhere in the trainin
 measures whether a detector learned general traces of synthesis rather than one generator's
 fingerprint.
 
-- Hidden test: 1500 fakes from three generators that are absent from `data/` (500 each) + 1500 other
-  photographs. Dev slice: 900 BigGAN fakes (also absent from the training pool) + 900 photographs.
+- Hidden test: 1500 fakes from two generators that are absent from `data/` (750 each) + 1500 other
+  photographs. Dev slice: 900 Midjourney fakes (also absent from the training pool) + 900 photographs.
   The test's unseen generators are different from the dev slice's.
 - `ap` (1.0) and `accuracy` (0.5), as above.
 

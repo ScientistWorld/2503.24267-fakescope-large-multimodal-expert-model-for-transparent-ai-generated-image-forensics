@@ -26,13 +26,13 @@ export RESUME=1
 stage reference  env PART=reference bash scripts/method.sh       # 3 seeds + argmax ablation
 stage baselines  bash scripts/baseline.sh                         # random, CLIP linear probe
 stage ablations  env PART=ablations bash scripts/method.sh       # zero-shot LMM, absolute-only x3
+stage freeze     bash scripts/freeze_reference.sh                 # reference rows -> eval/{train,test}/reference_runs
 stage variants_A bash redteam/hardening/run_variants.sh A
 stage variants_B bash redteam/hardening/run_variants.sh B
 stage diag       bash redteam/hardening/run_variants.sh diag
 stage variants_A2 bash redteam/hardening/run_variants.sh A2
 
 echo "=== scoring $(date +%T)"
-stage freeze     bash scripts/freeze_reference.sh
 stage post       bash redteam/hardening/run_variants.sh post
 stage score      python redteam/hardening/score.py --out redteam/hardening/results.json
 stage shortcuts  python redteam/hardening/shortcuts.py
