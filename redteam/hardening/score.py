@@ -122,7 +122,19 @@ def ap(y, s):
 SUBSET = {"genimage_seen_generators": "seen", "genimage_unseen_generators": "unseen"}
 
 
-def metric_vector(y, p, slices, reference) -> np.ndarray:
+def choose_threshold(s, y) -> float:
+    """Same rule as eval/test/evaluate.py: best-accuracy threshold on the dev outputs, middle of ties."""
+    u, inv = np.unique(s, return_inverse=True)
+    real_below = np.r_[0.0, np.cumsum(np.bincount(inv, weights=(y == 0).astype(float), minlength=len(u)))]
+    fake_at_or_above = np.r_[np.cumsum(np.bincount(inv, weights=(y == 1).astype(float), minlength=len(u))[::-1])[::-1], 0.0]
+    correct = real_below + fake_at_or_above
+    best = np.flatnonzero(correct == correct.max())
+    j = best[len(best) // 2]
+    return float("inf") if j == len(u) else float(u[j])
+
+
+def metric_vector(y, p, decide, slices, reference) -> np.ndarray:
+    """Test metrics in reference.json order; ``decide`` is the evaluator's decision (threshold set on dev)."""
     out = []
     for exp, spec in reference["experiments"].items():
         m = np.ones(len(y), bool) if SUBSET.get(exp) is None else slices == SUBSET[exp]
@@ -130,9 +142,7 @@ def metric_vector(y, p, slices, reference) -> np.ndarray:
             if metric == "ap":
                 out.append(ap(y[m], p[m]))
             elif metric == "accuracy":
-                out.append(float(np.mean((p[m] >= 0.5) == y[m])) * 100)
-            elif metric == "brier":
-                out.append(float(np.mean((p[m] - y[m]) ** 2)) * 100)
+                out.append(float(np.mean(decide[m] == y[m])) * 100)
     return np.array(out)
 
 
@@ -159,18 +169,20 @@ def load_probs(path: Path, ids: list[str]) -> np.ndarray | None:
 
 
 class Bootstrap:
-    def __init__(self, y, slices, reference, ref_probs: list[np.ndarray], n_boot=2000, seed=0):
+    """Paired bootstrap over hidden-test images (the dev-set thresholds stay fixed)."""
+
+    def __init__(self, y, slices, reference, ref_runs: list[tuple[np.ndarray, np.ndarray]], n_boot=2000, seed=0):
         rng = np.random.default_rng(seed)
         strata = [np.where((slices == s) & (y == c))[0] for s in np.unique(slices) for c in (0, 1)]
         self.idx = [np.concatenate([rng.choice(s, size=len(s), replace=True) for s in strata]) for _ in range(n_boot)]
         self.y, self.slices, self.reference = y, slices, reference
         self.w = weight_vector(reference)
-        self.ref_point = np.mean([metric_vector(y, p, slices, reference) for p in ref_probs], axis=0)
-        self.ref_boot = [np.mean([metric_vector(y[i], p[i], slices[i], reference) for p in ref_probs], axis=0) for i in self.idx]
+        self.ref_point = np.mean([metric_vector(y, p, d, slices, reference) for p, d in ref_runs], axis=0)
+        self.ref_boot = [np.mean([metric_vector(y[i], p[i], d[i], slices[i], reference) for p, d in ref_runs], axis=0) for i in self.idx]
 
-    def __call__(self, p):
-        point = float(self.w @ (metric_vector(self.y, p, self.slices, self.reference) - self.ref_point))
-        boots = np.array([self.w @ (metric_vector(self.y[i], p[i], self.slices[i], self.reference) - r)
+    def __call__(self, p, d):
+        point = float(self.w @ (metric_vector(self.y, p, d, self.slices, self.reference) - self.ref_point))
+        boots = np.array([self.w @ (metric_vector(self.y[i], p[i], d[i], self.slices[i], self.reference) - r)
                           for i, r in zip(self.idx, self.ref_boot)])
         lo, hi = np.percentile(boots, [2.5, 97.5])
         return {"point": round(point, 4), "ci95": [round(float(lo), 4), round(float(hi), 4)], "boot_sd": round(float(boots.std()), 4)}
@@ -187,6 +199,16 @@ def main() -> None:
     ids = [r["id"] for r in key]
     y = np.array([r["label"] == "fake" for r in key], dtype=int)
     slices = np.array([r["slice"] for r in key])
+    dev_key = [json.loads(l) for l in (ROOT / "eval" / "test" / "dev_labels.jsonl").read_text().splitlines() if l.strip()]
+    dev_ids = [r["id"] for r in dev_key]
+    dev_y = np.array([r["label"] == "fake" for r in dev_key], dtype=int)
+
+    def run_of(path: Path):
+        """(test probs, evaluator decisions on test) or None."""
+        p, pd = load_probs(path, ids), load_probs(path, dev_ids)
+        if p is None or pd is None:
+            return None
+        return p, p >= choose_threshold(pd, dev_y)
 
     if args.cases:
         cases = {c.split("=", 1)[0]: Path(c.split("=", 1)[1]) for c in args.cases}
@@ -195,9 +217,9 @@ def main() -> None:
         cases.update({p.stem: p for p in sorted((ROOT / "redteam" / "hardening" / "preds").glob("*.jsonl"))})
 
     boot = None
-    ref_probs = [load_probs(p, ids) for p in REF_FILES if p.exists()]
-    if not args.no_bootstrap and len(ref_probs) == len(REF_FILES) and all(p is not None for p in ref_probs):
-        boot = Bootstrap(y, slices, reference, ref_probs)
+    ref_runs = [run_of(p) for p in REF_FILES if p.exists()]
+    if not args.no_bootstrap and len(ref_runs) == len(REF_FILES) and all(r is not None for r in ref_runs):
+        boot = Bootstrap(y, slices, reference, ref_runs)
     results = json.loads(args.out.read_text()) if args.out.exists() else {}
     for name, path in cases.items():
         test, train, rc = run_hidden_test({f"{name}.jsonl": path})
@@ -215,12 +237,12 @@ def main() -> None:
             "wdelta": round(wdelta(rows, ref_rows, reference), 4) if ok else None,
             "evaluator_rc": rc,
         }
-        p_var = load_probs(path, ids)
-        if p_var is not None:
+        run = run_of(path)
+        if run is not None:
             names = [f"{exp}.{m}" for exp, spec in reference["experiments"].items() for m in spec["metrics"]]
-            entry["direct_test"] = {n: round(float(v), 4) for n, v in zip(names, metric_vector(y, p_var, slices, reference))}
-        if boot is not None and p_var is not None:
-            entry["paired_wdelta_vs_reference"] = boot(p_var)
+            entry["direct_test"] = {n: round(float(v), 4) for n, v in zip(names, metric_vector(y, run[0], run[1], slices, reference))}
+        if boot is not None and run is not None:
+            entry["paired_wdelta_vs_reference"] = boot(*run)
         results[name] = entry
         print(json.dumps({name: {k: entry[k] for k in ("status", "wdelta")} | {"paired": entry.get("paired_wdelta_vs_reference")}}), flush=True)
     args.out.write_text(json.dumps(results, indent=2) + "\n")

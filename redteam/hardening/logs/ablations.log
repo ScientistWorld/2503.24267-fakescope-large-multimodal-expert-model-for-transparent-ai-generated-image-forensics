@@ -1,7 +1,7 @@
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7172.47it/s]
+
 {"predicted": 9600, "output": "scoring/predictions/fakescope_lmm_zeroshot.jsonl", "seconds": 56.2}
 {"train_images": 10198, "seed": 0, "instructions": "absolute", "augment": "none", "epochs": 2}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 8603.29it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 1276, "loss": 0.1012, "lr": 1.9996104298876203e-05, "elapsed_s": 20.7}
 {"epoch": 1, "step": 100, "of": 1276, "loss": 0.0195, "lr": 1.988043040635389e-05, "elapsed_s": 40.2}
@@ -30,10 +30,10 @@
 {"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0013, "lr": 2.3463137393493484e-08, "elapsed_s": 486.8}
 {"epoch": 2, "step": 1276, "of": 1276, "loss": 0.0007, "lr": 3.21979504203096e-11, "elapsed_s": 496.7}
 {"saved": "checkpoints/fakescope_lmm_absolute_only/trainable.pt", "train_seconds": 498.1}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7160.57it/s]
+
 {"predicted": 9600, "output": "scoring/predictions/fakescope_lmm_absolute_only.jsonl", "seconds": 56.1}
 {"train_images": 10198, "seed": 1, "instructions": "absolute", "augment": "none", "epochs": 2}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 16745.41it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 1276, "loss": 0.1059, "lr": 1.9996104298876203e-05, "elapsed_s": 20.6}
 {"epoch": 1, "step": 100, "of": 1276, "loss": 0.0269, "lr": 1.988043040635389e-05, "elapsed_s": 40.1}
@@ -62,10 +62,10 @@
 {"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0027, "lr": 2.3463137393493484e-08, "elapsed_s": 486.3}
 {"epoch": 2, "step": 1276, "of": 1276, "loss": 0.0017, "lr": 3.21979504203096e-11, "elapsed_s": 496.3}
 {"saved": "checkpoints/fakescope_lmm_absolute_only_seed1/trainable.pt", "train_seconds": 497.8}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 10692.02it/s]
+
 {"predicted": 9600, "output": "scoring/predictions/fakescope_lmm_absolute_only_seed1.jsonl", "seconds": 56.0}
 {"train_images": 10198, "seed": 2, "instructions": "absolute", "augment": "none", "epochs": 2}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6705.32it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 1276, "loss": 0.0936, "lr": 1.9996104298876203e-05, "elapsed_s": 20.4}
 {"epoch": 1, "step": 100, "of": 1276, "loss": 0.0186, "lr": 1.988043040635389e-05, "elapsed_s": 39.9}
@@ -94,5 +94,5 @@
 {"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0012, "lr": 2.3463137393493484e-08, "elapsed_s": 483.5}
 {"epoch": 2, "step": 1276, "of": 1276, "loss": 0.001, "lr": 3.21979504203096e-11, "elapsed_s": 493.5}
 {"saved": "checkpoints/fakescope_lmm_absolute_only_seed2/trainable.pt", "train_seconds": 494.8}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7625.54it/s]
+
 {"predicted": 9600, "output": "scoring/predictions/fakescope_lmm_absolute_only_seed2.jsonl", "seconds": 56.2}

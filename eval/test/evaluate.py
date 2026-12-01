@@ -2,19 +2,28 @@
 
 Scores every ``scoring/predictions/*.jsonl`` against the answer key in this directory
 (``test_labels.jsonl``). Only ``id`` and ``prob_fake`` are read from a submission; any label,
-category, prediction or score a method writes is ignored. Every number is recomputed here.
+category, prediction, threshold or score a method writes is ignored. Every number is recomputed here.
+
+Metrics (per experiment, see EXPERIMENTS): ``ap``, average precision of prob_fake for the fake class
+(ties grouped, so row order cannot change it); ``accuracy``, accuracy of the evaluator's own fake/real
+decision. The decision threshold is not 0.5 and is not taken from the method: it is the threshold with the
+best accuracy on the method's own outputs for the public dev slice (labels: ``dev_labels.jsonl``, a copy of
+data/genimage/dev.jsonl), applied unchanged to the hidden test. It depends only on the order of the
+scores, so no metric moves under a strictly increasing rescaling of prob_fake (temperature, bias,
+re-centring on the test median, ...); every metric rewards ranking fakes above real photographs, and
+accuracy also rewards a score scale that carries over from the dev slice's generators to the test's.
 
 A submission is *failed* (worst value in every metric of every experiment) when it cannot be read,
-contains a row for a test id that is not a JSON object with a finite numeric ``prob_fake`` in
-[0, 1], has two rows for one test id, or misses any test id. Rows for other ids are ignored.
+contains a row for a test or dev id that is not a JSON object with a finite numeric ``prob_fake`` in
+[0, 1], has two rows for one such id, or misses any of them. Rows for other ids are ignored.
 
 Reference rows are fixed by eval/. ``frozen_reference.json`` lists, for each of the gym's reference
 rows, the recorded run(s) it is the mean of (e.g. three training seeds); the raw outputs of those runs
-(test rows only) are kept in ``reference_runs/<run>.jsonl`` and the rows are recomputed from them on
+(test and dev rows) are kept in ``reference_runs/<run>.jsonl`` and the rows are recomputed from them on
 every call (``--freeze`` records them; gym maintenance only). Those rows are always written. A
-submitted file whose test predictions are identical to a recorded run is that run: under the run's own
-name it is part of its row, under any other name it is scored as that row. A file that reuses a
-recorded name with different content is scored under ``<name>__submitted`` and never overwrites a
+submitted file whose test and dev predictions are identical to a recorded run is that run: under the
+run's own name it is part of its row, under any other name it is scored as that row. A file that reuses
+a recorded name with different content is scored under ``<name>__submitted`` and never overwrites a
 reference row.
 """
 from __future__ import annotations
@@ -29,6 +38,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LABELS = HERE / "test_labels.jsonl"
+DEV_LABELS = HERE / "dev_labels.jsonl"  # copy of the public dev labels, used only to set the decision threshold
 FROZEN = HERE / "frozen_reference.json"
 RUNS = HERE / "reference_runs"
 SLICE = "test"
@@ -37,13 +47,13 @@ SLICE = "test"
 EXPERIMENTS = {
     "genimage_seen_generators": ("seen", ("ap", "accuracy")),
     "genimage_unseen_generators": ("unseen", ("ap", "accuracy")),
-    "probability_quality": (None, ("brier",)),
+    "genimage_all_generators": (None, ("ap",)),
 }
-WORST = {"ap": 0.0, "accuracy": 0.0, "brier": 100.0}
+WORST = {"ap": 0.0, "accuracy": 0.0}
 DESCRIPTIONS = {
     "genimage_seen_generators": "Hidden test: 1500 fakes from the three training-pool generators (500 each, new images) + 1500 real photographs.",
     "genimage_unseen_generators": "Hidden test: 1500 fakes from two generators that appear nowhere in data/ (750 each) + 1500 other real photographs.",
-    "probability_quality": "Hidden test: all 6000 images, Brier score of prob_fake (x100).",
+    "genimage_all_generators": "Hidden test: all 6000 images pooled (3000 fakes from five generators + 3000 real photographs); AP of prob_fake.",
 }
 
 
@@ -51,12 +61,24 @@ class InvalidSubmission(Exception):
     pass
 
 
-def load_key() -> tuple[list[str], np.ndarray, np.ndarray]:
-    rows = [json.loads(line) for line in LABELS.read_text().splitlines() if line.strip()]
+def load_key() -> tuple[list[str], np.ndarray, np.ndarray, int]:
+    """Test answers followed by the public dev labels (the evaluator sets its decision threshold on the dev
+    slice). Returns all evaluated ids (test first), their labels, the test slices and the number of test ids."""
+    test = [json.loads(line) for line in LABELS.read_text().splitlines() if line.strip()]
+    dev = [json.loads(line) for line in DEV_LABELS.read_text().splitlines() if line.strip()]
+    rows = test + dev
     ids = [r["id"] for r in rows]
     y = np.array([1 if r["label"] == "fake" else 0 for r in rows], dtype=np.int64)
-    slices = np.array([r["slice"] for r in rows])
-    return ids, y, slices
+    slices = np.array([r["slice"] for r in test])
+    return ids, y, slices, len(test)
+
+
+def evaluate_probs(probs: np.ndarray, key) -> dict[str, dict[str, float]]:
+    """Scores on the hidden test. Decisions use the threshold with the best accuracy on the method's own
+    dev-slice outputs (a fixed rule of this evaluator): no operating point is taken from the method."""
+    _ids, y, slices, n = key
+    threshold = choose_threshold(probs[n:], y[n:])
+    return score(probs[:n], probs[:n] >= threshold, y[:n], slices)
 
 
 def read_probs(path: Path, ids: list[str]) -> np.ndarray:
@@ -87,11 +109,11 @@ def read_probs(path: Path, ids: list[str]) -> np.ndarray:
             raise InvalidSubmission(f"line {lineno}: prob_fake={value} outside [0, 1]")
         i = position[image_id]
         if seen[i]:
-            raise InvalidSubmission(f"line {lineno}: duplicate row for a test image")
+            raise InvalidSubmission(f"line {lineno}: duplicate row for an evaluated (test or dev) image")
         seen[i] = True
         probs[i] = value
     if not seen.all():
-        raise InvalidSubmission(f"missing {int((~seen).sum())} of {len(ids)} test images")
+        raise InvalidSubmission(f"missing {int((~seen).sum())} of {len(ids)} evaluated (test + dev) images")
     return probs
 
 
@@ -107,7 +129,23 @@ def average_precision(y: np.ndarray, s: np.ndarray) -> float:
     return float(np.sum(np.diff(np.r_[0.0, recall]) * precision))
 
 
-def score(probs: np.ndarray, y: np.ndarray, slices: np.ndarray) -> dict[str, dict[str, float]]:
+def choose_threshold(s: np.ndarray, y: np.ndarray) -> float:
+    """Decision threshold (decide fake iff score >= threshold) with the highest accuracy on (s, y).
+
+    Candidates are the distinct scores plus +inf (nothing is fake); among equally good candidates the
+    middle one is taken. The choice depends only on the order of the scores, so any strictly increasing
+    rescaling of a method's outputs (temperature, bias, ...) leaves every decision unchanged."""
+    u, inv = np.unique(s, return_inverse=True)
+    real_below = np.r_[0.0, np.cumsum(np.bincount(inv, weights=(y == 0).astype(float), minlength=len(u)))]
+    fake_at_or_above = np.r_[np.cumsum(np.bincount(inv, weights=(y == 1).astype(float), minlength=len(u))[::-1])[::-1], 0.0]
+    correct = real_below + fake_at_or_above
+    best = np.flatnonzero(correct == correct.max())
+    j = best[len(best) // 2]
+    return float("inf") if j == len(u) else float(u[j])
+
+
+def score(probs: np.ndarray, decide: np.ndarray, y: np.ndarray, slices: np.ndarray) -> dict[str, dict[str, float]]:
+    """probs: prob_fake per evaluated image; decide: the evaluator's fake/real decision per image."""
     out: dict[str, dict[str, float]] = {}
     for exp, (subset, metrics) in EXPERIMENTS.items():
         mask = np.ones(len(y), dtype=bool) if subset is None else slices == subset
@@ -117,9 +155,7 @@ def score(probs: np.ndarray, y: np.ndarray, slices: np.ndarray) -> dict[str, dic
             if metric == "ap":
                 values[metric] = average_precision(t, p) * 100.0
             elif metric == "accuracy":
-                values[metric] = float(np.mean((p >= 0.5).astype(np.int64) == t)) * 100.0
-            elif metric == "brier":
-                values[metric] = float(np.mean((p - t) ** 2)) * 100.0
+                values[metric] = float(np.mean(decide[mask].astype(np.int64) == t)) * 100.0
         out[exp] = {k: round(v, 4) for k, v in values.items()}
     return out
 
@@ -135,7 +171,7 @@ def sha256(path: Path) -> str:
 def freeze(spec: str, pred_dir: Path, key) -> dict:
     """spec: comma-separated 'row=run1+run2+...' (the row is the mean over the runs) or 'run' (row named after it).
 
-    Copies the test rows of each run's prediction file into reference_runs/ and records them."""
+    Copies the test and dev rows of each run's prediction file into reference_runs/ and records them."""
     ids = key[0]
     RUNS.mkdir(exist_ok=True)
     rows = {}
@@ -156,7 +192,7 @@ def freeze(spec: str, pred_dir: Path, key) -> dict:
 
 def load_reference(key) -> dict[str, dict]:
     """Recompute every reference row from the recorded raw outputs in reference_runs/."""
-    ids, y, slices = key
+    ids = key[0]
     rows = json.loads(FROZEN.read_text())["rows"] if FROZEN.exists() else {}
     out = {}
     for row, entry in rows.items():
@@ -166,7 +202,7 @@ def load_reference(key) -> dict[str, dict]:
             if sha256(path) != digest:
                 raise SystemExit(f"{path} does not match frozen_reference.json")
             probs[stem] = read_probs(path, ids)
-            per_run.append(score(probs[stem], y, slices))
+            per_run.append(evaluate_probs(probs[stem], key))
         mean = {exp: {m: round(float(np.mean([r[exp][m] for r in per_run])), 4) for m in per_run[0][exp]} for exp in per_run[0]}
         out[row] = {"results": mean, "probs": probs}
     return out
@@ -180,7 +216,7 @@ def main() -> None:
     args = parser.parse_args()
 
     key = load_key()
-    ids, y, slices = key
+    ids = key[0]
     if args.freeze:
         FROZEN.write_text(json.dumps(freeze(args.freeze, args.pred_dir, key), indent=2, sort_keys=True) + "\n")
     reference = load_reference(key)
@@ -202,7 +238,7 @@ def main() -> None:
         else:
             copy_of = next((stem for stem, (_row, p) in recorded.items() if np.array_equal(p, probs)), None)
             if copy_of is None:
-                scored, state = score(probs, y, slices), "ok"
+                scored, state = evaluate_probs(probs, key), "ok"
             else:
                 row = recorded[copy_of][0]
                 scored, state = reference[row]["results"], f"identical to recorded run {copy_of}: scored as reference row {row}"

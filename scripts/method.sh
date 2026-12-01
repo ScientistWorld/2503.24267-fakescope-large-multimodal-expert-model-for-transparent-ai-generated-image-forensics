@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reference method (scaled FakeScope: TinyLLaVA-1.4B, LLaVA-1.5 architecture, instruction-tuned, token
-# soft-scoring) and the paper's ablations of it. One A100: ~15-20 min per training run.
+# soft-scoring) and the paper's ablations of it. One H100: ~10 min per training run (2 epochs).
 #   fakescope_lmm{,_seed1,_seed2}               reference, three training seeds (the frozen reference row is their mean)
 #   fakescope_lmm_argmax{,_seed1,_seed2}        same models, hard argmax decision instead of soft-scoring (Table IX iv)
 #   fakescope_lmm_absolute_only{,_seed1,_seed2} trained without the contextual instruction turn (Table VIII "only absolute")

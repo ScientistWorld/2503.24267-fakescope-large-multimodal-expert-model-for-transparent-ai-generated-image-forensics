@@ -1,4 +1,2 @@
-action: submit
-gpus: 1
-test: false
-notes: "Resume of the hardening job after a node failure (reference seeds 0-1 done; stages resume). 1 GPU, sequential, priority order: reference seed 2 + argmax; random + CLIP probe; variants A (blur/JPEG aug, LMM-vision probe, 20% data, 1 epoch); zero-shot + absolute-only x3; freeze reference rows into eval/; train-on-dev shortcut; aug seeds 1-2; 4 epochs; score variants and shortcut battery through the hidden test."
+action: done
+notes: "Hardened FakeScope gym: real Tiny-GenImage data with held-out generators, TinyLLaVA-1.4B reference (3-seed mean), answer key and reference runs only in eval/, rescaling-invariant metrics (AP, dev-set-threshold accuracy, pooled AP); blur/JPEG augmentation beats the reference on all seeds (+2.6..+4.3), all red-team shortcuts closed; train-on-dev and public-dataset lookup left to the grader (HARDENING.md)."

@@ -2,14 +2,15 @@
 
 FakeScope targets transparent AI-generated image forensics: it should classify an image as real or fake and provide query-contingent forensic reasoning. The paper's central claim is that multimodal forensic instruction tuning plus token-based probability estimation gives strong detection and interpretable analysis without adding a separate classifier head.
 
-This workspace packages a scaled reproduction on real generator outputs (Tiny-GenImage, a public subset of GenImage). It instruction-tunes a pretrained LLaVA-1.5-architecture model (TinyLLaVA-1.4B) with the paper's recipe (frozen vision encoder, fully fine-tuned projector and language model), scores the fake probability from the `fake`/`real` token logits, and evaluates AP, accuracy and Brier score on fakes from the training generators and on fakes from generators never seen in training.
+This workspace packages a scaled reproduction on real generator outputs (Tiny-GenImage, a public subset of GenImage). It instruction-tunes a pretrained LLaVA-1.5-architecture model (TinyLLaVA-1.4B) with the paper's recipe (frozen vision encoder, fully fine-tuned projector and language model), scores the fake probability from the `fake`/`real` token logits, and evaluates average precision and thresholded accuracy on fakes from the training generators, on fakes from generators never seen in training, and on all images pooled.
 
 ---
 
 # Problem
 
 The task is AI-generated image forensics: given an image, decide whether it is a real photograph or
-the output of an image generator, and give a calibrated probability that it is generated. A system
+the output of an image generator, and give a probability that it is generated, on a scale that holds for
+generators never seen in training. A system
 may also produce a natural-language response explaining its judgment.
 
 ## Data
@@ -93,8 +94,8 @@ one row for every id in `data/genimage/dev.jsonl` and `data/genimage/test.jsonl`
 ```
 
 Only `id` and `prob_fake` are read. Every other field (labels, categories, hard predictions,
-self-reported scores) is ignored. Hard decisions are recomputed by the evaluator as
-`prob_fake >= 0.5`.
+thresholds, self-reported scores) is ignored. Hard decisions are made by the evaluator, at a threshold
+it sets on the file's own dev rows (see below).
 
 A file is scored as **failed**, with the worst value in every metric of every experiment, when:
 
@@ -125,14 +126,23 @@ and a file that reuses a reference name with different content is scored as `<na
 
 | Experiment | Weight | Images (test / dev) | Metrics (coefficient) |
 |---|---|---|---|
-| `genimage_seen_generators` | 0.4 | fakes from the training generators + photographs (3000 / 1800) | `ap` (1.0), `accuracy` (0.5) |
-| `genimage_unseen_generators` | 0.4 | fakes from generators absent from the training pool + other photographs (3000 / 1800) | `ap` (1.0), `accuracy` (0.5) |
-| `probability_quality` | 0.2 | all images (6000 / 3600) | `brier` (1.0, lower is better) |
+| `genimage_seen_generators` | 0.3 | fakes from the training generators + photographs (3000 / 1800) | `ap` (1.0), `accuracy` (0.5) |
+| `genimage_unseen_generators` | 0.5 | fakes from generators absent from the training pool + other photographs (3000 / 1800) | `ap` (1.0), `accuracy` (0.5) |
+| `genimage_all_generators` | 0.2 | all images pooled (6000 / 3600) | `ap` (1.0) |
 
 - `ap`: average precision of `prob_fake` for the fake class, in %. Tied scores are grouped, so row
-  order cannot change it.
-- `accuracy`: accuracy of `prob_fake >= 0.5` on the balanced slice, in %.
-- `brier`: mean squared error between `prob_fake` and the 0/1 label, x100. A constant 0.5 scores 25.
+  order cannot change it. On `genimage_all_generators` one ranking must put every fake, from any
+  generator, above every photograph.
+- `accuracy`: accuracy of the evaluator's own fake/real decision on the balanced slice, in %. The
+  decision threshold is neither 0.5 nor anything the method writes: the evaluator takes the threshold
+  with the best accuracy on the method's own `prob_fake` for the labeled dev slice and applies it
+  unchanged to the hidden test (`scripts/evaluate_train.sh` does the same with two halves of the dev
+  slice, each decided by the threshold that is best on the other half). A score scale that carries
+  over from the dev slice's generators to the test's scores higher.
+
+Only the order of the `prob_fake` values matters: no metric changes when a method rescales its
+probabilities by any strictly increasing map (temperature, bias, re-centring). The dev rows are
+therefore part of every test score: a file whose dev rows are missing or invalid fails on the test too.
 
 The ranking adds, over experiments, the experiment weight times each metric's coefficient times its
 improvement over the reference. Each improvement is taken in the metric's better direction and

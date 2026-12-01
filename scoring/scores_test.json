@@ -15,15 +15,15 @@
       "results": {
         "clip_linear_probe": {
           "ap": 98.4019,
-          "accuracy": 94.0667
+          "accuracy": 93.5333
         },
         "fakescope_lmm": {
           "ap": 99.7359,
-          "accuracy": 97.3667
+          "accuracy": 96.9889
         },
         "fakescope_lmm_absolute_only": {
           "ap": 99.6963,
-          "accuracy": 97.6556
+          "accuracy": 96.6111
         },
         "fakescope_lmm_argmax": {
           "ap": 96.0562,
@@ -31,11 +31,11 @@
         },
         "fakescope_lmm_zeroshot": {
           "ap": 64.4007,
-          "accuracy": 53.2
+          "accuracy": 60.1667
         },
         "random_baseline": {
           "ap": 49.6759,
-          "accuracy": 49.1333
+          "accuracy": 49.9
         }
       }
     },
@@ -45,15 +45,15 @@
       "results": {
         "clip_linear_probe": {
           "ap": 68.2912,
-          "accuracy": 56.9333
+          "accuracy": 59.2
         },
         "fakescope_lmm": {
           "ap": 76.4207,
-          "accuracy": 58.0445
+          "accuracy": 60.3667
         },
         "fakescope_lmm_absolute_only": {
           "ap": 77.2674,
-          "accuracy": 58.3445
+          "accuracy": 62.7
         },
         "fakescope_lmm_argmax": {
           "ap": 57.056,
@@ -61,35 +61,35 @@
         },
         "fakescope_lmm_zeroshot": {
           "ap": 48.9117,
-          "accuracy": 50.1333
+          "accuracy": 49.8667
         },
         "random_baseline": {
           "ap": 50.9255,
-          "accuracy": 50.0333
+          "accuracy": 50.1
         }
       }
     },
-    "probability_quality": {
+    "genimage_all_generators": {
       "_slice": "test",
-      "description": "Hidden test: all 6000 images, Brier score of prob_fake (x100).",
+      "description": "Hidden test: all 6000 images pooled (3000 fakes from five generators + 3000 real photographs); AP of prob_fake.",
       "results": {
         "clip_linear_probe": {
-          "brier": 19.7518
+          "ap": 86.9389
         },
         "fakescope_lmm": {
-          "brier": 20.3558
+          "ap": 90.7513
         },
         "fakescope_lmm_absolute_only": {
-          "brier": 19.9019
+          "ap": 91.0272
         },
         "fakescope_lmm_argmax": {
-          "brier": 22.2944
+          "ap": 76.4774
         },
         "fakescope_lmm_zeroshot": {
-          "brier": 31.3408
+          "ap": 56.5713
         },
         "random_baseline": {
-          "brier": 33.6115
+          "ap": 50.253
         }
       }
     }

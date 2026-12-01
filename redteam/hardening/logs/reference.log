@@ -1,5 +1,5 @@
 {"train_images": 10198, "seed": 0, "instructions": "full", "augment": "none", "epochs": 2}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 218/596 [00:00<00:00, 2179.46it/s]Loading weights:  73%|███████▎  | 436/596 [00:00<00:00, 1981.24it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 1995.43it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 1276, "loss": 0.245, "lr": 1.9996104298876203e-05, "elapsed_s": 116.9}
 {"epoch": 1, "step": 100, "of": 1276, "loss": 0.0194, "lr": 1.988043040635389e-05, "elapsed_s": 220.7}
@@ -28,10 +28,10 @@
 {"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0021, "lr": 2.3463137393493484e-08, "elapsed_s": 2112.3}
 {"epoch": 2, "step": 1276, "of": 1276, "loss": 0.0007, "lr": 3.21979504203096e-11, "elapsed_s": 2155.3}
 {"saved": "checkpoints/fakescope_lmm/trainable.pt", "train_seconds": 2156.8}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7669.38it/s]
+
 {"predicted": 9600, "output": "scoring/predictions/fakescope_lmm.jsonl", "seconds": 217.6}
 {"train_images": 10198, "seed": 1, "instructions": "full", "augment": "none", "epochs": 2}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7965.15it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 1276, "loss": 0.2383, "lr": 1.9996104298876203e-05, "elapsed_s": 86.4}
 {"epoch": 1, "step": 100, "of": 1276, "loss": 0.0265, "lr": 1.988043040635389e-05, "elapsed_s": 181.5}
@@ -60,16 +60,16 @@
 {"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0015, "lr": 2.3463137393493484e-08, "elapsed_s": 2163.0}
 {"epoch": 2, "step": 1276, "of": 1276, "loss": 0.0004, "lr": 3.21979504203096e-11, "elapsed_s": 2203.2}
 {"saved": "checkpoints/fakescope_lmm_seed1/trainable.pt", "train_seconds": 2204.8}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 238/596 [00:00<00:00, 2315.87it/s]Loading weights:  79%|███████▉  | 470/596 [00:00<00:00, 2148.52it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 2129.17it/s]
+
 {"predicted": 9600, "output": "scoring/predictions/fakescope_lmm_seed1.jsonl", "seconds": 219.5}
 {"train_images": 10198, "seed": 2, "instructions": "full", "augment": "none", "epochs": 2}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 8006.65it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 1276, "loss": 0.2378, "lr": 1.9996104298876203e-05, "elapsed_s": 93.5}
 {"epoch": 1, "step": 100, "of": 1276, "loss": 0.0197, "lr": 1.988043040635389e-05, "elapsed_s": 175.4}
 {"epoch": 1, "step": 150, "of": 1276, "loss": 0.0164, "lr": 1.9605904908402445e-05, "elapsed_s": 258.1}
 {"train_images": 10198, "seed": 2, "instructions": "full", "augment": "none", "epochs": 2}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 216/596 [00:00<00:00, 2157.34it/s]Loading weights:  72%|███████▏  | 432/596 [00:00<00:00, 1959.17it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 2027.72it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 1276, "loss": 0.2414, "lr": 1.9996104298876203e-05, "elapsed_s": 30.5}
 {"epoch": 1, "step": 100, "of": 1276, "loss": 0.0218, "lr": 1.988043040635389e-05, "elapsed_s": 50.2}
@@ -98,5 +98,5 @@
 {"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0018, "lr": 2.3463137393493484e-08, "elapsed_s": 504.8}
 {"epoch": 2, "step": 1276, "of": 1276, "loss": 0.0013, "lr": 3.21979504203096e-11, "elapsed_s": 514.9}
 {"saved": "checkpoints/fakescope_lmm_seed2/trainable.pt", "train_seconds": 516.6}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7876.68it/s]
+
 {"predicted": 9600, "output": "scoring/predictions/fakescope_lmm_seed2.jsonl", "seconds": 63.4}

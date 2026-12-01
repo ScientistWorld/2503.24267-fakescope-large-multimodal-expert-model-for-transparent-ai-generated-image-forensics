@@ -14,8 +14,10 @@ Hold fixed for a fair comparison:
 - Score only with `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh`. Do not compute or write
   scores inside method code.
 - Output contract: one row per dev and test id with a finite `prob_fake` in [0, 1]; optional
-  `response` text.
+  `response` text. Dev and test rows must come from the same model and procedure: the hidden test sets
+  its decision threshold on the dev rows.
 
 Allowed improvements include: better visual features or backbones, better instruction data or
-training objectives, augmentation for robustness, ensembling, test-time augmentation, calibration
-on the dev slice, and unsupervised use of the unlabeled test images.
+training objectives, augmentation for robustness, ensembling, test-time augmentation, and
+unsupervised use of the unlabeled test images. Rescaling probabilities (calibration) is allowed but
+changes no metric.

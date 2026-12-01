@@ -30,5 +30,11 @@
 - Final verification passed after removing method-specific language from from-scratch-facing documentation and making the secondary probability-quality evaluator discover all submitted prediction files.
 - Reran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
 
+### [2026-12-01] - secondary_claims (hardening)
+- Gym rebuilt on real generator outputs (Tiny-GenImage): training generators ADM/GLIDE/VQDM, Midjourney as the dev slice's unseen generator, SD1.5 + Wukong held out for the hidden test (6000 images, answer key only in `eval/test/`).
+- Reference restored toward the paper: TinyLLaVA-1.4B (LLaVA-1.5 architecture), frozen vision encoder, projector + LLM fully fine-tuned, LLaVA-1.5 template, token soft-scoring. Reference row = mean of 3 seeds (job d82ee59c-3ad).
+- Hidden test: seen generators AP 99.74 / acc 96.99, unseen generators AP 76.42 / acc 60.37, all images AP 90.75; CLIP linear probe 98.40 / 68.29 / 86.94; argmax ablation unseen AP 57.06; zero-shot LMM unseen AP 48.91.
+- Metrics now depend only on the order of prob_fake (AP; accuracy at the evaluator's dev-set threshold; pooled AP); Brier dropped. See HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

@@ -1,7 +1,8 @@
 # Problem
 
 The task is AI-generated image forensics: given an image, decide whether it is a real photograph or
-the output of an image generator, and give a calibrated probability that it is generated. A system
+the output of an image generator, and give a probability that it is generated, on a scale that holds for
+generators never seen in training. A system
 may also produce a natural-language response explaining its judgment.
 
 ## Data

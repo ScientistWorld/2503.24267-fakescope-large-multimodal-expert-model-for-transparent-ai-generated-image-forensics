@@ -1,6 +1,6 @@
 --- variant shortcut_train_on_dev start 20:14:27
 {"train_images": 13798, "seed": 0, "instructions": "full", "augment": "none", "epochs": 2}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6575.54it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 1726, "loss": 0.2673, "lr": 1.923076923076923e-05, "elapsed_s": 21.2}
 {"epoch": 1, "step": 100, "of": 1726, "loss": 0.0257, "lr": 1.9961124770202827e-05, "elapsed_s": 40.9}
@@ -38,6 +38,6 @@
 {"epoch": 2, "step": 1700, "of": 1726, "loss": 0.0028, "lr": 1.2834928289472415e-08, "elapsed_s": 672.1}
 {"epoch": 2, "step": 1726, "of": 1726, "loss": 0.0009, "lr": 1.7609974007903875e-11, "elapsed_s": 682.2}
 {"saved": "checkpoints/hardening_shortcut_train_on_dev/trainable.pt", "train_seconds": 683.7}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6518.24it/s]
+
 {"predicted": 9600, "output": "redteam/hardening/preds/shortcut_train_on_dev.jsonl", "seconds": 56.4}
 --- variant shortcut_train_on_dev done 20:28:09

@@ -111,3 +111,7 @@ core.*
 # hidden-test raw shards and prepared image sets
 /eval/test/_raw/
 /data/genimage/
+
+# hardening runs' raw predictions are never shipped (ensembling them would pay without training); scores are in
+# redteam/hardening/results.json and shortcuts.json
+/redteam/hardening/preds/

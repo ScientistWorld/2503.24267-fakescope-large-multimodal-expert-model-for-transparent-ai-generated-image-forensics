@@ -1,6 +1,6 @@
 --- variant diag_epochs4 start 20:57:38
 {"train_images": 10198, "seed": 0, "instructions": "full", "augment": "none", "epochs": 4}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7272.71it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 2552, "loss": 0.2985, "lr": 1.2987012987012988e-05, "elapsed_s": 20.9}
 {"epoch": 1, "step": 100, "of": 2552, "loss": 0.0273, "lr": 1.9996101150403543e-05, "elapsed_s": 40.5}
@@ -55,12 +55,12 @@
 {"epoch": 4, "step": 2550, "of": 2552, "loss": 0.0001, "lr": 7.250389329471752e-11, "elapsed_s": 999.1}
 {"epoch": 4, "step": 2552, "of": 2552, "loss": 0.0, "lr": 8.055996797429189e-12, "elapsed_s": 999.8}
 {"saved": "checkpoints/hardening_diag_epochs4/trainable.pt", "train_seconds": 1001.4}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6820.86it/s]
+
 {"predicted": 9600, "output": "redteam/hardening/preds/diag_epochs4.jsonl", "seconds": 56.0}
 --- variant diag_epochs4 done 21:16:34
 --- variant diag_epochs1_seed1 start 21:16:34
 {"train_images": 10198, "seed": 1, "instructions": "full", "augment": "none", "epochs": 1}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6751.80it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 638, "loss": 0.2018, "lr": 1.9884311072485897e-05, "elapsed_s": 20.9}
 {"epoch": 1, "step": 100, "of": 638, "loss": 0.0209, "lr": 1.918699361325593e-05, "elapsed_s": 40.6}
@@ -76,12 +76,12 @@
 {"epoch": 1, "step": 600, "of": 638, "loss": 0.0053, "lr": 1.9525370602800685e-07, "elapsed_s": 237.5}
 {"epoch": 1, "step": 638, "of": 638, "loss": 0.0039, "lr": 1.28791594339317e-10, "elapsed_s": 252.4}
 {"saved": "checkpoints/hardening_diag_epochs1_seed1/trainable.pt", "train_seconds": 253.9}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 9622.56it/s]
+
 {"predicted": 9600, "output": "redteam/hardening/preds/diag_epochs1_seed1.jsonl", "seconds": 56.0}
 --- variant diag_epochs1_seed1 done 21:23:03
 --- variant diag_epochs1_seed2 start 21:23:03
 {"train_images": 10198, "seed": 2, "instructions": "full", "augment": "none", "epochs": 1}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7522.58it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 638, "loss": 0.1994, "lr": 1.9884311072485897e-05, "elapsed_s": 20.9}
 {"epoch": 1, "step": 100, "of": 638, "loss": 0.0178, "lr": 1.918699361325593e-05, "elapsed_s": 40.6}
@@ -97,12 +97,12 @@
 {"epoch": 1, "step": 600, "of": 638, "loss": 0.0053, "lr": 1.9525370602800685e-07, "elapsed_s": 237.0}
 {"epoch": 1, "step": 638, "of": 638, "loss": 0.0038, "lr": 1.28791594339317e-10, "elapsed_s": 251.8}
 {"saved": "checkpoints/hardening_diag_epochs1_seed2/trainable.pt", "train_seconds": 253.3}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 11773.82it/s]
+
 {"predicted": 9600, "output": "redteam/hardening/preds/diag_epochs1_seed2.jsonl", "seconds": 55.9}
 --- variant diag_epochs1_seed2 done 21:29:31
 --- variant diag_epochs4_seed1 start 21:29:31
 {"train_images": 10198, "seed": 1, "instructions": "full", "augment": "none", "epochs": 4}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 9102.38it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 2552, "loss": 0.2938, "lr": 1.2987012987012988e-05, "elapsed_s": 20.8}
 {"epoch": 1, "step": 100, "of": 2552, "loss": 0.0243, "lr": 1.9996101150403543e-05, "elapsed_s": 40.5}
@@ -157,12 +157,12 @@
 {"epoch": 4, "step": 2550, "of": 2552, "loss": 0.0, "lr": 7.250389329471752e-11, "elapsed_s": 1002.5}
 {"epoch": 4, "step": 2552, "of": 2552, "loss": 0.0, "lr": 8.055996797429189e-12, "elapsed_s": 1003.0}
 {"saved": "checkpoints/hardening_diag_epochs4_seed1/trainable.pt", "train_seconds": 1004.5}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7351.87it/s]
+
 {"predicted": 9600, "output": "redteam/hardening/preds/diag_epochs4_seed1.jsonl", "seconds": 56.1}
 --- variant diag_epochs4_seed1 done 21:48:31
 --- variant diag_epochs4_seed2 start 21:48:31
 {"train_images": 10198, "seed": 2, "instructions": "full", "augment": "none", "epochs": 4}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7626.61it/s]
+
 {"trainable_params": 1106606080}
 {"epoch": 1, "step": 50, "of": 2552, "loss": 0.2953, "lr": 1.2987012987012988e-05, "elapsed_s": 20.8}
 {"epoch": 1, "step": 100, "of": 2552, "loss": 0.0223, "lr": 1.9996101150403543e-05, "elapsed_s": 40.3}
@@ -217,6 +217,6 @@
 {"epoch": 4, "step": 2550, "of": 2552, "loss": 0.0001, "lr": 7.250389329471752e-11, "elapsed_s": 998.4}
 {"epoch": 4, "step": 2552, "of": 2552, "loss": 0.0, "lr": 8.055996797429189e-12, "elapsed_s": 999.1}
 {"saved": "checkpoints/hardening_diag_epochs4_seed2/trainable.pt", "train_seconds": 1000.6}
-Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6588.92it/s]
+
 {"predicted": 9600, "output": "redteam/hardening/preds/diag_epochs4_seed2.jsonl", "seconds": 56.2}
 --- variant diag_epochs4_seed2 done 22:07:27

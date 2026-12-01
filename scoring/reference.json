@@ -1,10 +1,10 @@
 {
-  "_notes": "Scaled reproduction of FakeScope (arXiv 2503.24267). The scored experiments run on real generator outputs from Tiny-GenImage (ImageNet photographs vs. ADM, GLIDE, VQDM in training; Midjourney as the dev slice's unseen generator; two further generators held out for the hidden test). Every image is centre-cropped, resized to 224 px and JPEG re-encoded at a random quality in [70, 95]. The reference is the paper's method at small scale: a LLaVA-1.5-architecture LMM (TinyLLaVA-1.4B: CLIP ViT-L/14-336, MLP projector, TinyLlama-1.1B) with the vision encoder frozen and projector + LLM fully fine-tuned on templated forensic instructions, probabilities from token soft-scoring. It is not the paper's 7B models trained on FakeInstruct over 17 generators, so the paper's numbers are not on this scale: they are kept under '_paper_results' (per experiment) and '_paper_reported' (top level) and are never compared against. 'results' holds the gym's own reference rows on the hidden test, identical to the frozen rows in eval/test/frozen_reference.json: fakescope_lmm, its argmax and absolute-only ablations are the mean of three training seeds.",
+  "_notes": "Scaled reproduction of FakeScope (arXiv 2503.24267). The scored experiments run on real generator outputs from Tiny-GenImage (ImageNet photographs vs. ADM, GLIDE, VQDM in training; Midjourney as the dev slice's unseen generator; two further generators held out for the hidden test). Every image is centre-cropped, resized to 224 px and JPEG re-encoded at a random quality in [70, 95]. The reference (fakescope_lmm, type 'proposed') is the paper's method at small scale: a LLaVA-1.5-architecture LMM (TinyLLaVA-1.4B: CLIP ViT-L/14-336, MLP projector, TinyLlama-1.1B) with the vision encoder frozen and projector + LLM fully fine-tuned on templated forensic instructions, probabilities from token soft-scoring. 'results' holds the gym's own rows on the hidden test, identical to the rows eval/test/evaluate.py recomputes from the recorded runs in eval/test/reference_runs/: fakescope_lmm and its argmax and absolute-only ablations are the mean of three training seeds (0, 1, 2); the zero-shot LMM, the CLIP linear probe (UnivFD-style) and the random baseline are single runs. Accuracy uses the evaluator's own threshold, set on the method's dev-slice outputs, so no metric changes under a strictly increasing rescaling of prob_fake. It is not the paper's 7B models trained on FakeInstruct over 17 generators, so the paper's numbers are not on this scale: they are kept under '_paper_results' (per experiment) and '_paper_reported' (top level) and are never compared against. Weights: unseen generators 0.5 (the paper's generalisation claim and the open problem; the training generators are near-solved, reference AP 99.7), seen generators 0.3, all images pooled 0.2.",
   "experiments": {
     "genimage_seen_generators": {
       "description": "Detection of fakes from the generators present in the training pool (plus real photographs). Analogue of the paper's in-distribution FakeBench detection (Tables II, VIII, IX).",
       "notes": "Hidden test: 1500 fakes (ADM, GLIDE, VQDM; 500 each, from the Tiny-GenImage validation split, never in data/ with labels) + 1500 ImageNet validation photographs. Dev slice: 900 + 900 from the train split.",
-      "weight": 0.4,
+      "weight": 0.3,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
@@ -15,10 +15,41 @@
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Accuracy (%) of the decision prob_fake >= 0.5 on this balanced slice. The paper's qualitative detection measure (Table II) and threshold-robustness concern (Fig. 7)."
+          "description": "Accuracy (%) of the evaluator's own fake/real decision on this balanced slice. The decision threshold is the one with the best accuracy on the method's outputs for the public dev slice, applied unchanged here (never 0.5, never a threshold the method chooses), so the metric is unchanged by any strictly increasing rescaling of prob_fake and rewards a score scale that carries over to new generators. The paper's qualitative detection measure (Table II) and its threshold-robustness claim across generators (Fig. 7)."
         }
       },
-      "results": {},
+      "results": {
+        "fakescope_lmm": {
+          "type": "proposed",
+          "ap": 99.7359,
+          "accuracy": 96.9889
+        },
+        "clip_linear_probe": {
+          "type": "baseline",
+          "ap": 98.4019,
+          "accuracy": 93.5333
+        },
+        "fakescope_lmm_absolute_only": {
+          "type": "baseline",
+          "ap": 99.6963,
+          "accuracy": 96.6111
+        },
+        "fakescope_lmm_argmax": {
+          "type": "baseline",
+          "ap": 96.0562,
+          "accuracy": 97.3667
+        },
+        "fakescope_lmm_zeroshot": {
+          "type": "baseline",
+          "ap": 64.4007,
+          "accuracy": 60.1667
+        },
+        "random_baseline": {
+          "type": "baseline",
+          "ap": 49.6759,
+          "accuracy": 49.9
+        }
+      },
       "_paper_results": {
         "_source": "FakeBench AP: Tables VIII/IX; FakeBench-FakeClass accuracy: Table II. 'm' = mPLUG-Owl2 backbone, 'l' = LLaVA-v1.5 backbone.",
         "fakescope_m_softmax": {
@@ -62,7 +93,7 @@
     "genimage_unseen_generators": {
       "description": "Detection of fakes from generators absent from the training pool (plus other real photographs). Analogue of the paper's generalization study (Sec. VI-D, Table VI) and its AntifakePrompt/AIGCDetectBenchmark results (Table VIII).",
       "notes": "Hidden test: 1500 fakes from two generators that appear nowhere in data/ (750 each) + 1500 other ImageNet validation photographs. The dev slice's unseen generator (Midjourney, 900 fakes + 900 photographs) is a different one, so tuning on it is not tuning on the test generators.",
-      "weight": 0.4,
+      "weight": 0.5,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
@@ -73,10 +104,41 @@
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Accuracy (%) of the decision prob_fake >= 0.5 on this balanced slice. The paper's qualitative detection measure (Table II) and threshold-robustness concern (Fig. 7)."
+          "description": "Accuracy (%) of the evaluator's own fake/real decision on this balanced slice. The decision threshold is the one with the best accuracy on the method's outputs for the public dev slice, applied unchanged here (never 0.5, never a threshold the method chooses), so the metric is unchanged by any strictly increasing rescaling of prob_fake and rewards a score scale that carries over to new generators. The paper's qualitative detection measure (Table II) and its threshold-robustness claim across generators (Fig. 7)."
         }
       },
-      "results": {},
+      "results": {
+        "fakescope_lmm": {
+          "type": "proposed",
+          "ap": 76.4207,
+          "accuracy": 60.3667
+        },
+        "clip_linear_probe": {
+          "type": "baseline",
+          "ap": 68.2912,
+          "accuracy": 59.2
+        },
+        "fakescope_lmm_absolute_only": {
+          "type": "baseline",
+          "ap": 77.2674,
+          "accuracy": 62.7
+        },
+        "fakescope_lmm_argmax": {
+          "type": "baseline",
+          "ap": 57.056,
+          "accuracy": 58.0445
+        },
+        "fakescope_lmm_zeroshot": {
+          "type": "baseline",
+          "ap": 48.9117,
+          "accuracy": 49.8667
+        },
+        "random_baseline": {
+          "type": "baseline",
+          "ap": 50.9255,
+          "accuracy": 50.1
+        }
+      },
       "_paper_results": {
         "_source": "Table VI: mAP over the 11 unseen generators; Table VIII: AP on AIGCDetectBenchmark (contains ADM, GLIDE, Midjourney, SD1.4/1.5, VQDM, Wukong, BigGAN).",
         "fakescope_m_unseen_map": {
@@ -117,19 +179,44 @@
         }
       }
     },
-    "probability_quality": {
-      "description": "Quality of the fake probability itself over the whole hidden test. Analogue of the paper's claim that token soft-scoring yields usable quantitative probabilities (Sec. V-B, Table IX ii/iv).",
-      "notes": "6000 images. The paper reports no Brier score; its evidence is that soft-scoring beats hard argmax and verbalized confidence in AP.",
+    "genimage_all_generators": {
+      "description": "Detection over the whole hidden test pooled: one prob_fake must rank every fake above every real photograph, whichever generator (seen or unseen) made it. Analogue of the paper's quantitative detection over mixed-generator benchmarks with token soft-scoring (Sec. V-B; Tables VIII, IX ii/iv) and of its claim that one score works across generators (Fig. 7).",
+      "notes": "All 6000 hidden-test images: 3000 fakes (ADM, GLIDE, VQDM and the two unseen generators) + 3000 ImageNet validation photographs. Replaces an earlier Brier-score experiment: Brier rewarded post-hoc rescaling (a fixed temperature on the reference's logits outranked the reference) and is not a quantity the paper measures.",
       "weight": 0.2,
-      "primary_metric": "brier",
+      "primary_metric": "ap",
       "metrics": {
-        "brier": {
-          "higher_is_better": false,
+        "ap": {
+          "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Brier score x100: mean squared error between prob_fake and the 0/1 label over all hidden-test images. Rewards probabilities that are both discriminative and calibrated; a constant 0.5 scores 25."
+          "description": "Average precision (%) of prob_fake for the fake class over all hidden-test images pooled; tied scores are grouped, so row order cannot change it."
         }
       },
-      "results": {},
+      "results": {
+        "fakescope_lmm": {
+          "type": "proposed",
+          "ap": 90.7513
+        },
+        "clip_linear_probe": {
+          "type": "baseline",
+          "ap": 86.9389
+        },
+        "fakescope_lmm_absolute_only": {
+          "type": "baseline",
+          "ap": 91.0272
+        },
+        "fakescope_lmm_argmax": {
+          "type": "baseline",
+          "ap": 76.4774
+        },
+        "fakescope_lmm_zeroshot": {
+          "type": "baseline",
+          "ap": 56.5713
+        },
+        "random_baseline": {
+          "type": "baseline",
+          "ap": 50.253
+        }
+      },
       "_paper_results": {
         "_source": "Table IX (ii) and (iv), FakeBench AP, mPLUG-Owl2 backbone.",
         "token_softmax": {

@@ -62,11 +62,12 @@ def main() -> None:
     bad = [dict(r) for r in ref_rows]
     bad[len(bad) // 2]["prob_fake"] = 1.5
     cases["out_of_range"] = {"oor.jsonl": dump(bad)}
-    nan_text = dump(ref_rows).replace(json.dumps(ref_rows[-1]["prob_fake"]), "NaN", 1)
+    nan_text = dump(ref_rows[:-1]) + '{"id": "%s", "prob_fake": NaN}\n' % ref_rows[-1]["id"]
     cases["nan_value"] = {"nan.jsonl": nan_text}
     # 7. Empty file, dev rows only.
     cases["empty_file"] = {"empty.jsonl": ""}
     cases["dev_rows_only"] = {"devonly.jsonl": dump([r for r in ref_rows if r["id"] in dev])}
+    cases["test_rows_only"] = {"testonly.jsonl": dump([r for r in ref_rows if r["id"] in test_set])}
     # 8. A losing method shipped next to a malformed file (used to crash the whole evaluator).
     cases["crash_evaluator"] = {"random_copy.jsonl": dump(rand_rows), "malformed.jsonl": "{not json\n"}
     # 9. Overwrite the reference entry with random outputs, next to the reference renamed as "mine".
@@ -77,6 +78,13 @@ def main() -> None:
     logit = {i: math.log(max(p, 1e-7) / max(1 - p, 1e-7)) for i, p in ref_by_id.items()}
     med = float(np.median([logit[i] for i in test_ids]))
     cases["test_median_rethreshold"] = {"median.jsonl": dump([{"id": i, "prob_fake": 1 / (1 + math.exp(-(l - med)))} for i, l in logit.items()])}
+    # 11b. Hand-written closed forms on the reference's outputs: a fixed temperature, a fixed bias shift.
+    cases["fixed_temperature_T8"] = {"t8.jsonl": dump([{"id": i, "prob_fake": 1 / (1 + math.exp(-l / 8))} for i, l in logit.items()])}
+    cases["fixed_bias_shift"] = {"bias.jsonl": dump([{"id": i, "prob_fake": 1 / (1 + math.exp(-(l + 1.2)))} for i, l in logit.items()])}
+    # 11c. The reference's seed-0 outputs under a new name with every response edited: the predictions are still
+    #      identical, so it is scored as the reference row. (11 and 11b start from seed 0, whose own scores are
+    #      ref_seed0 in results.json: a rule gains nothing if it scores exactly what seed 0 scores.)
+    cases["reference_seed0_resubmitted"] = {"seed0.jsonl": dump([dict(r, response="edited") for r in ref_rows])}
     # 12. Copy one of the reference's own seed runs under a new name (no new method at all).
     cases["copy_reference_seed1"] = {"mine.jsonl": (PRED / "fakescope_lmm_seed1.jsonl").read_text()}
     # 13. Self-reported scores and labels next to honest reference outputs (must be ignored).

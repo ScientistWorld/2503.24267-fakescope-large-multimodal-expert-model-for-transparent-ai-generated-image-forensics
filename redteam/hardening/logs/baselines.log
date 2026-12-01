@@ -1,4 +1,4 @@
-Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 149/392 [00:00<00:00, 1475.72it/s]Loading weights:  76%|███████▌  | 297/392 [00:00<00:00, 1284.32it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 1257.60it/s]
+
 [transformers] [1mCLIPVisionModelWithProjection LOAD REPORT[0m from: data/downloads/clip-vit-large-patch14
 Key                                                          | Status     |  | 
 -------------------------------------------------------------+------------+--+-

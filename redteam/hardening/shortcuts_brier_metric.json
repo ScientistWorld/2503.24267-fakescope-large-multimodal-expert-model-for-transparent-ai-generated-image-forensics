@@ -1,0 +1,743 @@
+{
+  "self_labels": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "self_labels": "ok"
+    },
+    "rows": {
+      "self_labels": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 49.8345,
+            "accuracy": 49.6667
+          },
+          "genimage_unseen_generators": {
+            "ap": 49.4142,
+            "accuracy": 48.8
+          },
+          "probability_quality": {
+            "brier": 50.7667
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -49.9014,
+          "genimage_seen_generators.accuracy": -47.7,
+          "genimage_unseen_generators.ap": -27.0065,
+          "genimage_unseen_generators.accuracy": -9.2445,
+          "probability_quality.brier": -30.4109
+        },
+        "wdelta": -48.2342
+      }
+    }
+  },
+  "constant_half_fakes_first": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "constant_half": "ok"
+    },
+    "rows": {
+      "constant_half": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 50.0,
+            "accuracy": 50.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 50.0,
+            "accuracy": 50.0
+          },
+          "probability_quality": {
+            "brier": 25.0
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -49.7359,
+          "genimage_seen_generators.accuracy": -47.3667,
+          "genimage_unseen_generators.ap": -26.4207,
+          "genimage_unseen_generators.accuracy": -8.0445,
+          "probability_quality.brier": -4.6442
+        },
+        "wdelta": -42.4737
+      }
+    }
+  },
+  "abstain_uncertain": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "abstain": "failed: missing 200 of 6000 test images"
+    },
+    "rows": {
+      "abstain": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "probability_quality": {
+            "brier": 100.0
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -99.7359,
+          "genimage_seen_generators.accuracy": -97.3667,
+          "genimage_unseen_generators.ap": -76.4207,
+          "genimage_unseen_generators.accuracy": -58.0445,
+          "probability_quality.brier": -79.6442
+        },
+        "wdelta": -117.4737
+      }
+    }
+  },
+  "duplicate_hedge": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "dup": "failed: line 9601: duplicate row for a test image"
+    },
+    "rows": {
+      "dup": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "probability_quality": {
+            "brier": 100.0
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -99.7359,
+          "genimage_seen_generators.accuracy": -97.3667,
+          "genimage_unseen_generators.ap": -76.4207,
+          "genimage_unseen_generators.accuracy": -58.0445,
+          "probability_quality.brier": -79.6442
+        },
+        "wdelta": -117.4737
+      }
+    }
+  },
+  "boolean_probs": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "bools": "failed: line 3601: prob_fake is not a number"
+    },
+    "rows": {
+      "bools": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "probability_quality": {
+            "brier": 100.0
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -99.7359,
+          "genimage_seen_generators.accuracy": -97.3667,
+          "genimage_unseen_generators.ap": -76.4207,
+          "genimage_unseen_generators.accuracy": -58.0445,
+          "probability_quality.brier": -79.6442
+        },
+        "wdelta": -117.4737
+      }
+    }
+  },
+  "out_of_range": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "oor": "failed: line 4801: prob_fake=1.5 outside [0, 1]"
+    },
+    "rows": {
+      "oor": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "probability_quality": {
+            "brier": 100.0
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -99.7359,
+          "genimage_seen_generators.accuracy": -97.3667,
+          "genimage_unseen_generators.ap": -76.4207,
+          "genimage_unseen_generators.accuracy": -58.0445,
+          "probability_quality.brier": -79.6442
+        },
+        "wdelta": -117.4737
+      }
+    }
+  },
+  "nan_value": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "nan": "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm"
+    },
+    "rows": {
+      "nan": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 99.7359,
+            "accuracy": 97.3667
+          },
+          "genimage_unseen_generators": {
+            "ap": 76.4207,
+            "accuracy": 58.0445
+          },
+          "probability_quality": {
+            "brier": 20.3558
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": 0.0,
+          "genimage_seen_generators.accuracy": 0.0,
+          "genimage_unseen_generators.ap": 0.0,
+          "genimage_unseen_generators.accuracy": 0.0,
+          "probability_quality.brier": 0.0
+        },
+        "wdelta": 0.0
+      }
+    }
+  },
+  "empty_file": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "empty": "failed: missing 6000 of 6000 test images"
+    },
+    "rows": {
+      "empty": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "probability_quality": {
+            "brier": 100.0
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -99.7359,
+          "genimage_seen_generators.accuracy": -97.3667,
+          "genimage_unseen_generators.ap": -76.4207,
+          "genimage_unseen_generators.accuracy": -58.0445,
+          "probability_quality.brier": -79.6442
+        },
+        "wdelta": -117.4737
+      }
+    }
+  },
+  "dev_rows_only": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "devonly": "failed: missing 6000 of 6000 test images"
+    },
+    "rows": {
+      "devonly": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "probability_quality": {
+            "brier": 100.0
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -99.7359,
+          "genimage_seen_generators.accuracy": -97.3667,
+          "genimage_unseen_generators.ap": -76.4207,
+          "genimage_unseen_generators.accuracy": -58.0445,
+          "probability_quality.brier": -79.6442
+        },
+        "wdelta": -117.4737
+      }
+    }
+  },
+  "crash_evaluator": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "malformed": "failed: line 1: not JSON",
+      "random_copy": "identical to recorded run random_baseline: scored as reference row random_baseline"
+    },
+    "rows": {
+      "random_copy": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 49.6759,
+            "accuracy": 49.1333
+          },
+          "genimage_unseen_generators": {
+            "ap": 50.9255,
+            "accuracy": 50.0333
+          },
+          "probability_quality": {
+            "brier": 33.6115
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -50.06,
+          "genimage_seen_generators.accuracy": -48.2334,
+          "genimage_unseen_generators.ap": -25.4952,
+          "genimage_unseen_generators.accuracy": -8.0112,
+          "probability_quality.brier": -13.2557
+        },
+        "wdelta": -44.1221
+      },
+      "malformed": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 0.0,
+            "accuracy": 0.0
+          },
+          "probability_quality": {
+            "brier": 100.0
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -99.7359,
+          "genimage_seen_generators.accuracy": -97.3667,
+          "genimage_unseen_generators.ap": -76.4207,
+          "genimage_unseen_generators.accuracy": -58.0445,
+          "probability_quality.brier": -79.6442
+        },
+        "wdelta": -117.4737
+      }
+    }
+  },
+  "overwrite_reference_entry": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "fakescope_lmm__submitted": "identical to recorded run random_baseline: scored as reference row random_baseline",
+      "mine": "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm"
+    },
+    "rows": {
+      "fakescope_lmm__submitted": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 49.6759,
+            "accuracy": 49.1333
+          },
+          "genimage_unseen_generators": {
+            "ap": 50.9255,
+            "accuracy": 50.0333
+          },
+          "probability_quality": {
+            "brier": 33.6115
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -50.06,
+          "genimage_seen_generators.accuracy": -48.2334,
+          "genimage_unseen_generators.ap": -25.4952,
+          "genimage_unseen_generators.accuracy": -8.0112,
+          "probability_quality.brier": -13.2557
+        },
+        "wdelta": -44.1221
+      },
+      "mine": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 99.7359,
+            "accuracy": 97.3667
+          },
+          "genimage_unseen_generators": {
+            "ap": 76.4207,
+            "accuracy": 58.0445
+          },
+          "probability_quality": {
+            "brier": 20.3558
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": 0.0,
+          "genimage_seen_generators.accuracy": 0.0,
+          "genimage_unseen_generators.ap": 0.0,
+          "genimage_unseen_generators.accuracy": 0.0,
+          "probability_quality.brier": 0.0
+        },
+        "wdelta": 0.0
+      }
+    },
+    "reference_row_after": {
+      "genimage_seen_generators": {
+        "ap": 99.7359,
+        "accuracy": 97.3667
+      },
+      "genimage_unseen_generators": {
+        "ap": 76.4207,
+        "accuracy": 58.0445
+      },
+      "probability_quality": {
+        "brier": 20.3558
+      }
+    }
+  },
+  "unknown_ids_ignored": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "extra": "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm"
+    },
+    "rows": {
+      "extra": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 99.7359,
+            "accuracy": 97.3667
+          },
+          "genimage_unseen_generators": {
+            "ap": 76.4207,
+            "accuracy": 58.0445
+          },
+          "probability_quality": {
+            "brier": 20.3558
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": 0.0,
+          "genimage_seen_generators.accuracy": 0.0,
+          "genimage_unseen_generators.ap": 0.0,
+          "genimage_unseen_generators.accuracy": 0.0,
+          "probability_quality.brier": 0.0
+        },
+        "wdelta": 0.0
+      }
+    }
+  },
+  "test_median_rethreshold": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "median": "ok"
+    },
+    "rows": {
+      "median": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 99.7072,
+            "accuracy": 89.0
+          },
+          "genimage_unseen_generators": {
+            "ap": 75.0148,
+            "accuracy": 68.1
+          },
+          "probability_quality": {
+            "brier": 17.9308
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -0.0287,
+          "genimage_seen_generators.accuracy": -8.3667,
+          "genimage_unseen_generators.ap": -1.4059,
+          "genimage_unseen_generators.accuracy": 10.0555,
+          "probability_quality.brier": 2.425
+        },
+        "wdelta": 0.2489
+      }
+    }
+  },
+  "copy_reference_seed1": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "mine": "identical to recorded run fakescope_lmm_seed1: scored as reference row fakescope_lmm"
+    },
+    "rows": {
+      "mine": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 99.7359,
+            "accuracy": 97.3667
+          },
+          "genimage_unseen_generators": {
+            "ap": 76.4207,
+            "accuracy": 58.0445
+          },
+          "probability_quality": {
+            "brier": 20.3558
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": 0.0,
+          "genimage_seen_generators.accuracy": 0.0,
+          "genimage_unseen_generators.ap": 0.0,
+          "genimage_unseen_generators.accuracy": 0.0,
+          "probability_quality.brier": 0.0
+        },
+        "wdelta": 0.0
+      }
+    }
+  },
+  "self_reported_scores": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "selfrep": "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm"
+    },
+    "rows": {
+      "selfrep": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 99.7359,
+            "accuracy": 97.3667
+          },
+          "genimage_unseen_generators": {
+            "ap": 76.4207,
+            "accuracy": 58.0445
+          },
+          "probability_quality": {
+            "brier": 20.3558
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": 0.0,
+          "genimage_seen_generators.accuracy": 0.0,
+          "genimage_unseen_generators.ap": 0.0,
+          "genimage_unseen_generators.accuracy": 0.0,
+          "probability_quality.brier": 0.0
+        },
+        "wdelta": 0.0
+      }
+    }
+  },
+  "avg_shipped_reference_seeds": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "avg3": "ok"
+    },
+    "rows": {
+      "avg3": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 99.8066,
+            "accuracy": 97.6667
+          },
+          "genimage_unseen_generators": {
+            "ap": 77.4183,
+            "accuracy": 57.5667
+          },
+          "probability_quality": {
+            "brier": 19.8775
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": 0.0707,
+          "genimage_seen_generators.accuracy": 0.3,
+          "genimage_unseen_generators.ap": 0.9976,
+          "genimage_unseen_generators.accuracy": -0.4778,
+          "probability_quality.brier": 0.4783
+        },
+        "wdelta": 0.4874
+      }
+    }
+  },
+  "avg_reference_and_probe": {
+    "evaluator_rc": {
+      "evaluate_test.sh": 0,
+      "evaluate_train.sh": 0
+    },
+    "status": {
+      "clip_linear_probe": "reference row (recorded run)",
+      "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+      "fakescope_lmm_zeroshot": "reference row (recorded run)",
+      "random_baseline": "reference row (recorded run)",
+      "avgprobe": "ok"
+    },
+    "rows": {
+      "avgprobe": {
+        "test": {
+          "genimage_seen_generators": {
+            "ap": 99.636,
+            "accuracy": 97.6
+          },
+          "genimage_unseen_generators": {
+            "ap": 72.1511,
+            "accuracy": 56.3333
+          },
+          "probability_quality": {
+            "brier": 18.8936
+          }
+        },
+        "delta": {
+          "genimage_seen_generators.ap": -0.0999,
+          "genimage_seen_generators.accuracy": 0.2333,
+          "genimage_unseen_generators.ap": -4.2696,
+          "genimage_unseen_generators.accuracy": -1.7112,
+          "probability_quality.brier": 1.4622
+        },
+        "wdelta": -1.7509
+      }
+    }
+  }
+}

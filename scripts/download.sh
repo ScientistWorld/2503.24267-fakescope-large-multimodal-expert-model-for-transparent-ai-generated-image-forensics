@@ -49,12 +49,14 @@ if [ ! -s data/genimage/train.jsonl ] || [ ! -s data/genimage/dev.jsonl ] || [ !
   python eval/test/prepare_test.py --raw-dir "$RAW" --out-dir data/genimage/test --index data/genimage/test.jsonl  # deletes $RAW
 fi
 
-# The dev evaluator keeps its own copy of the dev labels; check that it matches the rebuilt dev slice.
+# Both evaluators keep their own copy of the dev labels (the hidden test sets its decision threshold on the
+# dev slice); check that they match the rebuilt dev slice.
 python - <<'PY'
 import json
 dev = [json.loads(l) for l in open("data/genimage/dev.jsonl")]
-key = [json.loads(l) for l in open("eval/train/dev_labels.jsonl")]
 mine = [{k: r[k] for k in ("id", "label", "generator", "slice")} for r in dev]
-assert mine == key, "data/genimage/dev.jsonl does not match eval/train/dev_labels.jsonl: the source data changed"
+for copy in ("eval/train/dev_labels.jsonl", "eval/test/dev_labels.jsonl"):
+    key = [json.loads(l) for l in open(copy)]
+    assert mine == key, f"data/genimage/dev.jsonl does not match {copy}: the source data changed"
 print("image sets ready:", len(dev), "dev images,", sum(1 for _ in open("data/genimage/test.jsonl")), "test images")
 PY
