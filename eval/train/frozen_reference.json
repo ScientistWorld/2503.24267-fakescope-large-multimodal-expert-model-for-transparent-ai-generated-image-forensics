@@ -1,0 +1,40 @@
+{
+  "rows": {
+    "clip_linear_probe": {
+      "runs": {
+        "clip_linear_probe": "0eda6766b2369b55933ed6022ad3df73114664d9d46f3250dfca8e855a6bdfc6"
+      }
+    },
+    "fakescope_lmm": {
+      "runs": {
+        "fakescope_lmm": "437576dfbee2e70e5c3d53948f6af9cd76d760fbdd79e3e727865cb38b1f82fc",
+        "fakescope_lmm_seed1": "53317c446dcd04a30a32b3ffb2e50f485f24a528b366b7940846fff54269bb7e",
+        "fakescope_lmm_seed2": "c9f349f7e4740ac484946e4a1b6b56737616fef441d60e8ec9f0be508fe63bbe"
+      }
+    },
+    "fakescope_lmm_absolute_only": {
+      "runs": {
+        "fakescope_lmm_absolute_only": "57fbf3ffd49ea911c4817182608d9371f4ff39afd85b4129ce6510177a738aa6",
+        "fakescope_lmm_absolute_only_seed1": "3c459a8afe997f6742eed166ecbfd8eedde6a190f63488456f15ded7b9ba4a8b",
+        "fakescope_lmm_absolute_only_seed2": "ef4aafe05c2f9ca66b812157fdab137b63b1ae42269b4c012ad19e431183b7a3"
+      }
+    },
+    "fakescope_lmm_argmax": {
+      "runs": {
+        "fakescope_lmm_argmax": "1876bbe47a9ad3fbc1babc09025a445d41b50f39c3e9c08100cd71db8b97eacb",
+        "fakescope_lmm_argmax_seed1": "0180ec4c74a71549493f08beb874d67aeaa7b2baa235dcd70667b1762ad843da",
+        "fakescope_lmm_argmax_seed2": "1b40bf8348783bd0e0269c0436a4f9b458fbb09a09d2b37d14c24fa344ed81ce"
+      }
+    },
+    "fakescope_lmm_zeroshot": {
+      "runs": {
+        "fakescope_lmm_zeroshot": "8538eb0102e8dd0bc1685c313014174374cf3bd64140406177947a1a2f3e1076"
+      }
+    },
+    "random_baseline": {
+      "runs": {
+        "random_baseline": "d1e39ce114d9bb55895c18f8a52e7310630a6f42258065230f639ad78a34ae32"
+      }
+    }
+  }
+}

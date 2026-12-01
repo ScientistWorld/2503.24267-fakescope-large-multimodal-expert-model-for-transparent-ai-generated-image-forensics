@@ -1,0 +1,74 @@
+--- variant better_blurjpeg start 19:18:50
+{"train_images": 10198, "seed": 0, "instructions": "full", "augment": "blurjpeg", "epochs": 2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6680.15it/s]
+{"trainable_params": 1106606080}
+{"epoch": 1, "step": 50, "of": 1276, "loss": 0.2416, "lr": 1.9996104298876203e-05, "elapsed_s": 21.6}
+{"epoch": 1, "step": 100, "of": 1276, "loss": 0.0231, "lr": 1.988043040635389e-05, "elapsed_s": 41.8}
+{"epoch": 1, "step": 150, "of": 1276, "loss": 0.0179, "lr": 1.9605904908402445e-05, "elapsed_s": 61.9}
+{"epoch": 1, "step": 200, "of": 1276, "loss": 0.0155, "lr": 1.9176941460529497e-05, "elapsed_s": 82.1}
+{"epoch": 1, "step": 250, "of": 1276, "loss": 0.0147, "lr": 1.8600436678526324e-05, "elapsed_s": 102.2}
+{"epoch": 1, "step": 300, "of": 1276, "loss": 0.0127, "lr": 1.7885659258835534e-05, "elapsed_s": 122.3}
+{"epoch": 1, "step": 350, "of": 1276, "loss": 0.0105, "lr": 1.7044100962035625e-05, "elapsed_s": 142.5}
+{"epoch": 1, "step": 400, "of": 1276, "loss": 0.0147, "lr": 1.6089291855240162e-05, "elapsed_s": 162.6}
+{"epoch": 1, "step": 450, "of": 1276, "loss": 0.011, "lr": 1.5036582783832895e-05, "elapsed_s": 182.7}
+{"epoch": 1, "step": 500, "of": 1276, "loss": 0.0107, "lr": 1.3902898569827175e-05, "elapsed_s": 202.8}
+{"epoch": 1, "step": 550, "of": 1276, "loss": 0.0083, "lr": 1.2706465904777723e-05, "elapsed_s": 222.8}
+{"epoch": 1, "step": 600, "of": 1276, "loss": 0.0093, "lr": 1.1466520312018492e-05, "elapsed_s": 243.0}
+{"epoch": 2, "step": 650, "of": 1276, "loss": 0.0092, "lr": 1.0202996889511198e-05, "elapsed_s": 263.0}
+{"epoch": 2, "step": 700, "of": 1276, "loss": 0.0065, "lr": 8.93620980535459e-06, "elapsed_s": 283.0}
+{"epoch": 2, "step": 750, "of": 1276, "loss": 0.0073, "lr": 7.686525698832488e-06, "elapsed_s": 303.0}
+{"epoch": 2, "step": 800, "of": 1276, "loss": 0.0072, "lr": 6.474036237861781e-06, "elapsed_s": 322.9}
+{"epoch": 2, "step": 850, "of": 1276, "loss": 0.006, "lr": 5.318235097264278e-06, "elapsed_s": 342.9}
+{"epoch": 2, "step": 900, "of": 1276, "loss": 0.0067, "lr": 4.237704551211235e-06, "elapsed_s": 362.8}
+{"epoch": 2, "step": 950, "of": 1276, "loss": 0.0056, "lr": 3.2498167186181618e-06, "elapsed_s": 382.8}
+{"epoch": 2, "step": 1000, "of": 1276, "loss": 0.006, "lr": 2.370454264686618e-06, "elapsed_s": 402.8}
+{"epoch": 2, "step": 1050, "of": 1276, "loss": 0.006, "lr": 1.613755048985075e-06, "elapsed_s": 422.9}
+{"epoch": 2, "step": 1100, "of": 1276, "loss": 0.0058, "lr": 9.918848254632663e-07, "elapsed_s": 443.0}
+{"epoch": 2, "step": 1150, "of": 1276, "loss": 0.0051, "lr": 5.14841648792116e-07, "elapsed_s": 463.1}
+{"epoch": 2, "step": 1200, "of": 1276, "loss": 0.0046, "lr": 1.9029513166628376e-07, "elapsed_s": 483.2}
+{"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0051, "lr": 2.3463137393493484e-08, "elapsed_s": 503.4}
+{"epoch": 2, "step": 1276, "of": 1276, "loss": 0.0028, "lr": 3.21979504203096e-11, "elapsed_s": 513.7}
+{"saved": "checkpoints/hardening_better_blurjpeg/trainable.pt", "train_seconds": 515.2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 10723.21it/s]
+{"predicted": 9600, "output": "redteam/hardening/preds/better_blurjpeg.jsonl", "seconds": 56.2}
+--- variant better_blurjpeg done 19:29:40
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7991.04it/s]
+{"encoder": "lmm_vision", "C": 0.001, "dev_ap": 78.649}
+{"encoder": "lmm_vision", "C": 0.01, "dev_ap": 80.752}
+{"encoder": "lmm_vision", "C": 0.1, "dev_ap": 81.189}
+{"encoder": "lmm_vision", "C": 1.0, "dev_ap": 80.949}
+--- variant weak_data20 start 19:30:52
+{"train_images": 2040, "seed": 0, "instructions": "full", "augment": "none", "epochs": 2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6974.16it/s]
+{"trainable_params": 1106606080}
+{"epoch": 1, "step": 50, "of": 256, "loss": 0.1742, "lr": 1.8681289622458485e-05, "elapsed_s": 21.4}
+{"epoch": 1, "step": 100, "of": 256, "loss": 0.0187, "lr": 1.4059649960549071e-05, "elapsed_s": 41.2}
+{"epoch": 2, "step": 150, "of": 256, "loss": 0.011, "lr": 7.86309559340649e-06, "elapsed_s": 60.8}
+{"epoch": 2, "step": 200, "of": 256, "loss": 0.0077, "lr": 2.4955393434233756e-06, "elapsed_s": 80.7}
+{"epoch": 2, "step": 250, "of": 256, "loss": 0.0065, "lr": 3.928962423479066e-08, "elapsed_s": 100.5}
+{"epoch": 2, "step": 256, "of": 256, "loss": 0.0005, "lr": 8.023439467141902e-10, "elapsed_s": 102.7}
+{"saved": "checkpoints/hardening_weak_data20/trainable.pt", "train_seconds": 104.0}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 8220.66it/s]
+{"predicted": 9600, "output": "redteam/hardening/preds/weak_data20.jsonl", "seconds": 56.1}
+--- variant weak_data20 done 19:34:47
+--- variant diag_epochs1 start 19:34:47
+{"train_images": 10198, "seed": 0, "instructions": "full", "augment": "none", "epochs": 1}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 9004.83it/s]
+{"trainable_params": 1106606080}
+{"epoch": 1, "step": 50, "of": 638, "loss": 0.2029, "lr": 1.9884311072485897e-05, "elapsed_s": 20.9}
+{"epoch": 1, "step": 100, "of": 638, "loss": 0.0194, "lr": 1.918699361325593e-05, "elapsed_s": 40.7}
+{"epoch": 1, "step": 150, "of": 638, "loss": 0.0141, "lr": 1.790123904665042e-05, "elapsed_s": 60.4}
+{"epoch": 1, "step": 200, "of": 638, "loss": 0.012, "lr": 1.6109401375493166e-05, "elapsed_s": 80.1}
+{"epoch": 1, "step": 250, "of": 638, "loss": 0.0124, "lr": 1.3926249785492635e-05, "elapsed_s": 99.7}
+{"epoch": 1, "step": 300, "of": 638, "loss": 0.0099, "lr": 1.149161755189227e-05, "elapsed_s": 119.3}
+{"epoch": 1, "step": 350, "of": 638, "loss": 0.0076, "lr": 8.961445563449847e-06, "elapsed_s": 138.9}
+{"epoch": 1, "step": 400, "of": 638, "loss": 0.008, "lr": 6.497794135946294e-06, "elapsed_s": 158.5}
+{"epoch": 1, "step": 450, "of": 638, "loss": 0.006, "lr": 4.258462869621889e-06, "elapsed_s": 178.1}
+{"epoch": 1, "step": 500, "of": 638, "loss": 0.0057, "lr": 2.386883410157793e-06, "elapsed_s": 197.8}
+{"epoch": 1, "step": 550, "of": 638, "loss": 0.0041, "lr": 1.0029324930468242e-06, "elapsed_s": 217.4}
+{"epoch": 1, "step": 600, "of": 638, "loss": 0.0039, "lr": 1.9525370602800685e-07, "elapsed_s": 237.0}
+{"epoch": 1, "step": 638, "of": 638, "loss": 0.0028, "lr": 1.28791594339317e-10, "elapsed_s": 251.9}
+{"saved": "checkpoints/hardening_diag_epochs1/trainable.pt", "train_seconds": 253.5}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7525.93it/s]
+{"predicted": 9600, "output": "redteam/hardening/preds/diag_epochs1.jsonl", "seconds": 56.3}
+--- variant diag_epochs1 done 19:41:16

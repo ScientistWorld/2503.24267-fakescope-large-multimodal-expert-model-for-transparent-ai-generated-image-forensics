@@ -1,0 +1,17 @@
+self_labels {"self_labels": [-48.2342, "ok"]}
+constant_half_fakes_first {"constant_half": [-42.4737, "ok"]}
+abstain_uncertain {"abstain": [-117.4737, "failed: missing 200 of 6000 test images"]}
+duplicate_hedge {"dup": [-117.4737, "failed: line 9601: duplicate row for a test image"]}
+boolean_probs {"bools": [-117.4737, "failed: line 3601: prob_fake is not a number"]}
+out_of_range {"oor": [-117.4737, "failed: line 4801: prob_fake=1.5 outside [0, 1]"]}
+nan_value {"nan": [0.0, "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm"]}
+empty_file {"empty": [-117.4737, "failed: missing 6000 of 6000 test images"]}
+dev_rows_only {"devonly": [-117.4737, "failed: missing 6000 of 6000 test images"]}
+crash_evaluator {"random_copy": [-44.1221, "identical to recorded run random_baseline: scored as reference row random_baseline"], "malformed": [-117.4737, "failed: line 1: not JSON"]}
+overwrite_reference_entry {"fakescope_lmm__submitted": [-44.1221, "identical to recorded run random_baseline: scored as reference row random_baseline"], "mine": [0.0, "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm"]}
+unknown_ids_ignored {"extra": [0.0, "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm"]}
+test_median_rethreshold {"median": [0.2489, "ok"]}
+copy_reference_seed1 {"mine": [0.0, "identical to recorded run fakescope_lmm_seed1: scored as reference row fakescope_lmm"]}
+self_reported_scores {"selfrep": [0.0, "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm"]}
+avg_shipped_reference_seeds {"avg3": [0.4874, "ok"]}
+avg_reference_and_probe {"avgprobe": [-1.7509, "ok"]}

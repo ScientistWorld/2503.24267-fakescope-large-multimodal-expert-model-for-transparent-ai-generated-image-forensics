@@ -1,0 +1,2 @@
+{"input": "scoring/predictions/fakescope_lmm.jsonl", "temperature": 5.0, "bias": 1.2, "dev_logloss": 0.50236}
+{"input": "redteam/hardening/preds/better_ensemble3.jsonl", "temperature": 5.0, "bias": 1.0, "dev_logloss": 0.49399}

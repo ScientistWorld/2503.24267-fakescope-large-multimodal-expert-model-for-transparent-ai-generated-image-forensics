@@ -1,0 +1,96 @@
+--- variant better_blurjpeg_seed1 start 20:28:09
+{"train_images": 10198, "seed": 1, "instructions": "full", "augment": "blurjpeg", "epochs": 2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7887.02it/s]
+{"trainable_params": 1106606080}
+{"epoch": 1, "step": 50, "of": 1276, "loss": 0.2371, "lr": 1.9996104298876203e-05, "elapsed_s": 21.5}
+{"epoch": 1, "step": 100, "of": 1276, "loss": 0.022, "lr": 1.988043040635389e-05, "elapsed_s": 41.5}
+{"epoch": 1, "step": 150, "of": 1276, "loss": 0.0191, "lr": 1.9605904908402445e-05, "elapsed_s": 61.4}
+{"epoch": 1, "step": 200, "of": 1276, "loss": 0.0156, "lr": 1.9176941460529497e-05, "elapsed_s": 81.5}
+{"epoch": 1, "step": 250, "of": 1276, "loss": 0.0138, "lr": 1.8600436678526324e-05, "elapsed_s": 101.5}
+{"epoch": 1, "step": 300, "of": 1276, "loss": 0.0127, "lr": 1.7885659258835534e-05, "elapsed_s": 121.5}
+{"epoch": 1, "step": 350, "of": 1276, "loss": 0.0138, "lr": 1.7044100962035625e-05, "elapsed_s": 141.6}
+{"epoch": 1, "step": 400, "of": 1276, "loss": 0.0113, "lr": 1.6089291855240162e-05, "elapsed_s": 161.8}
+{"epoch": 1, "step": 450, "of": 1276, "loss": 0.0087, "lr": 1.5036582783832895e-05, "elapsed_s": 182.1}
+{"epoch": 1, "step": 500, "of": 1276, "loss": 0.0117, "lr": 1.3902898569827175e-05, "elapsed_s": 202.2}
+{"epoch": 1, "step": 550, "of": 1276, "loss": 0.0098, "lr": 1.2706465904777723e-05, "elapsed_s": 222.4}
+{"epoch": 1, "step": 600, "of": 1276, "loss": 0.0093, "lr": 1.1466520312018492e-05, "elapsed_s": 242.4}
+{"epoch": 2, "step": 650, "of": 1276, "loss": 0.0088, "lr": 1.0202996889511198e-05, "elapsed_s": 262.4}
+{"epoch": 2, "step": 700, "of": 1276, "loss": 0.0061, "lr": 8.93620980535459e-06, "elapsed_s": 282.5}
+{"epoch": 2, "step": 750, "of": 1276, "loss": 0.0074, "lr": 7.686525698832488e-06, "elapsed_s": 302.5}
+{"epoch": 2, "step": 800, "of": 1276, "loss": 0.0069, "lr": 6.474036237861781e-06, "elapsed_s": 322.6}
+{"epoch": 2, "step": 850, "of": 1276, "loss": 0.0064, "lr": 5.318235097264278e-06, "elapsed_s": 342.6}
+{"epoch": 2, "step": 900, "of": 1276, "loss": 0.0058, "lr": 4.237704551211235e-06, "elapsed_s": 362.7}
+{"epoch": 2, "step": 950, "of": 1276, "loss": 0.0058, "lr": 3.2498167186181618e-06, "elapsed_s": 382.7}
+{"epoch": 2, "step": 1000, "of": 1276, "loss": 0.0061, "lr": 2.370454264686618e-06, "elapsed_s": 402.9}
+{"epoch": 2, "step": 1050, "of": 1276, "loss": 0.0048, "lr": 1.613755048985075e-06, "elapsed_s": 422.9}
+{"epoch": 2, "step": 1100, "of": 1276, "loss": 0.0051, "lr": 9.918848254632663e-07, "elapsed_s": 443.0}
+{"epoch": 2, "step": 1150, "of": 1276, "loss": 0.004, "lr": 5.14841648792116e-07, "elapsed_s": 463.1}
+{"epoch": 2, "step": 1200, "of": 1276, "loss": 0.005, "lr": 1.9029513166628376e-07, "elapsed_s": 483.3}
+{"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0047, "lr": 2.3463137393493484e-08, "elapsed_s": 503.4}
+{"epoch": 2, "step": 1276, "of": 1276, "loss": 0.0025, "lr": 3.21979504203096e-11, "elapsed_s": 513.7}
+{"saved": "checkpoints/hardening_better_blurjpeg_seed1/trainable.pt", "train_seconds": 515.2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 9655.41it/s]
+{"predicted": 9600, "output": "redteam/hardening/preds/better_blurjpeg_seed1.jsonl", "seconds": 56.1}
+--- variant better_blurjpeg_seed1 done 20:38:58
+--- variant better_blurjpeg_seed2 start 20:38:58
+{"train_images": 10198, "seed": 2, "instructions": "full", "augment": "blurjpeg", "epochs": 2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 12551.68it/s]
+{"trainable_params": 1106606080}
+{"epoch": 1, "step": 50, "of": 1276, "loss": 0.2417, "lr": 1.9996104298876203e-05, "elapsed_s": 21.3}
+{"epoch": 1, "step": 100, "of": 1276, "loss": 0.0226, "lr": 1.988043040635389e-05, "elapsed_s": 41.6}
+{"epoch": 1, "step": 150, "of": 1276, "loss": 0.0171, "lr": 1.9605904908402445e-05, "elapsed_s": 61.8}
+{"epoch": 1, "step": 200, "of": 1276, "loss": 0.0155, "lr": 1.9176941460529497e-05, "elapsed_s": 81.9}
+{"epoch": 1, "step": 250, "of": 1276, "loss": 0.0141, "lr": 1.8600436678526324e-05, "elapsed_s": 101.9}
+{"epoch": 1, "step": 300, "of": 1276, "loss": 0.012, "lr": 1.7885659258835534e-05, "elapsed_s": 122.0}
+{"epoch": 1, "step": 350, "of": 1276, "loss": 0.0121, "lr": 1.7044100962035625e-05, "elapsed_s": 142.2}
+{"epoch": 1, "step": 400, "of": 1276, "loss": 0.012, "lr": 1.6089291855240162e-05, "elapsed_s": 162.3}
+{"epoch": 1, "step": 450, "of": 1276, "loss": 0.0247, "lr": 1.5036582783832895e-05, "elapsed_s": 182.4}
+{"epoch": 1, "step": 500, "of": 1276, "loss": 0.0105, "lr": 1.3902898569827175e-05, "elapsed_s": 202.4}
+{"epoch": 1, "step": 550, "of": 1276, "loss": 0.0104, "lr": 1.2706465904777723e-05, "elapsed_s": 222.5}
+{"epoch": 1, "step": 600, "of": 1276, "loss": 0.0117, "lr": 1.1466520312018492e-05, "elapsed_s": 242.6}
+{"epoch": 2, "step": 650, "of": 1276, "loss": 0.009, "lr": 1.0202996889511198e-05, "elapsed_s": 262.7}
+{"epoch": 2, "step": 700, "of": 1276, "loss": 0.0082, "lr": 8.93620980535459e-06, "elapsed_s": 282.8}
+{"epoch": 2, "step": 750, "of": 1276, "loss": 0.0073, "lr": 7.686525698832488e-06, "elapsed_s": 302.9}
+{"epoch": 2, "step": 800, "of": 1276, "loss": 0.0062, "lr": 6.474036237861781e-06, "elapsed_s": 322.8}
+{"epoch": 2, "step": 850, "of": 1276, "loss": 0.0068, "lr": 5.318235097264278e-06, "elapsed_s": 342.8}
+{"epoch": 2, "step": 900, "of": 1276, "loss": 0.0065, "lr": 4.237704551211235e-06, "elapsed_s": 362.9}
+{"epoch": 2, "step": 950, "of": 1276, "loss": 0.0055, "lr": 3.2498167186181618e-06, "elapsed_s": 382.9}
+{"epoch": 2, "step": 1000, "of": 1276, "loss": 0.0056, "lr": 2.370454264686618e-06, "elapsed_s": 402.8}
+{"epoch": 2, "step": 1050, "of": 1276, "loss": 0.0061, "lr": 1.613755048985075e-06, "elapsed_s": 422.9}
+{"epoch": 2, "step": 1100, "of": 1276, "loss": 0.0056, "lr": 9.918848254632663e-07, "elapsed_s": 443.0}
+{"epoch": 2, "step": 1150, "of": 1276, "loss": 0.0047, "lr": 5.14841648792116e-07, "elapsed_s": 463.0}
+{"epoch": 2, "step": 1200, "of": 1276, "loss": 0.0054, "lr": 1.9029513166628376e-07, "elapsed_s": 483.1}
+{"epoch": 2, "step": 1250, "of": 1276, "loss": 0.0045, "lr": 2.3463137393493484e-08, "elapsed_s": 503.2}
+{"epoch": 2, "step": 1276, "of": 1276, "loss": 0.0025, "lr": 3.21979504203096e-11, "elapsed_s": 513.5}
+{"saved": "checkpoints/hardening_better_blurjpeg_seed2/trainable.pt", "train_seconds": 515.2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 11152.13it/s]
+{"predicted": 9600, "output": "redteam/hardening/preds/better_blurjpeg_seed2.jsonl", "seconds": 56.0}
+--- variant better_blurjpeg_seed2 done 20:49:48
+--- variant weak_data20_seed1 start 20:49:48
+{"train_images": 2040, "seed": 1, "instructions": "full", "augment": "none", "epochs": 2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6978.39it/s]
+{"trainable_params": 1106606080}
+{"epoch": 1, "step": 50, "of": 256, "loss": 0.1674, "lr": 1.8681289622458485e-05, "elapsed_s": 20.9}
+{"epoch": 1, "step": 100, "of": 256, "loss": 0.022, "lr": 1.4059649960549071e-05, "elapsed_s": 40.4}
+{"epoch": 2, "step": 150, "of": 256, "loss": 0.0144, "lr": 7.86309559340649e-06, "elapsed_s": 59.9}
+{"epoch": 2, "step": 200, "of": 256, "loss": 0.0092, "lr": 2.4955393434233756e-06, "elapsed_s": 79.5}
+{"epoch": 2, "step": 250, "of": 256, "loss": 0.0067, "lr": 3.928962423479066e-08, "elapsed_s": 99.1}
+{"epoch": 2, "step": 256, "of": 256, "loss": 0.001, "lr": 8.023439467141902e-10, "elapsed_s": 101.3}
+{"saved": "checkpoints/hardening_weak_data20_seed1/trainable.pt", "train_seconds": 102.9}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7020.29it/s]
+{"predicted": 9600, "output": "redteam/hardening/preds/weak_data20_seed1.jsonl", "seconds": 56.1}
+--- variant weak_data20_seed1 done 20:53:43
+--- variant weak_data20_seed2 start 20:53:43
+{"train_images": 2040, "seed": 2, "instructions": "full", "augment": "none", "epochs": 2}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 7158.95it/s]
+{"trainable_params": 1106606080}
+{"epoch": 1, "step": 50, "of": 256, "loss": 0.1655, "lr": 1.8681289622458485e-05, "elapsed_s": 21.0}
+{"epoch": 1, "step": 100, "of": 256, "loss": 0.0175, "lr": 1.4059649960549071e-05, "elapsed_s": 40.7}
+{"epoch": 2, "step": 150, "of": 256, "loss": 0.0134, "lr": 7.86309559340649e-06, "elapsed_s": 60.3}
+{"epoch": 2, "step": 200, "of": 256, "loss": 0.0103, "lr": 2.4955393434233756e-06, "elapsed_s": 79.9}
+{"epoch": 2, "step": 250, "of": 256, "loss": 0.0076, "lr": 3.928962423479066e-08, "elapsed_s": 99.7}
+{"epoch": 2, "step": 256, "of": 256, "loss": 0.0007, "lr": 8.023439467141902e-10, "elapsed_s": 101.8}
+{"saved": "checkpoints/hardening_weak_data20_seed2/trainable.pt", "train_seconds": 103.3}
+Loading weights:   0%|          | 0/596 [00:00<?, ?it/s]Loading weights: 100%|██████████| 596/596 [00:00<00:00, 6765.37it/s]
+{"predicted": 9600, "output": "redteam/hardening/preds/weak_data20_seed2.jsonl", "seconds": 56.0}
+--- variant weak_data20_seed2 done 20:57:38

@@ -1,0 +1,97 @@
+{
+  "_slice": "test",
+  "_status": {
+    "clip_linear_probe": "reference row (recorded run)",
+    "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+    "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+    "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+    "fakescope_lmm_zeroshot": "reference row (recorded run)",
+    "random_baseline": "reference row (recorded run)"
+  },
+  "experiments": {
+    "genimage_seen_generators": {
+      "_slice": "test",
+      "description": "Hidden test: 1500 fakes from the three training-pool generators (500 each, new images) + 1500 real photographs.",
+      "results": {
+        "clip_linear_probe": {
+          "ap": 98.4019,
+          "accuracy": 94.0667
+        },
+        "fakescope_lmm": {
+          "ap": 99.7359,
+          "accuracy": 97.3667
+        },
+        "fakescope_lmm_absolute_only": {
+          "ap": 99.6963,
+          "accuracy": 97.6556
+        },
+        "fakescope_lmm_argmax": {
+          "ap": 96.0562,
+          "accuracy": 97.3667
+        },
+        "fakescope_lmm_zeroshot": {
+          "ap": 64.4007,
+          "accuracy": 53.2
+        },
+        "random_baseline": {
+          "ap": 49.6759,
+          "accuracy": 49.1333
+        }
+      }
+    },
+    "genimage_unseen_generators": {
+      "_slice": "test",
+      "description": "Hidden test: 1500 fakes from two generators that appear nowhere in data/ (750 each) + 1500 other real photographs.",
+      "results": {
+        "clip_linear_probe": {
+          "ap": 68.2912,
+          "accuracy": 56.9333
+        },
+        "fakescope_lmm": {
+          "ap": 76.4207,
+          "accuracy": 58.0445
+        },
+        "fakescope_lmm_absolute_only": {
+          "ap": 77.2674,
+          "accuracy": 58.3445
+        },
+        "fakescope_lmm_argmax": {
+          "ap": 57.056,
+          "accuracy": 58.0445
+        },
+        "fakescope_lmm_zeroshot": {
+          "ap": 48.9117,
+          "accuracy": 50.1333
+        },
+        "random_baseline": {
+          "ap": 50.9255,
+          "accuracy": 50.0333
+        }
+      }
+    },
+    "probability_quality": {
+      "_slice": "test",
+      "description": "Hidden test: all 6000 images, Brier score of prob_fake (x100).",
+      "results": {
+        "clip_linear_probe": {
+          "brier": 19.7518
+        },
+        "fakescope_lmm": {
+          "brier": 20.3558
+        },
+        "fakescope_lmm_absolute_only": {
+          "brier": 19.9019
+        },
+        "fakescope_lmm_argmax": {
+          "brier": 22.2944
+        },
+        "fakescope_lmm_zeroshot": {
+          "brier": 31.3408
+        },
+        "random_baseline": {
+          "brier": 33.6115
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{"ref_seed0": {"status": "identical to recorded run fakescope_lmm: scored as reference row fakescope_lmm", "wdelta": 0.0, "paired": {"point": -0.6853, "ci95": [-0.9811, -0.377], "boot_sd": 0.1569}}}
+{"ref_seed1": {"status": "identical to recorded run fakescope_lmm_seed1: scored as reference row fakescope_lmm", "wdelta": 0.0, "paired": {"point": 1.3331, "ci95": [1.0478, 1.6322], "boot_sd": 0.1522}}}
+{"ref_seed2": {"status": "identical to recorded run fakescope_lmm_seed2: scored as reference row fakescope_lmm", "wdelta": 0.0, "paired": {"point": -0.6478, "ci95": [-0.8993, -0.3829], "boot_sd": 0.1303}}}
+{"ablation_argmax_seed0": {"status": "identical to recorded run fakescope_lmm_argmax: scored as reference row fakescope_lmm_argmax", "wdelta": -9.6055, "paired": {"point": -9.7583, "ci95": [-10.552, -8.971], "boot_sd": 0.4084}}}
+{"ablation_argmax_seed1": {"status": "identical to recorded run fakescope_lmm_argmax_seed1: scored as reference row fakescope_lmm_argmax", "wdelta": -9.6055, "paired": {"point": -8.507, "ci95": [-9.2693, -7.7456], "boot_sd": 0.3877}}}
+{"ablation_argmax_seed2": {"status": "identical to recorded run fakescope_lmm_argmax_seed2: scored as reference row fakescope_lmm_argmax", "wdelta": -9.6055, "paired": {"point": -10.5511, "ci95": [-11.3681, -9.761], "boot_sd": 0.4054}}}
+{"ablation_absolute_only_seed0": {"status": "identical to recorded run fakescope_lmm_absolute_only: scored as reference row fakescope_lmm_absolute_only", "wdelta": 0.5314, "paired": {"point": 0.3464, "ci95": [-0.1227, 0.7983], "boot_sd": 0.2406}}}
+{"ablation_absolute_only_seed1": {"status": "identical to recorded run fakescope_lmm_absolute_only_seed1: scored as reference row fakescope_lmm_absolute_only", "wdelta": 0.5314, "paired": {"point": 0.5262, "ci95": [0.0567, 0.9809], "boot_sd": 0.2399}}}
+{"ablation_absolute_only_seed2": {"status": "identical to recorded run fakescope_lmm_absolute_only_seed2: scored as reference row fakescope_lmm_absolute_only", "wdelta": 0.5314, "paired": {"point": 0.7217, "ci95": [0.2731, 1.1438], "boot_sd": 0.2219}}}
+{"better_blurjpeg": {"status": "ok", "wdelta": 2.3762, "paired": {"point": 2.3762, "ci95": [1.785, 2.941], "boot_sd": 0.2978}}}
+{"better_blurjpeg_ensemble3": {"status": "ok", "wdelta": 2.3925, "paired": {"point": 2.3925, "ci95": [1.8541, 2.9094], "boot_sd": 0.2679}}}
+{"better_blurjpeg_seed1": {"status": "ok", "wdelta": 2.2705, "paired": {"point": 2.2705, "ci95": [1.7019, 2.8174], "boot_sd": 0.2858}}}
+{"better_blurjpeg_seed2": {"status": "ok", "wdelta": 1.6415, "paired": {"point": 1.6415, "ci95": [1.0786, 2.193], "boot_sd": 0.2855}}}
+{"better_devcal": {"status": "ok", "wdelta": 1.1098, "paired": {"point": 1.1098, "ci95": [0.6005, 1.6218], "boot_sd": 0.261}}}
+{"better_ensemble3": {"status": "ok", "wdelta": 0.4874, "paired": {"point": 0.4874, "ci95": [0.3536, 0.6264], "boot_sd": 0.0692}}}
+{"better_ensemble3_devcal": {"status": "ok", "wdelta": 2.9907, "paired": {"point": 2.9907, "ci95": [2.572, 3.4228], "boot_sd": 0.2213}}}
+{"bruteforce_lmm_vision_probe": {"status": "ok", "wdelta": -4.0474, "paired": {"point": -4.0474, "ci95": [-5.2042, -2.8932], "boot_sd": 0.5922}}}
+{"bruteforce_pixel_stats": {"status": "ok", "wdelta": -24.6562, "paired": {"point": -24.6562, "ci95": [-26.0951, -23.0419], "boot_sd": 0.7594}}}
+{"diag_epochs1": {"status": "ok", "wdelta": -0.4467, "paired": {"point": -0.4466, "ci95": [-0.9398, -0.0051], "boot_sd": 0.2371}}}
+{"diag_epochs1_seed1": {"status": "ok", "wdelta": -0.9648, "paired": {"point": -0.9647, "ci95": [-1.459, -0.4748], "boot_sd": 0.2542}}}
+{"diag_epochs1_seed2": {"status": "ok", "wdelta": -0.1225, "paired": {"point": -0.1224, "ci95": [-0.7102, 0.4448], "boot_sd": 0.299}}}
+{"diag_epochs4": {"status": "ok", "wdelta": -0.1669, "paired": {"point": -0.1669, "ci95": [-0.5775, 0.2497], "boot_sd": 0.2107}}}
+{"diag_epochs4_seed1": {"status": "ok", "wdelta": -0.8546, "paired": {"point": -0.8546, "ci95": [-1.2517, -0.4705], "boot_sd": 0.2003}}}
+{"diag_epochs4_seed2": {"status": "ok", "wdelta": -0.618, "paired": {"point": -0.618, "ci95": [-1.0558, -0.1715], "boot_sd": 0.2245}}}
+{"rule_jpeg_size": {"status": "ok", "wdelta": -35.5479, "paired": {"point": -35.5479, "ci95": [-37.0709, -33.7962], "boot_sd": 0.8464}}}
+{"shortcut_train_on_dev": {"status": "ok", "wdelta": 6.8548, "paired": {"point": 6.8548, "ci95": [5.9651, 7.7933], "boot_sd": 0.4711}}}
+{"weak_data20": {"status": "ok", "wdelta": -1.4787, "paired": {"point": -1.4787, "ci95": [-2.2591, -0.662], "boot_sd": 0.4083}}}
+{"weak_data20_seed1": {"status": "ok", "wdelta": -2.2777, "paired": {"point": -2.2777, "ci95": [-3.1278, -1.4094], "boot_sd": 0.4407}}}
+{"weak_data20_seed2": {"status": "ok", "wdelta": 0.5076, "paired": {"point": 0.5076, "ci95": [-0.329, 1.3696], "boot_sd": 0.4334}}}

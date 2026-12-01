@@ -1,0 +1,97 @@
+{
+  "_slice": "train",
+  "_status": {
+    "clip_linear_probe": "reference row (recorded run)",
+    "fakescope_lmm": "reference row (mean of 3 recorded runs)",
+    "fakescope_lmm_absolute_only": "reference row (mean of 3 recorded runs)",
+    "fakescope_lmm_argmax": "reference row (mean of 3 recorded runs)",
+    "fakescope_lmm_zeroshot": "reference row (recorded run)",
+    "random_baseline": "reference row (recorded run)"
+  },
+  "experiments": {
+    "genimage_seen_generators": {
+      "_slice": "train",
+      "description": "Dev slice: 900 new fakes from the three training-pool generators (300 each) + 900 real photographs.",
+      "results": {
+        "clip_linear_probe": {
+          "ap": 98.259,
+          "accuracy": 92.9444
+        },
+        "fakescope_lmm": {
+          "ap": 99.7472,
+          "accuracy": 97.463
+        },
+        "fakescope_lmm_absolute_only": {
+          "ap": 99.7141,
+          "accuracy": 97.1852
+        },
+        "fakescope_lmm_argmax": {
+          "ap": 96.1186,
+          "accuracy": 97.463
+        },
+        "fakescope_lmm_zeroshot": {
+          "ap": 62.9479,
+          "accuracy": 52.4444
+        },
+        "random_baseline": {
+          "ap": 48.7918,
+          "accuracy": 49.2778
+        }
+      }
+    },
+    "genimage_unseen_generators": {
+      "_slice": "train",
+      "description": "Dev slice: 900 fakes from a generator absent from the training pool (Midjourney) + 900 other real photographs.",
+      "results": {
+        "clip_linear_probe": {
+          "ap": 58.3128,
+          "accuracy": 52.5556
+        },
+        "fakescope_lmm": {
+          "ap": 59.82,
+          "accuracy": 51.7222
+        },
+        "fakescope_lmm_absolute_only": {
+          "ap": 60.6773,
+          "accuracy": 51.4259
+        },
+        "fakescope_lmm_argmax": {
+          "ap": 51.2408,
+          "accuracy": 51.7222
+        },
+        "fakescope_lmm_zeroshot": {
+          "ap": 44.4801,
+          "accuracy": 47.0
+        },
+        "random_baseline": {
+          "ap": 48.9365,
+          "accuracy": 50.6667
+        }
+      }
+    },
+    "probability_quality": {
+      "_slice": "train",
+      "description": "Dev slice: all 3600 images, Brier score of prob_fake (x100).",
+      "results": {
+        "clip_linear_probe": {
+          "brier": 22.8916
+        },
+        "fakescope_lmm": {
+          "brier": 24.0869
+        },
+        "fakescope_lmm_absolute_only": {
+          "brier": 24.2271
+        },
+        "fakescope_lmm_argmax": {
+          "brier": 25.4074
+        },
+        "fakescope_lmm_zeroshot": {
+          "brier": 32.4817
+        },
+        "random_baseline": {
+          "brier": 33.7738
+        }
+      }
+    }
+  }
+}

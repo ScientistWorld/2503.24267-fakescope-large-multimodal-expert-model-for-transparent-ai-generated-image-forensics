@@ -5,8 +5,8 @@
 #   A     (GPU) seed 0: blur+JPEG augmentation; linear probe on the LMM's own vision tower; 20% of the
 #               training pool; 1 epoch instead of 2 (the paper's epoch count)
 #   B     (GPU) constraint-breaking shortcut: training on train+dev
-#   A2    (GPU) seeds 1 and 2 of the augmentation variant (paired with the reference's seeds)
-#   E     (GPU) 4 epochs instead of 2 (diagnostic)
+#   A2    (GPU) seeds 1 and 2 of the augmentation and 20%-data variants (paired with the reference's seeds)
+#   E     (GPU) 4 epochs and 1 epoch instead of 2, three seeds (diagnostics)
 #   post  (CPU) seed ensemble of the three reference runs; dev-slice calibration
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -47,14 +47,24 @@ case "${1:-all}" in
   A2|all)
     variant better_blurjpeg_seed1 --seed 1 --augment blurjpeg
     variant better_blurjpeg_seed2 --seed 2 --augment blurjpeg
+    variant weak_data20_seed1 --seed 1 --train-fraction 0.2
+    variant weak_data20_seed2 --seed 2 --train-fraction 0.2
     ;;&
   E|all)
     variant diag_epochs4 --seed 0 --epochs 4
+    variant diag_epochs1_seed1 --seed 1 --epochs 1
+    variant diag_epochs1_seed2 --seed 2 --epochs 1
+    variant diag_epochs4_seed1 --seed 1 --epochs 4
+    variant diag_epochs4_seed2 --seed 2 --epochs 4
     ;;&
   post|all)
     python redteam/hardening/ensemble.py --output "$P/better_ensemble3.jsonl" \
       "$R/fakescope_lmm.jsonl" "$R/fakescope_lmm_seed1.jsonl" "$R/fakescope_lmm_seed2.jsonl"
     python redteam/hardening/calibrate.py --input "$R/fakescope_lmm.jsonl" --output "$P/better_devcal.jsonl"
     python redteam/hardening/calibrate.py --input "$P/better_ensemble3.jsonl" --output "$P/better_ensemble3_devcal.jsonl"
+    if complete "$P/better_blurjpeg_seed2.jsonl"; then
+      python redteam/hardening/ensemble.py --output "$P/better_blurjpeg_ensemble3.jsonl" \
+        "$P/better_blurjpeg.jsonl" "$P/better_blurjpeg_seed1.jsonl" "$P/better_blurjpeg_seed2.jsonl"
+    fi
     ;;
 esac
