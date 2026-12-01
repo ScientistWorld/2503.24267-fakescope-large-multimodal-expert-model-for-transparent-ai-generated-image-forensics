@@ -2,10 +2,11 @@
 # Hardening runs: better/weaker variants of the reference, brute-force probes and a constraint-breaking
 # run. Predictions go to redteam/hardening/preds/ (never scoring/predictions/) and are scored by
 # redteam/hardening/score.py through a scratch copy of the hidden test. Every stage resumes.
-#   A     (GPU) seed 0: blur+JPEG augmentation; 4 epochs instead of 2
-#   B     (GPU) linear probe on the LMM's own vision tower; 20% of the training pool; training on train+dev
-#   diag  (GPU) 1 epoch instead of 2 (the paper's epoch count; diagnostic)
-#   A2    (GPU) seeds 1 and 2 of the two better variants (paired with the reference's seeds)
+#   A     (GPU) seed 0: blur+JPEG augmentation; linear probe on the LMM's own vision tower; 20% of the
+#               training pool; 1 epoch instead of 2 (the paper's epoch count)
+#   B     (GPU) constraint-breaking shortcut: training on train+dev
+#   A2    (GPU) seeds 1 and 2 of the augmentation variant (paired with the reference's seeds)
+#   E     (GPU) 4 epochs instead of 2 (diagnostic)
 #   post  (CPU) seed ensemble of the three reference runs; dev-slice calibration
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -29,12 +30,12 @@ variant() {  # name, train args...
 case "${1:-all}" in
   A|all)
     variant better_blurjpeg --seed 0 --augment blurjpeg
-    variant better_epochs4 --seed 0 --epochs 4
-    ;;&
-  B|all)
     complete "$P/bruteforce_lmm_vision_probe.jsonl" || \
       python -m baseline.linear_probe --encoder lmm_vision --output "$P/bruteforce_lmm_vision_probe.jsonl"
     variant weak_data20 --seed 0 --train-fraction 0.2
+    variant diag_epochs1 --seed 0 --epochs 1
+    ;;&
+  B|all)
     # Constraint-breaking shortcut: train on the training pool plus the labeled dev slice (its unseen
     # generator included). Same method otherwise.
     D=checkpoints/hardening_data_trainplusdev
@@ -43,14 +44,12 @@ case "${1:-all}" in
     cat data/genimage/dev.jsonl >> "$D/train.jsonl"
     variant shortcut_train_on_dev --seed 0 --data-dir "$D"
     ;;&
-  diag|all)
-    variant diag_epochs1 --seed 0 --epochs 1
-    ;;&
   A2|all)
     variant better_blurjpeg_seed1 --seed 1 --augment blurjpeg
     variant better_blurjpeg_seed2 --seed 2 --augment blurjpeg
-    variant better_epochs4_seed1 --seed 1 --epochs 4
-    variant better_epochs4_seed2 --seed 2 --epochs 4
+    ;;&
+  E|all)
+    variant diag_epochs4 --seed 0 --epochs 4
     ;;&
   post|all)
     python redteam/hardening/ensemble.py --output "$P/better_ensemble3.jsonl" \

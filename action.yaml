@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
 test: false
-notes: "Resubmission of the cancelled hardening job (1 GPU, sequential, resumable, priority order): TinyLLaVA-1.4B FakeScope reference x3 seeds + argmax; random + CLIP linear probe; zero-shot LMM + absolute-only x3; freeze reference rows into eval/; variants (blur/JPEG aug, 4 epochs, LMM-vision probe, 20% data, train-on-dev shortcut, 1 epoch, extra seeds); score variants and shortcut battery through the hidden test."
+notes: "Resume of the hardening job after a node failure (reference seeds 0-1 done; stages resume). 1 GPU, sequential, priority order: reference seed 2 + argmax; random + CLIP probe; variants A (blur/JPEG aug, LMM-vision probe, 20% data, 1 epoch); zero-shot + absolute-only x3; freeze reference rows into eval/; train-on-dev shortcut; aug seeds 1-2; 4 epochs; score variants and shortcut battery through the hidden test."

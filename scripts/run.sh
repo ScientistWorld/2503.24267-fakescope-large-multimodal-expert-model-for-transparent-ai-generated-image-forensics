@@ -25,12 +25,12 @@ stage() {  # name, command...  (full output in $L/<name>.log, progress bars drop
 export RESUME=1
 stage reference  env PART=reference bash scripts/method.sh       # 3 seeds + argmax ablation
 stage baselines  bash scripts/baseline.sh                         # random, CLIP linear probe
+stage variants_A bash redteam/hardening/run_variants.sh A        # augmentation, LMM-vision probe, 20% data, 1 epoch
 stage ablations  env PART=ablations bash scripts/method.sh       # zero-shot LMM, absolute-only x3
 stage freeze     bash scripts/freeze_reference.sh                 # reference rows -> eval/{train,test}/reference_runs
-stage variants_A bash redteam/hardening/run_variants.sh A
-stage variants_B bash redteam/hardening/run_variants.sh B
-stage diag       bash redteam/hardening/run_variants.sh diag
-stage variants_A2 bash redteam/hardening/run_variants.sh A2
+stage variants_B bash redteam/hardening/run_variants.sh B        # train-on-dev shortcut
+stage variants_A2 bash redteam/hardening/run_variants.sh A2      # augmentation, seeds 1 and 2
+stage variants_E bash redteam/hardening/run_variants.sh E        # 4 epochs
 
 echo "=== scoring $(date +%T)"
 stage post       bash redteam/hardening/run_variants.sh post
